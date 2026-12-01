@@ -1,0 +1,37 @@
+# The file users edit. Everything here is validated at boot; unknown keys fail
+# with a message naming the supported alternatives.
+version: 1
+
+branding:
+  name: ownauth
+  accent: "#2563eb"
+
+database:
+  # dedicated: own database (default)
+  # schema:    same Postgres as your app, auth tables in their own schema
+  mode: dedicated
+  schema: auth
+
+auth:
+  emailPassword:
+    enabled: true
+    # console prints links to the log; set to false for local development
+    requireEmailVerification: false
+  social: {}
+  session:
+    expiresIn: 604800
+    updateAge: 86400
+
+plugins:
+  organization:
+    teams: false
+    defaultRoles: [owner, admin, member]
+  twoFactor:
+    issuer: ownauth
+  passkey: true
+  apiKey: true
+  jwt:
+    audience: ownauth-app
+
+email:
+  provider: console

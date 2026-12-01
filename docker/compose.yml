@@ -1,0 +1,40 @@
+services:
+  auth:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ownauth:dev
+    restart: unless-stopped
+    ports:
+      - "${AUTH_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://ownauth:ownauth@db:5432/ownauth
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET (openssl rand -base64 32)}
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
+      CONFIG_PATH: /app/config/auth.config.yaml
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      APP_VERSION: ${APP_VERSION:-dev}
+    volumes:
+      - ../config:/app/config:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ownauth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ownauth}
+      POSTGRES_DB: ownauth
+    volumes:
+      - auth-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ownauth"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  auth-data:
