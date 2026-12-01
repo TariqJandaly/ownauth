@@ -4,11 +4,10 @@ import { getConfig, trustedOrigins } from "./config";
 import { getPool } from "./db";
 import { sendMail } from "./mail";
 import { cookiesPlugin, pluginFactories } from "./plugins";
+import { state } from "./state";
 
 type AuthOptions = Parameters<typeof betterAuth>[0];
-type AuthInstance = ReturnType<typeof betterAuth>;
-
-let instance: AuthInstance | undefined;
+export type AuthInstance = ReturnType<typeof betterAuth>;
 
 export function createAuth(): AuthInstance {
   const { config } = getConfig();
@@ -20,8 +19,8 @@ export function createAuth(): AuthInstance {
   const built = buildPlugins(config, pluginFactories, cookiesPlugin);
   assertOrderingInvariant(built);
 
-  // One cast at the boundary: our AuthPlugin is structural, Better Auth's
-  // plugin type is nominal. Everything inside the object is typed.
+  // One cast at the boundary: our AuthPlugin is structural, Better Auth's plugin
+  // type is nominal. Everything inside the object is typed.
   const options = {
     appName: config.branding.name,
     secret: process.env.BETTER_AUTH_SECRET,
@@ -67,6 +66,10 @@ export function createAuth(): AuthInstance {
 }
 
 export function getAuth(): AuthInstance {
-  if (!instance) instance = createAuth();
-  return instance;
+  const shared = state();
+  const existing = shared.auth as AuthInstance | undefined;
+  if (existing) return existing;
+  const created = createAuth();
+  shared.auth = created;
+  return created;
 }

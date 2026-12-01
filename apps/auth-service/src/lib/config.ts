@@ -1,23 +1,25 @@
 import { loadConfig, parseConfig, type LoadedConfig } from "@ownauth/config";
-
-let cached: LoadedConfig | undefined;
+import { state } from "./state";
 
 /**
  * Config comes from a mounted YAML file, or inline via CONFIG_YAML (useful for
  * orchestrators that inject secrets without mounting files).
  */
 export function getConfig(): LoadedConfig {
+  const shared = state();
+  const cached = shared.config as LoadedConfig | undefined;
   if (cached) return cached;
 
   const inline = process.env.CONFIG_YAML;
+  let loaded: LoadedConfig;
   if (inline && inline.trim().length > 0) {
-    cached = parseConfig(inline, "CONFIG_YAML");
-    return cached;
+    loaded = parseConfig(inline, "CONFIG_YAML");
+  } else {
+    loaded = loadConfig(process.env.CONFIG_PATH ?? "./config/auth.config.yaml");
   }
 
-  const path = process.env.CONFIG_PATH ?? "./config/auth.config.yaml";
-  cached = loadConfig(path);
-  return cached;
+  shared.config = loaded;
+  return loaded;
 }
 
 export function trustedOrigins(): string[] {

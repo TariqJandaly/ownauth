@@ -1,23 +1,29 @@
 import { getAuth } from "./auth";
 import { migrate, type MigrationReport } from "./migrations";
+import { state } from "./state";
 
-let ready: Promise<{ report: MigrationReport }> | undefined;
+type Ready = Promise<{ report: MigrationReport }>;
 
 /**
  * One-time boot: migrate, then hand back a usable auth instance.
- * Memoised so concurrent first requests share a single migration run.
+ * Shared through globalThis so every route chunk joins the same promise —
+ * otherwise concurrent first requests each run migrations (the advisory lock
+ * keeps that safe, but it is wasted work and noisy logs).
  */
-export function ensureReady(): Promise<{ report: MigrationReport }> {
-  if (!ready) {
-    ready = (async () => {
-      const report = await migrate();
-      // Touch the instance so misconfiguration surfaces at boot, not on first sign-in.
-      getAuth();
-      return { report };
-    })().catch((error) => {
-      ready = undefined; // allow a retry on the next request
-      throw error;
-    });
-  }
-  return ready;
+export function ensureReady(): Ready {
+  const shared = state();
+  const existing = shared.ready as Ready | undefined;
+  if (existing) return existing;
+
+  const started = (async () => {
+    const report = await migrate();
+    getAuth();
+    return { report };
+  })().catch((error) => {
+    shared.ready = undefined; // allow a retry on the next request
+    throw error;
+  });
+
+  shared.ready = started;
+  return started;
 }
