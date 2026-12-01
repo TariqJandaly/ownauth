@@ -20,6 +20,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      # first boot runs migrations; do not count that against the probe
+      start_period: 30s
 
   db:
     image: postgres:16-alpine
@@ -31,10 +38,13 @@ services:
     volumes:
       - auth-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ownauth"]
+      # -h 127.0.0.1: the unix socket does not exist during initdb, which made
+      # the probe fail while the database was still initialising.
+      test: ["CMD-SHELL", "pg_isready -U ownauth -h 127.0.0.1"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 12
+      start_period: 25s
 
 volumes:
   auth-data:
