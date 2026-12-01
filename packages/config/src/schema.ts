@@ -4,7 +4,7 @@ export const CONFIG_VERSION = 1 as const;
 
 /**
  * Every plugin a user may enable. This list is the product surface:
- * adding a key here is a breaking-commitment to support it forever.
+ * adding a key here is a commitment to support it forever.
  */
 export const SUPPORTED_PLUGIN_KEYS = [
   "organization",
@@ -16,97 +16,105 @@ export const SUPPORTED_PLUGIN_KEYS = [
 
 export type SupportedPluginKey = (typeof SUPPORTED_PLUGIN_KEYS)[number];
 
-const branding = z
-  .object({
-    name: z.string().min(1).default("ownauth"),
-    logo: z.string().url().optional(),
-    accent: z
-      .string()
-      .regex(/^#[0-9a-fA-F]{6}$/, "accent must be a 6-digit hex colour, e.g. #2563eb")
-      .default("#2563eb"),
-  })
-  .strict()
-  .default({});
+const hexColour = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/, "accent must be a 6-digit hex colour, e.g. #2563eb");
+const identifier = z
+  .string()
+  .regex(/^[a-z_][a-z0-9_]*$/, "must be a lowercase postgres identifier");
 
-const database = z
-  .object({
-    mode: z.enum(["dedicated", "schema"]).default("dedicated"),
-    schema: z
-      .string()
-      .regex(/^[a-z_][a-z0-9_]*$/, "schema must be a lowercase postgres identifier")
-      .default("auth"),
-  })
-  .strict()
-  .default({});
+export const BrandingSchema = z.strictObject({
+  name: z.string().min(1),
+  logo: z.url().optional(),
+  accent: hexColour,
+});
 
-const socialProvider = z
-  .object({
-    clientId: z.string().min(1),
-    clientSecret: z.string().min(1),
-  })
-  .strict();
+export const DatabaseSchema = z.strictObject({
+  mode: z.enum(["dedicated", "schema"]),
+  schema: identifier,
+});
 
-const auth = z
-  .object({
-    emailPassword: z
-      .object({
-        enabled: z.boolean().default(true),
-        requireEmailVerification: z.boolean().default(true),
-      })
-      .strict()
-      .default({}),
-    social: z.record(z.string(), socialProvider).default({}),
-    session: z
-      .object({
-        expiresIn: z.number().int().positive().default(60 * 60 * 24 * 7),
-        updateAge: z.number().int().positive().default(60 * 60 * 24),
-      })
-      .strict()
-      .default({}),
-  })
-  .strict()
-  .default({});
+const socialProvider = z.strictObject({
+  clientId: z.string().min(1),
+  clientSecret: z.string().min(1),
+});
 
-const plugins = z
-  .object({
-    organization: z
-      .object({
-        teams: z.boolean().default(false),
-        defaultRoles: z.array(z.string().min(1)).default(["owner", "admin", "member"]),
-      })
-      .strict()
-      .optional(),
-    twoFactor: z
-      .object({ issuer: z.string().min(1).default("ownauth") })
-      .strict()
-      .optional(),
-    passkey: z.boolean().optional(),
-    apiKey: z.boolean().optional(),
-    jwt: z.object({ audience: z.string().min(1).optional() }).strict().optional(),
-  })
-  .strict()
-  .default({});
+export const AuthSchema = z.strictObject({
+  emailPassword: z.strictObject({
+    enabled: z.boolean(),
+    requireEmailVerification: z.boolean(),
+  }),
+  social: z.record(z.string(), socialProvider),
+  session: z.strictObject({
+    expiresIn: z.number().int().positive(),
+    updateAge: z.number().int().positive(),
+  }),
+});
 
-const email = z
-  .object({
-    provider: z.enum(["smtp", "resend", "console"]).default("console"),
-    host: z.string().optional(),
-    port: z.number().int().positive().optional(),
-    from: z.string().email().optional(),
-  })
-  .strict()
-  .default({});
+export const PluginsSchema = z.strictObject({
+  organization: z
+    .strictObject({
+      teams: z.boolean().optional(),
+      defaultRoles: z.array(z.string().min(1)).optional(),
+    })
+    .optional(),
+  twoFactor: z.strictObject({ issuer: z.string().min(1).optional() }).optional(),
+  passkey: z.boolean().optional(),
+  apiKey: z.boolean().optional(),
+  jwt: z.strictObject({ audience: z.string().min(1).optional() }).optional(),
+});
 
-export const ConfigSchema = z
-  .object({
-    version: z.literal(CONFIG_VERSION),
-    branding,
-    database,
-    auth,
-    plugins,
-    email,
-  })
-  .strict();
+export const EmailSchema = z.strictObject({
+  provider: z.enum(["smtp", "resend", "console"]),
+  host: z.string().optional(),
+  port: z.number().int().positive().optional(),
+  from: z.email().optional(),
+});
+
+export const ConfigSchema = z.strictObject({
+  version: z.literal(CONFIG_VERSION),
+  branding: BrandingSchema,
+  database: DatabaseSchema,
+  auth: AuthSchema,
+  plugins: PluginsSchema,
+  email: EmailSchema,
+});
 
 export type OwnAuthConfig = z.infer<typeof ConfigSchema>;
 export type Plugins = OwnAuthConfig["plugins"];
+
+/**
+ * The single source of defaults. Applied by merging before validation, so every
+ * default is visible in one object instead of scattered across schema nodes.
+ * (Zod 4's .default() returns its literal without parsing, which silently drops
+ * nested defaults — the reason this approach exists.)
+ */
+export const DEFAULT_CONFIG = {
+  version: CONFIG_VERSION,
+  branding: { name: "ownauth", accent: "#2563eb" },
+  database: { mode: "dedicated", schema: "auth" },
+  auth: {
+    emailPassword: { enabled: true, requireEmailVerification: true },
+    social: {},
+    session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
+  },
+  plugins: {},
+  email: { provider: "console" },
+} as const satisfies Record<string, unknown>;
+
+type PlainObject = Record<string, unknown>;
+
+export function isPlainObject(value: unknown): value is PlainObject {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Recursive merge: objects merge, everything else (arrays included) replaces. */
+export function deepMerge<T>(base: T, override: unknown): T {
+  if (!isPlainObject(base) || !isPlainObject(override)) return (override ?? base) as T;
+  const out: PlainObject = { ...base };
+  for (const [key, value] of Object.entries(override)) {
+    if (value === undefined) continue;
+    out[key] = key in out ? deepMerge(out[key], value) : value;
+  }
+  return out as T;
+}

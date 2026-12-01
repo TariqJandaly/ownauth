@@ -1,11 +1,14 @@
 export {
-  PLUGIN_BUILDERS,
   PLUGIN_KEYS,
+  PLUGIN_ORDER,
+  BETTER_AUTH_PLUGIN_IDS,
   COOKIES_PLUGIN_ID,
   isEnabledPluginKey,
   tanstackStartCookies,
   type AuthPlugin,
   type EnabledPluginKey,
+  type PluginFactory,
+  type PluginFactories,
 } from "./plugins";
 export {
   buildPlugins,
@@ -13,3 +16,8 @@ export {
   PluginConfigError,
   type BuiltPlugins,
 } from "./build-auth";
+export {
+  deriveCookieConfig,
+  registrableDomain,
+  type CookieConfig,
+} from "./cookies";

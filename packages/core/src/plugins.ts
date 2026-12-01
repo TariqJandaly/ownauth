@@ -1,39 +1,28 @@
-import type { OwnAuthConfig, Plugins } from "@ownauth/config";
+import type { Plugins } from "@ownauth/config";
 
-/** Minimal shape of a Better Auth plugin until the real dependency is wired in M0.7. */
+/** Minimal structural shape of a Better Auth plugin. */
 export interface AuthPlugin {
   id: string;
   options?: Record<string, unknown>;
 }
 
-type PluginBuilders = {
-  [K in keyof Plugins]-?: (options: NonNullable<Plugins[K]>) => AuthPlugin;
-};
-
 /**
- * The whitelist. A plugin appears in config only because it appears here.
- * Options are passed through; ordering is never user-controlled.
+ * The whitelist. A plugin exists in config only because it exists here.
+ * Adding a key is a permanent support commitment.
  */
-export const PLUGIN_BUILDERS: PluginBuilders = {
-  organization: (options) => ({ id: "organization", options: { ...options } }),
-  twoFactor: (options) => ({ id: "two-factor", options: { ...options } }),
-  passkey: () => ({ id: "passkey" }),
-  apiKey: () => ({ id: "api-key" }),
-  jwt: (options) => ({ id: "jwt", options: { ...options } }),
-};
+export const PLUGIN_KEYS = [
+  "organization",
+  "twoFactor",
+  "passkey",
+  "apiKey",
+  "jwt",
+] as const;
 
-export type EnabledPluginKey = keyof typeof PLUGIN_BUILDERS;
-
-export function isEnabledPluginKey(key: string): key is EnabledPluginKey {
-  return Object.prototype.hasOwnProperty.call(PLUGIN_BUILDERS, key);
-}
-
-export const PLUGIN_KEYS = Object.keys(PLUGIN_BUILDERS) as EnabledPluginKey[];
+export type EnabledPluginKey = (typeof PLUGIN_KEYS)[number];
 
 /**
  * Canonical build order. Not configurable, and not derived from YAML or Zod
  * (Zod normalises object keys to schema order, so "declared order" is a lie).
- * Deterministic order keeps the plugin array reproducible and diffable.
  */
 export const PLUGIN_ORDER = [
   "organization",
@@ -43,9 +32,33 @@ export const PLUGIN_ORDER = [
   "apiKey",
 ] as const satisfies readonly EnabledPluginKey[];
 
+/** Real Better Auth plugin ids, asserted in tests and at boot. */
+export const BETTER_AUTH_PLUGIN_IDS: Record<EnabledPluginKey, string> = {
+  organization: "organization",
+  twoFactor: "two-factor",
+  passkey: "passkey",
+  apiKey: "api-key",
+  jwt: "jwt",
+};
+
+export type PluginFactory = (options: unknown) => AuthPlugin;
+
+/**
+ * Factories are injected, not imported: core stays free of better-auth so the
+ * assembly rules can be tested without a framework or a database. The service
+ * supplies the real ones from better-auth/plugins and the standalone packages.
+ */
+export type PluginFactories = Record<EnabledPluginKey, PluginFactory>;
+
+export function isEnabledPluginKey(key: string): key is EnabledPluginKey {
+  return (PLUGIN_KEYS as readonly string[]).includes(key);
+}
+
 /** Not a Better Auth plugin: framework cookie glue that MUST come last. */
 export const COOKIES_PLUGIN_ID = "tanstack-start-cookies";
 
 export function tanstackStartCookies(): AuthPlugin {
   return { id: COOKIES_PLUGIN_ID };
 }
+
+export type PluginsConfig = Plugins;
