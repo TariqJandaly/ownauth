@@ -47,6 +47,10 @@ docker compose up -d --wait
 curl -s localhost:3000/api/health | jq
 ```
 
+Building the image yourself: use `./scripts/build.sh`, not `docker compose build`.
+Compose routes builds through Bake, which needs the buildx plugin; on hosts without it the
+build succeeds and is tagged, then fails afterwards with `Internal: context deadline exceeded`.
+
 First boot creates the schema, applies migrations, and (if `BOOTSTRAP_ADMIN_EMAIL` is set) creates an
 admin, printing a generated password **once** to the logs:
 
