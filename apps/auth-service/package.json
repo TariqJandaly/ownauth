@@ -10,6 +10,7 @@
     "dev": "vite dev --port 3000",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
+    "registry:build": "shadcn build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

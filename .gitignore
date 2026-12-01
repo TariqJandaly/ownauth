@@ -9,3 +9,5 @@ dist/
 !.env.example
 .DS_Store
 coverage/
+# built shadcn registry output (regenerate with pnpm registry:build)
+apps/auth-service/public/r/

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ownauth",
+  "homepage": "https://ownauth.dev",
+  "items": [
+    {
+      "name": "loading-button",
+      "type": "registry:ui",
+      "title": "Loading Button",
+      "description": "A button with a pending state that blocks double submits.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/loading-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/loading-button.tsx"
+        }
+      ]
+    }
+  ]
+}
