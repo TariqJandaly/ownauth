@@ -7,13 +7,17 @@ import {
 	setRole,
 	unbanUser,
 } from "@/lib/admin-actions";
-import { adminEnabled, adminFromHeaders, adminRoles } from "@/lib/admin-auth";
 import {
 	getOverview,
 	getUserDetail,
 	listAudit,
 	listUsers,
 } from "@/lib/admin-data";
+import {
+	adminEnabled,
+	adminFromHeaders,
+	adminRoles,
+} from "@/lib/admin-session";
 import { ensureReady } from "@/lib/bootstrap";
 import { trustReport } from "@/lib/trust";
 

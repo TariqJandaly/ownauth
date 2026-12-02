@@ -1,4 +1,4 @@
-import type { AdminIdentity } from "@/lib/admin-auth";
+import type { AdminIdentity } from "@/lib/admin-session";
 import { getPool } from "@/lib/db";
 
 /**
