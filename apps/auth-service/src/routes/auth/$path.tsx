@@ -1,4 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { ForgotPassword } from "@/components/auth/forgot-password";
@@ -8,6 +9,7 @@ import { SignUp } from "@/components/auth/sign-up";
 import { TwoFactorChallenge } from "@/components/auth/two-factor-challenge";
 import { VerifyEmail } from "@/components/auth/verify-email";
 import { authClient } from "@/lib/auth-client";
+import { getConfig } from "@/lib/config";
 
 const AUTH_PATHS = [
 	"sign-in",
@@ -20,17 +22,34 @@ const AUTH_PATHS = [
 
 type AuthPath = (typeof AUTH_PATHS)[number];
 
+/**
+ * The screens must reflect this deployment's configuration, not assumptions:
+ * whether verification is required, and which social providers actually exist.
+ * Hardcoding either produces dead-end UI (a "check your inbox" that no email
+ * will ever arrive for, or Google buttons with no client id configured).
+ */
+const readAuthConfig = createServerFn({ method: "GET" }).handler(() => {
+	const { config } = getConfig();
+	return {
+		requireEmailVerification:
+			config.auth.emailPassword.requireEmailVerification,
+		providers: Object.keys(config.auth.social),
+	};
+});
+
 export const Route = createFileRoute("/auth/$path")({
-	beforeLoad: ({ params }) => {
+	beforeLoad: async ({ params }) => {
 		if (!AUTH_PATHS.includes(params.path as AuthPath)) {
 			throw redirect({ to: "/showcase" });
 		}
+		return { auth: await readAuthConfig() };
 	},
 	component: AuthPage,
 });
 
 function AuthPage() {
 	const { path } = Route.useParams();
+	const { auth } = Route.useRouteContext();
 	const navigate = useNavigate();
 	const [token, setToken] = useState("");
 
@@ -49,11 +68,12 @@ function AuthPage() {
 					void navigate({ to: "/" });
 				}}
 			>
-				{path === "sign-in" ? (
-					<SignIn providers={["google", "github"]} />
-				) : null}
+				{path === "sign-in" ? <SignIn providers={auth.providers} /> : null}
 				{path === "sign-up" ? (
-					<SignUp providers={["google", "github"]} />
+					<SignUp
+						providers={auth.providers}
+						requireEmailVerification={auth.requireEmailVerification}
+					/>
 				) : null}
 				{path === "forgot-password" ? <ForgotPassword /> : null}
 				{path === "reset-password" ? <ResetPassword token={token} /> : null}

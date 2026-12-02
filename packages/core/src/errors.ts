@@ -37,6 +37,12 @@ const BY_CODE: Record<string, string> = {
   MEMBER_NOT_FOUND: "That member is no longer in the organization.",
   PASSKEY_NOT_FOUND: "No passkey is registered for this account.",
   AUTHENTICATION_FAILED: "We could not complete that. Try again.",
+  // A 403 with this code is a deployment misconfiguration, not a permissions
+  // problem: the browser's origin is absent from BASE_URL / TRUSTED_ORIGINS.
+  INVALID_ORIGIN:
+    "This address is not allowed to sign in here. The service's BASE_URL and TRUSTED_ORIGINS must include the URL you are using.",
+  FORBIDDEN: "This action is not allowed for your account.",
+  USER_BANNED: "This account has been suspended.",
 };
 
 const BY_STATUS: Record<number, string> = {

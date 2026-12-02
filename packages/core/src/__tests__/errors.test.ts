@@ -35,6 +35,12 @@ describe("error descriptions", () => {
     expect(described.message).toBe("Custom reason");
   });
 
+  it("explains an origin rejection instead of blaming permissions", () => {
+    const described = describeAuthError({ code: "INVALID_ORIGIN", status: 403 });
+    expect(described.message).toMatch(/BASE_URL|TRUSTED_ORIGINS/);
+    expect(described.message).not.toMatch(/permission/i);
+  });
+
   it("covers every documented code with a non-empty sentence", () => {
     for (const code of KNOWN_ERROR_CODES) {
       const described = describeAuthError({ code, status: 400 });
