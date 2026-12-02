@@ -1,0 +1,169 @@
+# ownauth — plan (renumbered, sequential)
+
+Milestones now follow execution order. The old numbers were assigned during planning and then reordered
+when the product model changed, which made "M4 before M3" look like a contradiction. It wasn't a
+reordering of work — it was a broken numbering scheme. Fixed here.
+
+## Mapping from the old document
+
+| Old | New | Content |
+|---|---|---|
+| M0 | **M0** | Foundation, config, migrations, container |
+| M1 | **M1** | Auth surface: 10 registry components, error map, flow machine, SMTP |
+| M2 | **M2** | Accounts: profile, security, sessions, 2FA, passkeys |
+| — | **M3** | Embeddable model: CORS, configurable client, preview gating (new milestone, was folded into "M5") |
+| M4 | **M4** | Admin console |
+| M5 | **M5** | Integration: examples, OpenAPI, schema mode |
+| M3 | **M6** | Organizations |
+| M6 | **M7** | Release: docs site, live demo, v0.1 |
+
+## Scope contract (unchanged)
+
+**It is** a self-hosted auth backend + admin console. The customer's site hosts the end-user screens,
+installed from the shadcn registry and pointed at the ownauth API. One container, one Postgres,
+config-driven, zero telemetry.
+
+**It is not** a hosted multi-tenant SaaS, a control plane holding customer database credentials, or a
+billing product.
+
+---
+
+## M0 — Foundation ✅ `tag m0`
+
+Monorepo, Zod config schema with a strict plugin whitelist, boot migrations under a Postgres advisory
+lock, Better Auth mounted at `/api/auth/*`, `/api/health`, Docker image + compose stack, shadcn registry
+with the `shadcn add` install loop proven.
+
+## M1 — Auth surface ✅ `tag m1`
+
+10 registry components (`auth-provider`, `auth-card`, `provider-buttons`, `otp-input`, `sign-in`,
+`sign-up`, `forgot-password`, `reset-password`, `verify-email`, `two-factor-challenge`),
+`describeAuthError` (40+ codes → sentences), `nextFlowState` state machine, SMTP provider, `/showcase`.
+
+## M2 — Accounts ✅ `tag m2`
+
+7 more components (`user-avatar`, `user-button`, `account-settings`, `change-password`,
+`active-sessions`, `linked-accounts`, `security-settings`), device/relative-time helpers, secret
+fingerprint boot guard, security headers, dark mode with a theme-aware accent.
+
+## M3 — Embeddable model ✅ `tag m3`
+
+CORS on `/api/auth/*` reflecting only trusted origins with credentials, `createOwnAuthClient(url)`
+(supporting `__OWNAUTH_URL__` / `VITE_OWNAUTH_URL`), `ui.preview` gating the end-user screens
+(default off; our instance runs with it on for the demo). Proven with a page on a second origin
+signing up and reading its own session.
+
+---
+
+## M4 — Admin console · 5 days
+
+The only UI ownauth owns. Everything an operator needs so that managing users never means `psql`.
+
+**Build**
+1. `/admin` route guarded by role (Better Auth admin plugin), server-side, no signed-out flash
+2. Users: search, filter, paginate; row → detail drawer with sessions, linked accounts, organizations, metadata
+3. Actions: ban / unban, revoke one session, revoke all, delete user, impersonate
+4. Organizations: list and member overview (read-only until M6)
+5. Events: audit feed from `ownauth.audit_event`, every admin mutation written with actor + target
+6. **Trust panel**: show resolved `BASE_URL` / `TRUSTED_ORIGINS` and flag mismatches — a mistyped origin currently fails silently in the customer's browser
+7. Health surfaced in the console: version, DB latency, plugins, config source
+
+**Done when**
+- A banned user's next request returns 401 and the ban is in the audit trail
+- Impersonation opens a session as the target user and is logged
+- Every admin mutation produces an audit row with actor, target, timestamp
+- `/admin` is unreachable (404 or redirect) for a non-admin session
+- The trust panel correctly reports a deliberately broken `TRUSTED_ORIGINS`
+
+---
+
+## M5 — Integration · 4 days
+
+Proof that a real app can use this, with copyable code.
+
+**Build**
+1. `examples/next-app` — components embedded, `__OWNAUTH_URL__` set, sign-up → session → guarded page
+2. `examples/express-api` — verifies a JWT via JWKS with **zero** Better Auth packages installed
+3. `open-api` plugin wired, spec published at a stable path
+4. `database.mode: schema` proven with a real join between `auth."user"` and an app table
+5. Docs snippets for Go, Python and Rails JWKS verification
+
+**Done when**
+- The Next example signs up and reads a server-side session against a live ownauth
+- The Express example authenticates using only `jose`
+- The join query returns user + app rows in one statement
+- Following the README alone, the examples run on a clean machine
+
+---
+
+## M6 — Organizations · 9 days
+
+Multi-tenancy for customers who sell to teams. Not required for a single-user site.
+
+**Build**
+1. Seven components: `organization-switcher`, `organization-list`, `create-organization`,
+   `organization-general`, `organization-members`, `organization-invitations`, `organization-roles`
+2. Config: `defaultRoles` returns to the schema (removed in M1 because it was accepted and ignored),
+   `allowUserToCreateOrganization`, membership limits
+3. Role editor — permission matrix, backed by the plugin's `dynamicAccessControl` + role CRUD
+   endpoints; verify those on day one before committing to a runtime editor
+4. Invitation flow: send, resend, revoke, accept — the accept page lives in the customer's app,
+   so this milestone requires a real email provider (today: `console`)
+5. Slug handling: auto-derived on create, collision check, `/org/:slug` in the customer's app
+6. `<Can permission>` + `requirePermission()` guard, with one example guarded page
+7. Admin: deeper org management in the console
+
+**Not in scope:** verified domains / DNS TXT, auto-join by domain, SCIM, per-org SSO.
+
+**Done when**
+- Invite → accept → promote → the guarded page flips, revalidating server-side
+- A user in two orgs switches contexts and sees org-scoped data only
+- Removing a member ends their access to org-scoped resources on the next request
+
+---
+
+## M7 — Release · 4.5 days
+
+**Build**
+1. Docs site: install, config reference, embedding guide, security model, upgrade path
+2. Live demo on a real domain with TLS: `auth.demo.*` + `app.demo.*` proving cross-subdomain cookies
+3. README with a 60-second walkthrough, GH Actions building the image to ghcr
+4. CI gate: tests, typecheck, biome, `docker build`
+5. `v0.1.0` tag and announcement drafts
+
+**Done when**
+- A stranger installs in under five minutes from the README
+- CI is green on a clean clone
+- The demo shows a customer app on one subdomain authenticated against ownauth on another
+
+---
+
+## Timeline
+
+22.5 working days remaining.
+
+| | 4 days/week | 5 days/week |
+|---|---|---|
+| M4 admin console | Dec 3 → Dec 10 | Dec 3 → Dec 9 |
+| M5 integration | Dec 11 → Dec 17 | Dec 10 → Dec 15 |
+| M6 organizations | Dec 18 → Jan 4 | Dec 16 → Dec 28 |
+| M7 release | Jan 5 → Jan 12 | Dec 29 → Jan 4 |
+| **v0.1** | **Jan 12** | **Jan 4** |
+
+Both assume no break. A holiday week at the end of December pushes v0.1 to roughly Jan 19 (4d/wk) —
+worth planning for rather than discovering.
+
+## Invariants (unchanged, enforced in code)
+
+1. `tanstackStartCookies()` is always the last plugin; ordering is builder-owned
+2. Canonical `PLUGIN_ORDER`; config declares which plugins and their options, never sequence
+3. Closed plugin whitelist; unknown key fails boot listing the supported set
+4. `packages/core` never imports `better-auth` — factories are injected
+5. One migration owner per step under one advisory lock
+6. Process state on `globalThis`
+7. Ops tables always `ownauth.*`
+8. Errors are described, never printed raw
+9. Multi-step auth is a state machine
+10. The secret is fingerprinted at boot; a changed secret refuses to start
+11. CORS reflects exact origins only, never `*` with credentials
+12. Only config options this build applies are accepted
