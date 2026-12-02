@@ -1,3 +1,5 @@
+import type { Plugins } from "@ownauth/config";
+
 /** Minimal structural shape of a Better Auth plugin. */
 export interface AuthPlugin {
   id: string;
@@ -58,3 +60,5 @@ export const COOKIES_PLUGIN_ID = "tanstack-start-cookies";
 export function tanstackStartCookies(): AuthPlugin {
   return { id: COOKIES_PLUGIN_ID };
 }
+
+export type PluginsConfig = Plugins;
