@@ -118,7 +118,7 @@ config mistakes never degrade into silent behaviour changes.
 
 ```yaml
 version: 1
-branding:  { name: ACME, accent: "#2563eb" }
+branding:  { name: ACME, accent: "#171717" }
 database:  { mode: dedicated, schema: auth }
 auth:
   emailPassword: { enabled: true, requireEmailVerification: false }

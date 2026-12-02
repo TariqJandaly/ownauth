@@ -14,7 +14,7 @@ describe("config parsing", () => {
   it("applies defaults from a minimal document", () => {
     const { config, enabledPlugins } = parseConfig(minimal);
     expect(config.branding.name).toBe("ownauth");
-    expect(config.branding.accent).toBe("#2563eb");
+    expect(config.branding.accent).toBe("#171717");
     expect(config.database.mode).toBe("dedicated");
     expect(config.auth.session.expiresIn).toBe(604800);
     expect(config.plugins).toEqual({});

@@ -18,7 +18,7 @@ export type SupportedPluginKey = (typeof SUPPORTED_PLUGIN_KEYS)[number];
 
 const hexColour = z
   .string()
-  .regex(/^#[0-9a-fA-F]{6}$/, "accent must be a 6-digit hex colour, e.g. #2563eb");
+  .regex(/^#[0-9a-fA-F]{6}$/, "accent must be a 6-digit hex colour, e.g. #171717");
 const identifier = z
   .string()
   .regex(/^[a-z_][a-z0-9_]*$/, "must be a lowercase postgres identifier");
@@ -96,7 +96,7 @@ export type Plugins = OwnAuthConfig["plugins"];
  */
 export const DEFAULT_CONFIG = {
   version: CONFIG_VERSION,
-  branding: { name: "ownauth", accent: "#2563eb" },
+  branding: { name: "ownauth", accent: "#171717" },
   database: { mode: "dedicated", schema: "auth" },
   auth: {
     emailPassword: { enabled: true, requireEmailVerification: true },

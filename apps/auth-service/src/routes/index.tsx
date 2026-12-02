@@ -22,7 +22,7 @@ function Home() {
 				<header className="flex flex-col gap-3">
 					<div className="flex items-center gap-2">
 						<h1 className="text-3xl font-semibold tracking-tight">ownauth</h1>
-						<Badge variant="secondary">M1</Badge>
+						<Badge variant="secondary">M2</Badge>
 					</div>
 					<p className="text-muted-foreground">
 						Self-hosted authentication service. Your users, your Postgres, no

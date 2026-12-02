@@ -4,7 +4,7 @@ version: 1
 
 branding:
   name: ownauth
-  accent: "#2563eb"
+  accent: "#171717"
 
 database:
   # dedicated: own database (default)
