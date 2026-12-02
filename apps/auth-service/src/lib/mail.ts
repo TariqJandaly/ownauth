@@ -37,9 +37,28 @@ export async function sendMail(message: MailMessage): Promise<void> {
       }
       return;
     }
+    case "smtp": {
+      // Imported lazily so the console provider needs no mail dependency at boot.
+      const { createTransport } = await import("nodemailer");
+      const transport = createTransport({
+        host: config.email.host,
+        port: config.email.port,
+        secure: config.email.port === 465,
+        auth: process.env.SMTP_USER
+          ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD }
+          : undefined,
+      });
+      await transport.sendMail({
+        from,
+        to: message.to,
+        subject: message.subject,
+        text: message.text,
+      });
+      return;
+    }
     default:
       throw new Error(
-        `email.provider "${config.email.provider}" is not implemented in this build; use console or resend`,
+        `email.provider "${config.email.provider}" is not implemented in this build; use console, resend or smtp`,
       );
   }
 }
