@@ -22,7 +22,6 @@
     "@tanstack/react-start": "1.170.0",
     "better-auth": "^1.7.29",
     "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.85.0",
@@ -31,9 +30,7 @@
     "pg": "^8.13.1",
     "radix-ui": "^1.8.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.7.3",
-    "zod": "^4.0.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
