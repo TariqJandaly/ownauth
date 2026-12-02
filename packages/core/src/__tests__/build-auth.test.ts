@@ -63,13 +63,19 @@ describe("plugin assembly", () => {
 	});
 
 	it("passes admin roles through untouched", () => {
-		const built = buildPlugins(configWith(`plugins:
+		const built = buildPlugins(
+			configWith(`plugins:
   admin:
     adminRoles: [owner, staff]
     defaultRole: member
-`), factories);
+`),
+			factories,
+		);
 		const plugin = built.plugins.find((p) => p.id === "admin");
-		expect(plugin?.options).toMatchObject({ adminRoles: ["owner", "staff"], defaultRole: "member" });
+		expect(plugin?.options).toMatchObject({
+			adminRoles: ["owner", "staff"],
+			defaultRole: "member",
+		});
 	});
 
 	it("puts the cookie plugin last even with no plugins enabled", () => {

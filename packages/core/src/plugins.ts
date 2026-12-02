@@ -17,6 +17,7 @@ export const PLUGIN_KEYS = [
 	"passkey",
 	"apiKey",
 	"jwt",
+	"openAPI",
 ] as const;
 
 export type EnabledPluginKey = (typeof PLUGIN_KEYS)[number];
@@ -32,11 +33,13 @@ export const PLUGIN_ORDER = [
 	"twoFactor",
 	"passkey",
 	"apiKey",
+	"openAPI",
 ] as const satisfies readonly EnabledPluginKey[];
 
 /** Real Better Auth plugin ids, asserted in tests and at boot. */
 export const BETTER_AUTH_PLUGIN_IDS: Record<EnabledPluginKey, string> = {
 	organization: "organization",
+	openAPI: "open-api",
 	admin: "admin",
 	twoFactor: "two-factor",
 	passkey: "passkey",

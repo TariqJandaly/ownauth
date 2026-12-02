@@ -84,6 +84,8 @@ export const PluginsSchema = z.strictObject({
 	passkey: z.boolean().optional(),
 	apiKey: z.boolean().optional(),
 	jwt: z.boolean().optional(),
+	/** Serves the generated OpenAPI document at /api/openapi.json. */
+	openAPI: z.boolean().optional(),
 });
 
 /**

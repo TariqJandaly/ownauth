@@ -25,6 +25,8 @@ auth:
     updateAge: 86400
 
 plugins:
+  # Serves the generated OpenAPI document at /api/openapi.json.
+  openAPI: true
   # Admin console (M4). These roles may open /admin; impersonation is limited
   # to sessions that a real admin started.
   admin:

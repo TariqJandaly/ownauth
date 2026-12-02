@@ -1,7 +1,13 @@
 import { apiKey } from "@better-auth/api-key";
 import { passkey } from "@better-auth/passkey";
 import type { AuthPlugin, PluginFactories } from "@ownauth/core";
-import { admin, jwt, organization, twoFactor } from "better-auth/plugins";
+import {
+	admin,
+	jwt,
+	openAPI,
+	organization,
+	twoFactor,
+} from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 type Opt = Record<string, unknown> | undefined;
@@ -45,6 +51,8 @@ export const pluginFactories = {
 	apiKey: () => apiKey(),
 
 	jwt: () => jwt(),
+
+	openAPI: () => openAPI(),
 } as unknown as PluginFactories;
 
 export function cookiesPlugin(): AuthPlugin {
