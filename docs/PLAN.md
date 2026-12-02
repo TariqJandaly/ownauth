@@ -155,7 +155,8 @@ Multi-tenancy for customers who sell to teams. Not required for a single-user si
 
 ## Timeline
 
-22.5 working days remaining.
+22.5 working days remaining. This covers the milestone list only — the product sketched at the end of
+this document is not in it.
 
 | | 4 days/week | 5 days/week |
 |---|---|---|
@@ -182,3 +183,45 @@ worth planning for rather than discovering.
 10. The secret is fingerprinted at boot; a changed secret refuses to start
 11. CORS reflects exact origins only, never `*` with credentials
 12. Only config options this build applies are accepted
+
+---
+
+## After v0.1 — a product built on ownauth (parked, not scheduled)
+
+**Not part of the milestones above and not counted in the timeline.** Recorded so the idea is not lost and so
+nothing starts before v0.1 ships.
+
+### What
+
+A free, self-hosted collaborative whiteboard — Miro-shaped: infinite canvas, realtime presence, workspaces,
+share links. Free means no Liveblocks, PartyKit or per-seat service.
+
+### Why it belongs in this plan at all
+
+It is the only honest test of the parts of ownauth that a preview page cannot exercise:
+
+| ownauth capability | How the product exercises it |
+|---|---|
+| organizations | a workspace *is* an organization; boards belong to orgs, not users |
+| roles | owner / admin / member / viewer enforced on the WebSocket handshake, not just in the UI |
+| invitations | signup is an invite → accept flow, not a separate form |
+| sessions across transports | the socket authenticates the same cookie the HTTP API issues |
+| impersonation | "I can't see my board" is diagnosable from `/admin` |
+
+Anything the product needs that ownauth cannot do is a defect in ownauth, not a feature request for the app.
+That is the point: it turns M6 from a build into a validation.
+
+### Sketch (decisions deliberately not made)
+
+- Canvas: Excalidraw (MIT) embedded, rather than a hand-built renderer
+- Realtime: Yjs + self-hosted `y-websocket` in the same Node process
+- App: TanStack Start, Postgres for boards and periodic snapshots
+- Auth: ownauth for identity, organizations, roles, invites
+
+### First-cut non-goals
+
+AI, video, third-party integrations, mobile apps, version history beyond snapshots, templates gallery.
+
+### Trigger to start
+
+v0.1 released, **or** a real user asks for teams. Whichever comes first. Not before.
