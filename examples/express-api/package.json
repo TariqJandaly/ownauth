@@ -1,0 +1,13 @@
+{
+  "name": "ownauth-example-express",
+  "private": true,
+  "type": "module",
+  "description": "Verify ownauth JWTs in Express with nothing but jose.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "jose": "^6.1.0"
+  }
+}
