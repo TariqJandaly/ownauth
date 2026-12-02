@@ -50,6 +50,9 @@ services:
   # Second instance proving database.mode: schema — same database, auth tables
   # in their own schema so app queries can join them.
   auth-schema:
+    # Not part of a normal deployment: started only with --profile schema-mode,
+    # and it proves database.mode: schema in examples/schema-mode.
+    profiles: ["schema-mode"]
     image: ownauth:dev
     depends_on:
       db:

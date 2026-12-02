@@ -8,7 +8,7 @@ This directory proves it, and keeps the proof runnable.
 
 ```bash
 # 1. start a second instance pointed at the same database, in schema mode
-docker compose -f docker/compose.yml up -d auth-schema
+docker compose -f docker/compose.yml --profile schema-mode up -d auth-schema
 
 # 2. run the proof
 bash examples/schema-mode/prove.sh
