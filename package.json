@@ -7,6 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "dev": "pnpm --filter @ownauth/auth-service dev",
+    "build": "pnpm --filter @ownauth/auth-service build",
+    "registry:build": "pnpm --filter @ownauth/auth-service registry:build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   },
