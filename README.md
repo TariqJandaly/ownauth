@@ -112,6 +112,48 @@ listed in `TRUSTED_ORIGINS`. Untrusted origins get a 403 preflight and no CORS h
 `auth.customer.com` shares a first-party cookie; `auth.example.com` serving a site on `customer.com`
 would be a third-party cookie, which browsers block regardless of configuration.
 
+## Organizations
+
+A workspace is an organization: members, roles, invitations, and its own slug.
+Eight registry components cover it, and the permission decisions come from the
+instance, not from the components.
+
+```yaml
+plugins:
+  organization:
+    dynamicAccessControl: true       # owners can create roles at runtime
+    allowUserToCreateOrganization: true
+    accessControl:                    # the vocabulary roles are expressed in
+      board: [create, read, update, delete]
+      workspace: [invite, remove, billing]
+```
+
+`accessControl` is not optional when runtime roles are on: the server refuses to
+start role management with `MISSING_AC_INSTANCE`, and a stored role cannot grant
+a permission that is not declared. Built-in roles are derived from it — **owner**
+gets everything, **admin** everything except deleting the organization or a role,
+**member** reads only — and `roles:` overrides any of them.
+
+| Component | What it does |
+|---|---|
+| `organization-switcher` | lists the viewer's organizations, switches the active one server-side |
+| `organization-list` | every organization with slug and role |
+| `create-organization` | name, derived slug, activates the result |
+| `organization-general` | rename, change slug, delete (owner only) |
+| `organization-members` | members with role menus, removal, owner protected |
+| `organization-invitations` | invite, list pending, revoke |
+| `organization-roles` | runtime roles and a permission matrix generated from the vocabulary |
+| `can` | hides UI the role cannot use |
+
+Two rules the components encode because the API enforces them:
+
+1. **There is no "add member" endpoint.** An existing account joins the same way a
+   new one does: invitation → accept. `POST /organization/add-member` is a 404.
+2. **The gate is a convenience.** Hiding a button changes nothing; the API refuses
+   the same action. A designer inviting a user gets
+   `403 YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION` even if they
+   craft the request themselves.
+
 ## Examples
 
 Four runnable proofs, each answering one question:

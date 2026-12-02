@@ -111,7 +111,7 @@ example installs a working component again.
 
 ---
 
-## M6 — Organizations · 9 days
+## M6 — Organizations ✅ `tag m6`
 
 Multi-tenancy for customers who sell to teams. Not required for a single-user site.
 
@@ -134,6 +134,15 @@ Multi-tenancy for customers who sell to teams. Not required for a single-user si
 - Invite → accept → promote → the guarded page flips, revalidating server-side
 - A user in two orgs switches contexts and sees org-scoped data only
 - Removing a member ends their access to org-scoped resources on the next request
+
+**Delivered:** permission vocabulary in config, derived owner/admin/member grants, runtime roles with
+a permission matrix, eight components (`can`, `organization-switcher`, `organization-list`,
+`create-organization`, `organization-members`, `organization-invitations`, `organization-general`,
+`organization-roles`), `/org` and `/org/$slug` preview pages, and server-side enforcement verified.
+
+**Found:** `dynamicAccessControl` is inert without a pre-defined `ac` instance (`MISSING_AC_INSTANCE`,
+501) — a custom `ac` replaces the plugin's defaults rather than extending them, and those defaults omit
+`read`, which makes role management impossible for everyone until `member:read` is added back.
 
 ---
 
