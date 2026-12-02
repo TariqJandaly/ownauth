@@ -9,6 +9,7 @@
       "title": "Auth Provider",
       "description": "Context supplying the client, redirect target and error handler.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [],
@@ -17,6 +18,11 @@
           "path": "src/components/auth/auth-provider.tsx",
           "type": "registry:ui",
           "target": "components/auth/auth-provider.tsx"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -60,6 +66,7 @@
       "title": "Provider Buttons",
       "description": "Social sign-in buttons with a pending state.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -76,6 +83,11 @@
           "path": "src/components/auth/auth-provider.tsx",
           "type": "registry:ui",
           "target": "components/auth/auth-provider.tsx"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -85,6 +97,7 @@
       "title": "Sign In",
       "description": "Email/password sign-in with social providers and mapped errors.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -123,6 +136,11 @@
           "path": "src/lib/auth-flow.ts",
           "type": "registry:lib",
           "target": "lib/auth-flow.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -132,6 +150,7 @@
       "title": "Sign Up",
       "description": "Account creation that parks in the verification state.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -170,6 +189,11 @@
           "path": "src/lib/auth-flow.ts",
           "type": "registry:lib",
           "target": "lib/auth-flow.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -179,6 +203,7 @@
       "title": "Forgot Password",
       "description": "Requests a reset link without revealing whether the address exists.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -207,6 +232,11 @@
           "path": "src/lib/auth-errors.ts",
           "type": "registry:lib",
           "target": "lib/auth-errors.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -216,6 +246,7 @@
       "title": "Reset Password",
       "description": "Sets a new password from the emailed token.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -244,6 +275,11 @@
           "path": "src/lib/auth-errors.ts",
           "type": "registry:lib",
           "target": "lib/auth-errors.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -253,6 +289,7 @@
       "title": "Verify Email",
       "description": "Verifies on mount when a token is present.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -279,6 +316,11 @@
           "path": "src/lib/auth-errors.ts",
           "type": "registry:lib",
           "target": "lib/auth-errors.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -288,6 +330,7 @@
       "title": "Two Factor Challenge",
       "description": "TOTP entry via shadcn InputOTP with a recovery-code toggle.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -326,6 +369,11 @@
           "path": "src/lib/auth-flow.ts",
           "type": "registry:lib",
           "target": "lib/auth-flow.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -372,6 +420,7 @@
       "title": "User Button",
       "description": "Account dropdown with profile, security and sign-out actions.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -399,6 +448,11 @@
           "path": "src/lib/sessions.ts",
           "type": "registry:lib",
           "target": "lib/sessions.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -408,6 +462,7 @@
       "title": "Account Settings",
       "description": "Name, avatar URL and a verified email change.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -443,6 +498,11 @@
           "path": "src/lib/sessions.ts",
           "type": "registry:lib",
           "target": "lib/sessions.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -452,6 +512,7 @@
       "title": "Change Password",
       "description": "Update the password and optionally end every other session.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -476,6 +537,11 @@
           "path": "src/lib/auth-errors.ts",
           "type": "registry:lib",
           "target": "lib/auth-errors.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -485,6 +551,7 @@
       "title": "Active Sessions",
       "description": "Parsed devices, relative timestamps, per-session and bulk revoke.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -513,6 +580,11 @@
           "path": "src/lib/sessions.ts",
           "type": "registry:lib",
           "target": "lib/sessions.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -522,6 +594,7 @@
       "title": "Linked Accounts",
       "description": "Connected providers with link and unlink, keeping one way in.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth"
       ],
       "registryDependencies": [
@@ -545,6 +618,11 @@
           "path": "src/lib/auth-errors.ts",
           "type": "registry:lib",
           "target": "lib/auth-errors.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     },
@@ -554,9 +632,9 @@
       "title": "Security Settings",
       "description": "TOTP enrolment with QR and recovery codes, plus passkey management.",
       "dependencies": [
+        "@better-auth/passkey",
         "better-auth",
-        "qrcode.react",
-        "@better-auth/passkey"
+        "qrcode.react"
       ],
       "registryDependencies": [
         "alert",
@@ -593,6 +671,11 @@
           "path": "src/lib/sessions.ts",
           "type": "registry:lib",
           "target": "lib/sessions.ts"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "lib/auth-client.ts"
         }
       ]
     }
