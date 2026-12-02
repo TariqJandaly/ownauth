@@ -171,11 +171,17 @@ docs/                  component contract
 
 ```bash
 pnpm install
-pnpm -r test          # 28 unit tests
-pnpm -r typecheck
-pnpm --filter @ownauth/auth-service dev
-pnpm --filter @ownauth/auth-service registry:build
+pnpm dev              # auth service on :3000
+pnpm test             # 28 unit tests
+pnpm typecheck
+pnpm registry:build   # rebuild public/r/*.json
 ```
+
+Config resolves from `CONFIG_PATH`, then `./config/auth.config.yaml`, then
+`../../config/auth.config.yaml` — so `pnpm dev` and the container agree on one file at the repo root.
+
+The shadcn primitives import `cn` from the `cn` package (shadcn's own clsx + tailwind-merge
+replacement), not from a local `lib/utils.ts`. Do not add a second `cn` helper.
 
 ## Roadmap
 
