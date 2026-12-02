@@ -14,7 +14,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminApiKeysRouteImport } from './routes/admin/api-keys'
+import { Route as AdminConfigurationRouteImport } from './routes/admin/configuration'
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
+import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminSessionsRouteImport } from './routes/admin/sessions'
 import { Route as AdminTrustRouteImport } from './routes/admin/trust'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -50,9 +54,29 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminApiKeysRoute = AdminApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfigurationRoute = AdminConfigurationRouteImport.update({
+  id: '/configuration',
+  path: '/configuration',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminEventsRoute = AdminEventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSessionsRoute = AdminSessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminTrustRoute = AdminTrustRouteImport.update({
@@ -106,7 +130,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/profile': typeof ProfileRoute
   '/showcase': typeof ShowcaseRoute
+  '/admin/api-keys': typeof AdminApiKeysRoute
+  '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/sessions': typeof AdminSessionsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -122,7 +150,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/profile': typeof ProfileRoute
   '/showcase': typeof ShowcaseRoute
+  '/admin/api-keys': typeof AdminApiKeysRoute
+  '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/sessions': typeof AdminSessionsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -140,7 +172,11 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/profile': typeof ProfileRoute
   '/showcase': typeof ShowcaseRoute
+  '/admin/api-keys': typeof AdminApiKeysRoute
+  '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/sessions': typeof AdminSessionsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -159,7 +195,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/profile'
     | '/showcase'
+    | '/admin/api-keys'
+    | '/admin/configuration'
     | '/admin/events'
+    | '/admin/organizations'
+    | '/admin/sessions'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -175,7 +215,11 @@ export interface FileRouteTypes {
     | '/'
     | '/profile'
     | '/showcase'
+    | '/admin/api-keys'
+    | '/admin/configuration'
     | '/admin/events'
+    | '/admin/organizations'
+    | '/admin/sessions'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -192,7 +236,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/profile'
     | '/showcase'
+    | '/admin/api-keys'
+    | '/admin/configuration'
     | '/admin/events'
+    | '/admin/organizations'
+    | '/admin/sessions'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -256,11 +304,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/api-keys': {
+      id: '/admin/api-keys'
+      path: '/api-keys'
+      fullPath: '/admin/api-keys'
+      preLoaderRoute: typeof AdminApiKeysRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/configuration': {
+      id: '/admin/configuration'
+      path: '/configuration'
+      fullPath: '/admin/configuration'
+      preLoaderRoute: typeof AdminConfigurationRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/events': {
       id: '/admin/events'
       path: '/events'
       fullPath: '/admin/events'
       preLoaderRoute: typeof AdminEventsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/organizations': {
+      id: '/admin/organizations'
+      path: '/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/sessions': {
+      id: '/admin/sessions'
+      path: '/sessions'
+      fullPath: '/admin/sessions'
+      preLoaderRoute: typeof AdminSessionsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/trust': {
@@ -330,14 +406,22 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminApiKeysRoute: typeof AdminApiKeysRoute
+  AdminConfigurationRoute: typeof AdminConfigurationRoute
   AdminEventsRoute: typeof AdminEventsRoute
+  AdminOrganizationsRoute: typeof AdminOrganizationsRoute
+  AdminSessionsRoute: typeof AdminSessionsRoute
   AdminTrustRoute: typeof AdminTrustRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminApiKeysRoute: AdminApiKeysRoute,
+  AdminConfigurationRoute: AdminConfigurationRoute,
   AdminEventsRoute: AdminEventsRoute,
+  AdminOrganizationsRoute: AdminOrganizationsRoute,
+  AdminSessionsRoute: AdminSessionsRoute,
   AdminTrustRoute: AdminTrustRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,

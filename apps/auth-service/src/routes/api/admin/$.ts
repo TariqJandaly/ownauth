@@ -8,11 +8,15 @@ import {
 	unbanUser,
 } from "@/lib/admin-actions";
 import {
-	getOverview,
-	getUserDetail,
-	listAudit,
-	listUsers,
-} from "@/lib/admin-data";
+	configView,
+	getOrganization,
+	listApiKeys,
+	listOrganizations,
+	listSessions,
+	listUsersFiltered,
+} from "@/lib/admin-console";
+import { getUserDetail, listAudit } from "@/lib/admin-data";
+import { consoleOverview } from "@/lib/admin-overview";
 import {
 	adminEnabled,
 	adminFromHeaders,
@@ -21,10 +25,6 @@ import {
 import { ensureReady } from "@/lib/bootstrap";
 import { trustReport } from "@/lib/trust";
 
-/**
- * Admin API. Every path re-checks the session and role; the console's route
- * guard is a convenience, not the control.
- */
 function json(body: unknown, status = 200): Response {
 	return Response.json(body, {
 		status,
@@ -53,7 +53,6 @@ export const Route = createFileRoute("/api/admin/$")({
 				await ensureReady();
 				if (!adminEnabled())
 					return json({ error: "admin plugin is not enabled" }, 404);
-
 				const actor = await adminFromHeaders(request.headers);
 				if (!actor) return json({ error: "admin role required" }, 403);
 
@@ -61,16 +60,42 @@ export const Route = createFileRoute("/api/admin/$")({
 				const url = new URL(request.url);
 
 				try {
-					if (parts.length === 0) return json(await getOverview());
+					if (parts.length === 0) return json(await consoleOverview());
 					if (parts[0] === "events")
-						return json(await listAudit({ limit: 100 }));
+						return json(await listAudit({ limit: 200 }));
 					if (parts[0] === "trust") return json(await trustReport());
+					if (parts[0] === "configuration") return json(configView());
 					if (parts[0] === "roles") return json({ roles: adminRoles() });
+					if (parts[0] === "sessions") return json(await listSessions(200));
+					if (parts[0] === "api-keys") return json(await listApiKeys());
+
+					if (parts[0] === "organizations" && parts.length === 1) {
+						return json(await listOrganizations());
+					}
+					if (parts[0] === "organizations" && parts[1]) {
+						const detail = await getOrganization(parts[1]);
+						return detail
+							? json(detail)
+							: json({ error: "organization not found" }, 404);
+					}
+
 					if (parts[0] === "users" && parts.length === 1) {
+						const state = (url.searchParams.get("state") ?? "all") as
+							| "all"
+							| "verified"
+							| "unverified"
+							| "banned"
+							| "admin";
+						const sort = (url.searchParams.get("sort") ?? "newest") as
+							| "newest"
+							| "oldest"
+							| "email";
 						return json(
-							await listUsers({
+							await listUsersFiltered({
 								q: url.searchParams.get("q") ?? "",
 								page: Number(url.searchParams.get("page") ?? "1"),
+								state,
+								sort,
 							}),
 						);
 					}
@@ -80,6 +105,7 @@ export const Route = createFileRoute("/api/admin/$")({
 							? json(detail)
 							: json({ error: "user not found" }, 404);
 					}
+
 					return json({ error: "not found" }, 404);
 				} catch (error) {
 					return json(
@@ -99,47 +125,100 @@ export const Route = createFileRoute("/api/admin/$")({
 				await ensureReady();
 				if (!adminEnabled())
 					return json({ error: "admin plugin is not enabled" }, 404);
-
 				const actor = await adminFromHeaders(request.headers);
 				if (!actor) return json({ error: "admin role required" }, 403);
 
 				const parts = (params._splat ?? "").split("/").filter(Boolean);
-				const [scope, userId, action] = parts;
-
-				if (scope !== "users" || !userId || !action) {
-					return json({ error: "not found" }, 404);
-				}
-				if (userId === actor.id && action !== "sessions") {
-					// Locking yourself out of the console is never the intended action.
-					return json({ error: "refusing to modify your own account" }, 400);
-				}
+				const [scope, id, action] = parts;
 
 				try {
+					// Bulk ban: one request, one audit row per user.
+					if (scope === "users" && id === "bulk" && action === "ban") {
+						const body = await readJson<{ ids?: string[]; reason?: string }>(
+							request,
+						);
+						const ids = (body.ids ?? []).filter(
+							(candidate) => candidate !== actor.id,
+						);
+						if (ids.length === 0)
+							return json({ error: "no users selected" }, 400);
+						let affected = 0;
+						for (const userId of ids) {
+							await banUser(request.headers, actor, userId, {
+								reason: body.reason,
+							});
+							affected += 1;
+						}
+						return json({ ok: true, affected });
+					}
+
+					if (scope === "api-keys" && id === "create") {
+						const body = await readJson<{ name?: string }>(request);
+						const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
+						const response = await fetch(`${base}/api/auth/api-key/create`, {
+							method: "POST",
+							headers: {
+								"content-type": "application/json",
+								cookie: request.headers.get("cookie") ?? "",
+								origin: base,
+							},
+							body: JSON.stringify({ name: body.name ?? "key" }),
+						});
+						const payload = await response.text();
+						return new Response(payload, {
+							status: response.status,
+							headers: {
+								"content-type": "application/json",
+								"cache-control": "no-store",
+							},
+						});
+					}
+
+					if (scope === "api-keys" && id === "revoke" && action) {
+						const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
+						const response = await fetch(`${base}/api/auth/api-key/delete`, {
+							method: "POST",
+							headers: {
+								"content-type": "application/json",
+								cookie: request.headers.get("cookie") ?? "",
+								origin: base,
+							},
+							body: JSON.stringify({ keyId: action }),
+						});
+						return json({ ok: response.ok }, response.ok ? 200 : 400);
+					}
+
+					if (scope !== "users" || !id || !action)
+						return json({ error: "not found" }, 404);
+					if (id === actor.id && action !== "sessions") {
+						return json({ error: "refusing to modify your own account" }, 400);
+					}
+
 					switch (action) {
 						case "ban": {
 							const body = await readJson<{ reason?: string; days?: number }>(
 								request,
 							);
-							await banUser(request.headers, actor, userId, body);
+							await banUser(request.headers, actor, id, body);
 							return json({ ok: true });
 						}
 						case "unban":
-							await unbanUser(request.headers, actor, userId);
+							await unbanUser(request.headers, actor, id);
 							return json({ ok: true });
 						case "revoke-sessions":
-							await revokeSessions(request.headers, actor, userId);
+							await revokeSessions(request.headers, actor, id);
 							return json({ ok: true });
 						case "role": {
 							const body = await readJson<{ role?: string }>(request);
 							if (!body.role) return json({ error: "role is required" }, 400);
-							await setRole(request.headers, actor, userId, body.role);
+							await setRole(request.headers, actor, id, body.role);
 							return json({ ok: true });
 						}
 						case "delete":
-							await removeUser(request.headers, actor, userId);
+							await removeUser(request.headers, actor, id);
 							return json({ ok: true });
 						case "impersonate": {
-							const result = await impersonate(request.headers, actor, userId);
+							const result = await impersonate(request.headers, actor, id);
 							const headers = new Headers({ "cache-control": "no-store" });
 							const cookie = result.headers.get("set-cookie");
 							if (cookie) headers.set("set-cookie", cookie);
