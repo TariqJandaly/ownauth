@@ -1,7 +1,7 @@
 import { apiKey } from "@better-auth/api-key";
 import { passkey } from "@better-auth/passkey";
 import type { AuthPlugin, PluginFactories } from "@ownauth/core";
-import { jwt, organization, twoFactor } from "better-auth/plugins";
+import { admin, jwt, organization, twoFactor } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 type Opt = Record<string, unknown> | undefined;
@@ -19,6 +19,20 @@ export const pluginFactories = {
 		return organization({ teams } as unknown as Parameters<
 			typeof organization
 		>[0]);
+	},
+
+	admin: (options: Opt) => {
+		const adminRoles = (options?.adminRoles as string[] | undefined) ?? [
+			"admin",
+		];
+		const defaultRole = (options?.defaultRole as string | undefined) ?? "user";
+		const impersonationSessionDuration =
+			options?.impersonationSessionDuration as number | undefined;
+		return admin({
+			adminRoles,
+			defaultRole,
+			...(impersonationSessionDuration ? { impersonationSessionDuration } : {}),
+		} as Parameters<typeof admin>[0]);
 	},
 
 	twoFactor: (options: Opt) => {

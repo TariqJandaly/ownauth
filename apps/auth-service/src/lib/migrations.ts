@@ -133,8 +133,10 @@ async function bootstrapAdmin(
 	const existing = await client.query(
 		`SELECT admin_user_id FROM ${OPS_SCHEMA}.bootstrap WHERE id = 1`,
 	);
-	if (existing.rowCount && existing.rowCount > 0)
+	if (existing.rowCount && existing.rowCount > 0) {
+		await promoteToAdmin(client, existing.rows[0].admin_user_id);
 		return { created: false, email };
+	}
 
 	const password =
 		process.env.BOOTSTRAP_ADMIN_PASSWORD ??
@@ -148,12 +150,35 @@ async function bootstrapAdmin(
      ON CONFLICT (id) DO NOTHING`,
 		[email, result.user.id],
 	);
+	await promoteToAdmin(client, result.user.id);
 
 	if (!process.env.BOOTSTRAP_ADMIN_PASSWORD) {
 		// Printed once. Set BOOTSTRAP_ADMIN_PASSWORD to avoid this.
 		console.info(`[ownauth] bootstrap admin created: ${email} / ${password}`);
 	}
 	return { created: true, email };
+}
+
+/**
+ * The bootstrap account must hold the role the admin plugin trusts, otherwise
+ * the first login cannot open the console it was created for. Idempotent, and a
+ * no-op when the plugin is disabled (the column does not exist then).
+ */
+async function promoteToAdmin(
+	client: { query: (sql: string, values?: unknown[]) => Promise<unknown> },
+	userId: string | null,
+): Promise<void> {
+	if (!userId) return;
+	const { config } = getConfig();
+	if (!config.plugins.admin) return;
+	const schemaRef =
+		config.database.mode === "schema"
+			? `"${config.database.schema}"`
+			: "public";
+	await client.query(
+		`UPDATE ${schemaRef}."user" SET role = 'admin' WHERE id = $1 AND role <> 'admin'`,
+		[userId],
+	);
 }
 
 /**

@@ -1,10 +1,15 @@
-export {
-  ConfigSchema,
-  CONFIG_VERSION,
-  SUPPORTED_PLUGIN_KEYS,
-  type OwnAuthConfig,
-  type Plugins,
-  type SupportedPluginKey,
-} from "./schema";
 export { ConfigError, explainZodError } from "./errors";
-export { loadConfig, parseConfig, interpolate, type LoadedConfig } from "./load";
+export {
+	interpolate,
+	type LoadedConfig,
+	loadConfig,
+	parseConfig,
+} from "./load";
+export {
+	CONFIG_VERSION,
+	ConfigSchema,
+	type OwnAuthConfig,
+	type Plugins,
+	SUPPORTED_PLUGIN_KEYS,
+	type SupportedPluginKey,
+} from "./schema";

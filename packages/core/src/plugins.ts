@@ -2,8 +2,8 @@ import type { Plugins } from "@ownauth/config";
 
 /** Minimal structural shape of a Better Auth plugin. */
 export interface AuthPlugin {
-  id: string;
-  options?: Record<string, unknown>;
+	id: string;
+	options?: Record<string, unknown>;
 }
 
 /**
@@ -11,11 +11,12 @@ export interface AuthPlugin {
  * Adding a key is a permanent support commitment.
  */
 export const PLUGIN_KEYS = [
-  "organization",
-  "twoFactor",
-  "passkey",
-  "apiKey",
-  "jwt",
+	"organization",
+	"admin",
+	"twoFactor",
+	"passkey",
+	"apiKey",
+	"jwt",
 ] as const;
 
 export type EnabledPluginKey = (typeof PLUGIN_KEYS)[number];
@@ -25,20 +26,22 @@ export type EnabledPluginKey = (typeof PLUGIN_KEYS)[number];
  * (Zod normalises object keys to schema order, so "declared order" is a lie).
  */
 export const PLUGIN_ORDER = [
-  "organization",
-  "jwt",
-  "twoFactor",
-  "passkey",
-  "apiKey",
+	"organization",
+	"admin",
+	"jwt",
+	"twoFactor",
+	"passkey",
+	"apiKey",
 ] as const satisfies readonly EnabledPluginKey[];
 
 /** Real Better Auth plugin ids, asserted in tests and at boot. */
 export const BETTER_AUTH_PLUGIN_IDS: Record<EnabledPluginKey, string> = {
-  organization: "organization",
-  twoFactor: "two-factor",
-  passkey: "passkey",
-  apiKey: "api-key",
-  jwt: "jwt",
+	organization: "organization",
+	admin: "admin",
+	twoFactor: "two-factor",
+	passkey: "passkey",
+	apiKey: "api-key",
+	jwt: "jwt",
 };
 
 export type PluginFactory = (options: unknown) => AuthPlugin;
@@ -51,14 +54,14 @@ export type PluginFactory = (options: unknown) => AuthPlugin;
 export type PluginFactories = Record<EnabledPluginKey, PluginFactory>;
 
 export function isEnabledPluginKey(key: string): key is EnabledPluginKey {
-  return (PLUGIN_KEYS as readonly string[]).includes(key);
+	return (PLUGIN_KEYS as readonly string[]).includes(key);
 }
 
 /** Not a Better Auth plugin: framework cookie glue that MUST come last. */
 export const COOKIES_PLUGIN_ID = "tanstack-start-cookies";
 
 export function tanstackStartCookies(): AuthPlugin {
-  return { id: COOKIES_PLUGIN_ID };
+	return { id: COOKIES_PLUGIN_ID };
 }
 
 export type PluginsConfig = Plugins;
