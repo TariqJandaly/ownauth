@@ -8,11 +8,13 @@ and no outbound calls to anyone.
 docker compose up -d   # → http://localhost:3000
 ```
 
-**Status: M1 — the auth surface works.** Sign in, sign up, verification, password reset and 2FA are live
-and every component is published to the registry. Organizations (M3) and the admin dashboard (M4) are next.
+**Status: M2 — accounts work end to end.** Sign in, sign up, verification, password reset, 2FA, profile,
+avatar, email change, password change, session management, linked providers and passkeys. Thirteen
+components published to the registry. Organizations (M3) and the admin dashboard (M4) are next.
 
 | Surface | Where |
 |---|---|
+| **Your account** | **`/profile`** — server-guarded, no signed-out flash |
 | Sign in / sign up | `/auth/sign-in`, `/auth/sign-up` |
 | Password reset | `/auth/forgot-password`, `/auth/reset-password` |
 | Email verification | `/auth/verify-email` |
@@ -43,6 +45,12 @@ in a Postgres you own, and nothing phoning home.
 | Auth flow state machine (`nextFlowState`) | ✅ |
 | Component showcase at `/showcase` | ✅ |
 | Email: console, Resend, SMTP | ✅ |
+| Profile, avatar, verified email change | ✅ |
+| Password change with session revocation | ✅ |
+| Active sessions with device parsing and per-session revoke | ✅ |
+| Linked providers (link / unlink, keeps one way in) | ✅ |
+| TOTP enrolment with QR + recovery codes, passkey management | ✅ |
+| Boot guard: refuses to start if `BETTER_AUTH_SECRET` no longer matches | ✅ |
 | shadcn registry install loop | ✅ |
 | Docker image, compose stack with healthchecks | ✅ |
 | Organizations UI | M3 |
@@ -93,6 +101,13 @@ and the `lib/auth-errors.ts` + `lib/auth-flow.ts` copies — plus whatever shadc
 | `reset-password` | Emailed token → new password |
 | `verify-email` | Verifies on mount |
 | `two-factor-challenge` | TOTP + recovery code toggle |
+| `user-avatar` | Avatar with initials fallback |
+| `user-button` | Account dropdown with sign-out |
+| `account-settings` | Name, avatar URL, verified email change |
+| `change-password` | Password update, optional session revocation |
+| `active-sessions` | Device list, relative times, revoke |
+| `linked-accounts` | Connected providers, link and unlink |
+| `security-settings` | 2FA enrolment (QR + codes) and passkeys |
 
 See `docs/component-contract.md` for the five rules every component obeys.
 
@@ -155,6 +170,9 @@ Enforced in code, not convention — each is a bug that is expensive to find lat
 7. **Ops tables are always `ownauth.*`.**
 8. **Errors are described, never printed raw.** `describeAuthError` maps codes to sentences.
 9. **Multi-step auth is a state machine.** `nextFlowState` owns transitions; illegal events park.
+10. **The secret is fingerprinted at boot.** JWKS keys are encrypted with `BETTER_AUTH_SECRET`; a changed
+    secret means unreadable keys and 500s on every session check, so the service refuses to start and
+    says why instead.
 
 ## Repository layout
 
@@ -172,7 +190,7 @@ docs/                  component contract
 ```bash
 pnpm install
 pnpm dev              # auth service on :3000
-pnpm test             # 28 unit tests
+pnpm test             # 42 unit tests
 pnpm typecheck
 pnpm registry:build   # rebuild public/r/*.json
 ```
@@ -189,7 +207,7 @@ replacement), not from a local `lib/utils.ts`. Do not add a second `cn` helper.
 |---|---|
 | M0 ✅ | Foundation, config, migrations, container |
 | M1 ✅ | Auth block: 10 registry components, errors, flow machine, SMTP |
-| M2 | Account block: profile, security, sessions, 2FA enrolment, passkeys |
+| M2 ✅ | Account block: profile, security, sessions, 2FA enrolment, passkeys |
 | M3 | Organizations: switcher, members, invitations, roles |
 | M4 | Admin dashboard |
 | M5 | OpenAPI, any-language integration examples |
