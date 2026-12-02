@@ -13,6 +13,8 @@ RUN pnpm install --frozen-lockfile
 # --- build: emit the self-contained nitro server -----------------------------
 FROM deps AS build
 COPY . .
+# public/r is gitignored: build it here or a fresh clone serves an empty registry
+RUN pnpm --filter @ownauth/auth-service registry:build
 RUN pnpm --filter @ownauth/auth-service build
 
 # --- runtime: .output only (4.7 MB, bundles its own modules) -----------------

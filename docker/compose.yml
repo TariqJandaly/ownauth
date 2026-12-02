@@ -51,7 +51,6 @@ services:
   # in their own schema so app queries can join them.
   auth-schema:
     image: ownauth:dev
-    container_name: docker-auth-schema-1
     depends_on:
       db:
         condition: service_healthy

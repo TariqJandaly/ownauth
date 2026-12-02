@@ -17,3 +17,5 @@ examples/*/node_modules
 examples/next-app/.next
 examples/next-app/.env.local
 examples/next-app/next-env.d.ts
+# settings writer keeps the previous config next to the live one
+config/*.bak
