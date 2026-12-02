@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SetupRouteImport } from './routes/setup'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminApiKeysRouteImport } from './routes/admin/api-keys'
@@ -24,6 +25,7 @@ import { Route as AdminTrustRouteImport } from './routes/admin/trust'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiOpenapiDotjsonRouteImport } from './routes/api/openapi[.]json'
+import { Route as ApiSetupRouteImport } from './routes/api/setup'
 import { Route as AuthPathRouteImport } from './routes/auth/$path'
 import { Route as OrgIndexRouteImport } from './routes/org/index'
 import { Route as OrgSlugRouteImport } from './routes/org/$slug'
@@ -43,6 +45,11 @@ const AdminRoute = AdminRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShowcaseRoute = ShowcaseRouteImport.update({
@@ -105,6 +112,11 @@ const ApiOpenapiDotjsonRoute = ApiOpenapiDotjsonRouteImport.update({
   path: '/api/openapi.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSetupRoute = ApiSetupRouteImport.update({
+  id: '/api/setup',
+  path: '/api/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthPathRoute = AuthPathRouteImport.update({
   id: '/auth/$path',
   path: '/auth/$path',
@@ -135,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/profile': typeof ProfileRoute
+  '/setup': typeof SetupRoute
   '/showcase': typeof ShowcaseRoute
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
@@ -146,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
+  '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
   '/org/$slug': typeof OrgSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -156,6 +170,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/profile': typeof ProfileRoute
+  '/setup': typeof SetupRoute
   '/showcase': typeof ShowcaseRoute
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
@@ -167,6 +182,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
+  '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
   '/org/$slug': typeof OrgSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -179,6 +195,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/profile': typeof ProfileRoute
+  '/setup': typeof SetupRoute
   '/showcase': typeof ShowcaseRoute
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
@@ -190,6 +207,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
+  '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
   '/org/$slug': typeof OrgSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -203,6 +221,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/profile'
+    | '/setup'
     | '/showcase'
     | '/admin/api-keys'
     | '/admin/configuration'
@@ -214,6 +233,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/health'
     | '/api/openapi.json'
+    | '/api/setup'
     | '/auth/$path'
     | '/org/$slug'
     | '/admin/'
@@ -224,6 +244,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/profile'
+    | '/setup'
     | '/showcase'
     | '/admin/api-keys'
     | '/admin/configuration'
@@ -235,6 +256,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/health'
     | '/api/openapi.json'
+    | '/api/setup'
     | '/auth/$path'
     | '/org/$slug'
     | '/admin'
@@ -246,6 +268,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/profile'
+    | '/setup'
     | '/showcase'
     | '/admin/api-keys'
     | '/admin/configuration'
@@ -257,6 +280,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/health'
     | '/api/openapi.json'
+    | '/api/setup'
     | '/auth/$path'
     | '/org/$slug'
     | '/admin/'
@@ -269,9 +293,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   ProfileRoute: typeof ProfileRoute
+  SetupRoute: typeof SetupRoute
   ShowcaseRoute: typeof ShowcaseRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
+  ApiSetupRoute: typeof ApiSetupRoute
   AuthPathRoute: typeof AuthPathRoute
   OrgSlugRoute: typeof OrgSlugRoute
   OrgIndexRoute: typeof OrgIndexRoute
@@ -300,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/showcase': {
@@ -386,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/setup': {
+      id: '/api/setup'
+      path: '/api/setup'
+      fullPath: '/api/setup'
+      preLoaderRoute: typeof ApiSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/$path': {
       id: '/auth/$path'
       path: '/auth/$path'
@@ -454,9 +494,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   ProfileRoute: ProfileRoute,
+  SetupRoute: SetupRoute,
   ShowcaseRoute: ShowcaseRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
+  ApiSetupRoute: ApiSetupRoute,
   AuthPathRoute: AuthPathRoute,
   OrgSlugRoute: OrgSlugRoute,
   OrgIndexRoute: OrgIndexRoute,

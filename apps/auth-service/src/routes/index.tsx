@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { readAdmin } from "@/lib/admin-auth";
 import { readUiFlags } from "@/lib/server-config";
+import { readSetupState } from "@/lib/setup-state";
 
 /**
  * The product's root is the console, not a page describing it. An admin lands
@@ -9,6 +10,8 @@ import { readUiFlags } from "@/lib/server-config";
  */
 export const Route = createFileRoute("/")({
 	beforeLoad: async () => {
+		const setup = await readSetupState();
+		if (setup.needsSetup) throw redirect({ to: "/setup" });
 		const me = await readAdmin();
 		if (me) throw redirect({ to: "/admin" });
 		const { preview } = await readUiFlags();
