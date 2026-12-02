@@ -46,5 +46,34 @@ services:
       retries: 12
       start_period: 25s
 
+  # Second instance proving database.mode: schema — same database, auth tables
+  # in their own schema so app queries can join them.
+  auth-schema:
+    image: ownauth:dev
+    container_name: docker-auth-schema-1
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CONFIG_PATH: /app/config/auth.schema-mode.yaml
+      DATABASE_URL: postgresql://ownauth:${POSTGRES_PASSWORD:-ownauth}@db:5432/ownauth
+      BASE_URL: http://127.0.0.1:3101
+      TRUSTED_ORIGINS: http://127.0.0.1:3101
+      # Same database, so the same secret: the fingerprint guard is per database.
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      APP_VERSION: ${APP_VERSION:-dev}
+      PORT: "3000"
+    ports:
+      - "3101:3000"
+    volumes:
+      - ../config:/app/config:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+
 volumes:
   auth-data:

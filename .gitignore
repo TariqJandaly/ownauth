@@ -11,3 +11,9 @@ dist/
 coverage/
 # built shadcn registry output (regenerate with pnpm registry:build)
 apps/auth-service/public/r/
+
+# examples
+examples/*/node_modules
+examples/next-app/.next
+examples/next-app/.env.local
+examples/next-app/next-env.d.ts

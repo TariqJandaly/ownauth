@@ -81,7 +81,7 @@ trail, and the trust panel. Self-modification refused. Every `/api/admin/*` call
 
 ---
 
-## M5 — Integration · 4 days
+## M5 — Integration ✅ `tag m5`
 
 Proof that a real app can use this, with copyable code.
 
@@ -97,6 +97,17 @@ Proof that a real app can use this, with copyable code.
 - The Express example authenticates using only `jose`
 - The join query returns user + app rows in one statement
 - Following the README alone, the examples run on a clean machine
+
+**Delivered:** OpenAPI document at `/api/openapi.json` (89 paths, generated from the live plugin
+set) · `examples/next-app` with a registry-installed sign-in and a server-verified `/protected` ·
+`examples/express-api` verifying EdDSA tokens with `jose` alone · `examples/schema-mode` proving
+`database.mode: schema` with a cross-schema join · Python verifier run against the live instance, Go and
+Ruby references.
+
+**Found:** the built registry had not been regenerated since the client gained `__OWNAUTH_URL__`
+resolution, so every consumer got a same-origin client and posted to its own host. The registry build
+now runs `npx shadcn@latest build` (the script called a binary that was never installed), and the
+example installs a working component again.
 
 ---
 

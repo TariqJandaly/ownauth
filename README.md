@@ -112,6 +112,20 @@ listed in `TRUSTED_ORIGINS`. Untrusted origins get a 403 preflight and no CORS h
 `auth.customer.com` shares a first-party cookie; `auth.example.com` serving a site on `customer.com`
 would be a third-party cookie, which browsers block regardless of configuration.
 
+## Examples
+
+Four runnable proofs, each answering one question:
+
+| Directory | Question it answers | Status |
+|---|---|---|
+| `examples/next-app` | can a Next.js app own its UI and still use this as its accounts? | **runs** — registry component installed, `/protected` verifies server-side |
+| `examples/express-api` | can a non-Better-Auth backend trust the tokens? | **runs** — `jose` only, no ownauth dependency |
+| `examples/schema-mode` | do the auth tables live in *my* database, joinable to my tables? | **runs** — one query joins `auth."user"` to `public.app_note` |
+| `examples/jwks` | what does a Go/Python/Ruby service need to implement? | Python **verified**; Go and Ruby are references, toolchains absent here |
+
+Each has its own README with the exact commands. The public API surface they
+exercise is documented in machine-readable form at `/api/openapi.json`.
+
 ## Admin console
 
 `/admin`, served by this instance, for the operator only. A session without a
