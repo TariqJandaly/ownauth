@@ -2,15 +2,19 @@ import { Pool } from "pg";
 import { getConfig } from "./config";
 import { state } from "./state";
 
-/** Attach a search_path so auth tables land in their own schema in shared-DB mode. */
+/**
+ * Every connection states its schema. Leaving `dedicated` to the server default
+ * let the auth tables be created in one schema and read from another — a
+ * split brain whose only symptom was "column \"role\" does not exist" at boot.
+ */
 export function withSearchPath(
 	url: string,
 	mode: "dedicated" | "schema",
 	schema: string,
 ): string {
-	if (mode !== "schema") return url;
+	const target = mode === "schema" ? schema : "public";
 	const parsed = new URL(url);
-	parsed.searchParams.set("options", `-c search_path=${schema}`);
+	parsed.searchParams.set("options", `-c search_path=${target}`);
 	return parsed.toString();
 }
 
@@ -39,12 +43,21 @@ export function getPool(): Pool {
 	return pool;
 }
 
-/** Schema creation and advisory locks must not depend on search_path. */
+/**
+ * Schema creation and advisory locks always name their tables, but the pool
+ * still resolves the auth schema: a migrator on a different search_path than
+ * the app writes the columns in the wrong place.
+ */
 export function createAdminPool(): Pool {
 	const url = process.env.DATABASE_URL;
 	if (!url) throw new Error("DATABASE_URL is required");
+	const { config } = getConfig();
 	return new Pool({
-		connectionString: url,
+		connectionString: withSearchPath(
+			url,
+			config.database.mode,
+			config.database.schema,
+		),
 		max: 1,
 		connectionTimeoutMillis: 10_000,
 	});
