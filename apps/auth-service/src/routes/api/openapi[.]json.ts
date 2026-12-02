@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ensureReady } from "@/lib/bootstrap";
 import { getConfig } from "@/lib/config";
+import { internalOrigin } from "@/lib/internal";
 
 /**
  * The spec at a path we own, not at the plugin's internal route. Documented
@@ -20,9 +21,10 @@ export const Route = createFileRoute("/api/openapi.json")({
 				}
 
 				await ensureReady();
-				const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
+				// A call to ourselves: BASE_URL may be a public https host whose port
+				// is not listening inside this container.
 				const upstream = await fetch(
-					`${base}/api/auth/open-api/generate-schema`,
+					`${internalOrigin()}/api/auth/open-api/generate-schema`,
 					{
 						headers: { accept: "application/json" },
 					},

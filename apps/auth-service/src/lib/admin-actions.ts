@@ -1,5 +1,6 @@
 import type { AdminIdentity } from "@/lib/admin-session";
 import { getPool } from "@/lib/db";
+import { internalOrigin, publicOrigin } from "@/lib/internal";
 
 /**
  * Every mutation is (a) performed through Better Auth's own admin endpoints so
@@ -41,24 +42,17 @@ export async function recordAudit(
 	);
 }
 
-function baseUrl(): string {
-	const url = process.env.BASE_URL;
-	if (!url) throw new Error("BASE_URL is required");
-	return url.replace(/\/$/, "");
-}
-
 async function callAuth(
 	path: string,
 	headers: Headers,
 	body?: unknown,
 ): Promise<Response> {
-	const base = baseUrl();
-	const response = await fetch(`${base}/api/auth${path}`, {
+	const response = await fetch(`${internalOrigin()}/api/auth${path}`, {
 		method: "POST",
 		headers: {
 			"content-type": "application/json",
 			cookie: headers.get("cookie") ?? "",
-			origin: base,
+			origin: publicOrigin(),
 		},
 		body: body === undefined ? undefined : JSON.stringify(body),
 		redirect: "manual",

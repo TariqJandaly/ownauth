@@ -24,6 +24,7 @@ import {
 	adminRoles,
 } from "@/lib/admin-session";
 import { ensureReady } from "@/lib/bootstrap";
+import { internalOrigin, publicOrigin } from "@/lib/internal";
 import {
 	type EditableSettings,
 	readSettings,
@@ -177,16 +178,18 @@ export const Route = createFileRoute("/api/admin/$")({
 
 					if (scope === "api-keys" && id === "create") {
 						const body = await readJson<{ name?: string }>(request);
-						const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
-						const response = await fetch(`${base}/api/auth/api-key/create`, {
-							method: "POST",
-							headers: {
-								"content-type": "application/json",
-								cookie: request.headers.get("cookie") ?? "",
-								origin: base,
+						const response = await fetch(
+							`${internalOrigin()}/api/auth/api-key/create`,
+							{
+								method: "POST",
+								headers: {
+									"content-type": "application/json",
+									cookie: request.headers.get("cookie") ?? "",
+									origin: publicOrigin(),
+								},
+								body: JSON.stringify({ name: body.name ?? "key" }),
 							},
-							body: JSON.stringify({ name: body.name ?? "key" }),
-						});
+						);
 						const payload = await response.text();
 						return new Response(payload, {
 							status: response.status,
@@ -198,16 +201,18 @@ export const Route = createFileRoute("/api/admin/$")({
 					}
 
 					if (scope === "api-keys" && id === "revoke" && action) {
-						const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
-						const response = await fetch(`${base}/api/auth/api-key/delete`, {
-							method: "POST",
-							headers: {
-								"content-type": "application/json",
-								cookie: request.headers.get("cookie") ?? "",
-								origin: base,
+						const response = await fetch(
+							`${internalOrigin()}/api/auth/api-key/delete`,
+							{
+								method: "POST",
+								headers: {
+									"content-type": "application/json",
+									cookie: request.headers.get("cookie") ?? "",
+									origin: publicOrigin(),
+								},
+								body: JSON.stringify({ keyId: action }),
 							},
-							body: JSON.stringify({ keyId: action }),
-						});
+						);
 						return json({ ok: response.ok }, response.ok ? 200 : 400);
 					}
 

@@ -1,5 +1,6 @@
 import { getConfig } from "@/lib/config";
 import { getPool } from "@/lib/db";
+import { internalOrigin, publicOrigin } from "@/lib/internal";
 
 /**
  * First-run setup. An instance with zero users cannot be administered, so it
@@ -42,10 +43,10 @@ export async function createFirstAdmin(input: SetupInput): Promise<Response> {
 		);
 	}
 
-	const base = (process.env.BASE_URL ?? "").replace(/\/$/, "");
-	const response = await fetch(`${base}/api/auth/sign-up/email`, {
+	const response = await fetch(`${internalOrigin()}/api/auth/sign-up/email`, {
 		method: "POST",
-		headers: { "content-type": "application/json", origin: base },
+		// The Origin header is what Better Auth trusts; the connection is local.
+		headers: { "content-type": "application/json", origin: publicOrigin() },
 		body: JSON.stringify({
 			name: input.name?.trim() || "Administrator",
 			email: input.email.trim(),
