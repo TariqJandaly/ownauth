@@ -7,8 +7,9 @@ export interface MailMessage {
 }
 
 /**
- * M0 supports the console provider (prints the link) and Resend over fetch.
- * SMTP lands with the email block in M1.
+ * Three providers: console (writes the link to the service log), resend (HTTP
+ * API) and smtp (nodemailer). SMTP is imported lazily so a console deployment
+ * carries no mail dependency at boot.
  */
 export async function sendMail(message: MailMessage): Promise<void> {
   const { config } = getConfig();
@@ -58,7 +59,7 @@ export async function sendMail(message: MailMessage): Promise<void> {
     }
     default:
       throw new Error(
-        `email.provider "${config.email.provider}" is not implemented in this build; use console, resend or smtp`,
+        `email.provider "${config.email.provider}" is not a supported provider; use console, resend or smtp`,
       );
   }
 }
