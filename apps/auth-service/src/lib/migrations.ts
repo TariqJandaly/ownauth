@@ -116,12 +116,19 @@ async function guardSecret(client: PoolClient): Promise<"new" | "unchanged"> {
   ]);
 }
 
-async function bootstrapAdmin(): Promise<{ created: boolean; email: string | null }> {
+/**
+ * Takes the already-locked client instead of opening its own pool. Creating a
+ * second Pool here leaked a connection on every boot (and on every retry of a
+ * failed boot, since `ready` is cleared on error).
+ */
+async function bootstrapAdmin(
+  client: PoolClient,
+): Promise<{ created: boolean; email: string | null }> {
   const email = process.env.BOOTSTRAP_ADMIN_EMAIL;
   if (!email) return { created: false, email: null };
 
   const auth = getAuth();
-  const existing = await createAdminPool().query(
+  const existing = await client.query(
     `SELECT admin_user_id FROM ${OPS_SCHEMA}.bootstrap WHERE id = 1`,
   );
   if (existing.rowCount && existing.rowCount > 0) return { created: false, email };
@@ -131,7 +138,7 @@ async function bootstrapAdmin(): Promise<{ created: boolean; email: string | nul
     body: { email, password, name: "Administrator" },
   });
 
-  await createAdminPool().query(
+  await client.query(
     `INSERT INTO ${OPS_SCHEMA}.bootstrap (id, admin_email, admin_user_id) VALUES (1, $1, $2)
      ON CONFLICT (id) DO NOTHING`,
     [email, result.user.id],
@@ -168,7 +175,7 @@ export async function migrate(): Promise<MigrationReport> {
 
     await applyOpsSchema(client);
     await guardSecret(client);
-    const bootstrap = await bootstrapAdmin();
+    const bootstrap = await bootstrapAdmin(client);
 
     return {
       schema: config.database.mode === "schema" ? config.database.schema : "public",
