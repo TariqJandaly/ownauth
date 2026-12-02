@@ -55,7 +55,7 @@ signing up and reading its own session.
 
 ---
 
-## M4 — Admin console · 5 days
+## M4 — Admin console ✅ `tag m4`
 
 The only UI ownauth owns. Everything an operator needs so that managing users never means `psql`.
 
@@ -74,6 +74,10 @@ The only UI ownauth owns. Everything an operator needs so that managing users ne
 - Every admin mutation produces an audit row with actor, target, timestamp
 - `/admin` is unreachable (404 or redirect) for a non-admin session
 - The trust panel correctly reports a deliberately broken `TRUSTED_ORIGINS`
+
+**Delivered:** `/admin` with users, detail panel (sessions, linked accounts, organizations),
+ban/unban with reason and expiry, revoke sessions, role change, delete, impersonation, the audit
+trail, and the trust panel. Self-modification refused. Every `/api/admin/*` call re-checks the role.
 
 ---
 

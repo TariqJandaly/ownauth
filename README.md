@@ -20,7 +20,7 @@ components published to the registry. Organizations (M3) and the admin dashboard
 |---|---|---|
 | Auth API | `/api/auth/*` (CORS-enabled) | the customer's app |
 | JWKS | `/api/auth/jwks` | their backend, any language |
-| Admin console | `/admin` (M4) | the operator |
+| **Admin console** | **`/admin`** | the operator |
 | Component showcase | `/showcase` | developers |
 | Service health | `/api/health` | containers |
 | Preview screens | `/auth/*`, `/profile` — **`ui.preview` only** | development and the demo |
@@ -111,6 +111,49 @@ listed in `TRUSTED_ORIGINS`. Untrusted origins get a 403 preflight and no CORS h
 **Install ownauth on a subdomain of the customer's domain.** `app.customer.com` calling
 `auth.customer.com` shares a first-party cookie; `auth.example.com` serving a site on `customer.com`
 would be a third-party cookie, which browsers block regardless of configuration.
+
+## Admin console
+
+`/admin`, served by this instance, for the operator only. A session without a
+role listed in `plugins.admin.adminRoles` gets a 404, not a redirect — the
+console does not advertise itself.
+
+| Page | What it does |
+|---|---|
+| `/admin` | users, verified, active sessions, organizations, 24h of admin activity |
+| `/admin/users` | search, paginate, and a detail panel: sessions with device/IP, linked accounts, organizations |
+| `/admin/events` | every admin mutation with actor, target, and outcome |
+| `/admin/trust` | what this instance actually resolved: `BASE_URL`, trusted origins, cookie domain, database schema and `search_path` |
+
+Actions: ban (with reason and optional expiry), unban, revoke sessions, set
+role, delete, impersonate. All but impersonation go through Better Auth's own
+admin endpoints, so its invariants hold; each one writes to
+`ownauth.audit_event` — including failures, which is what you want when a ban
+"did not work".
+
+Two deliberate refusals:
+
+- An admin cannot ban, delete, or re-role their own account over this API.
+- The console never trusts the client: every `/api/admin/*` call re-reads the
+  session and re-checks the role. The route guard is a convenience.
+
+### Admin API
+
+Same endpoints the console uses, so they can be driven from a script:
+
+```
+GET  /api/admin                     overview
+GET  /api/admin/users?q=&page=      listing
+GET  /api/admin/users/:id           detail (sessions, accounts, orgs, audit)
+GET  /api/admin/events              audit trail
+GET  /api/admin/trust               resolved origins, cookies, schema
+POST /api/admin/users/:id/ban       { reason, days }
+POST /api/admin/users/:id/unban
+POST /api/admin/users/:id/revoke-sessions
+POST /api/admin/users/:id/role      { role }
+POST /api/admin/users/:id/impersonate
+POST /api/admin/users/:id/delete
+```
 
 ## Using the components in your own app
 
