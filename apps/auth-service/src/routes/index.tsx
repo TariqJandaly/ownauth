@@ -22,20 +22,38 @@ function Home() {
 				<header className="flex flex-col gap-3">
 					<div className="flex items-center gap-2">
 						<h1 className="text-3xl font-semibold tracking-tight">ownauth</h1>
-						<Badge variant="secondary">M2</Badge>
+						<Badge variant="secondary">M4</Badge>
 					</div>
 					<p className="text-muted-foreground">
-						Self-hosted authentication service. Your users, your Postgres, no
-						telemetry.
+						Self-hosted auth backend and admin console. Your users sign in on
+						your site; this instance holds the accounts.
 					</p>
 				</header>
 
 				<Separator />
 
 				<div className="grid gap-4 sm:grid-cols-2">
+					<Card className="sm:col-span-2">
+						<CardHeader>
+							<CardTitle className="text-base">Admin console</CardTitle>
+							<CardDescription>
+								Users, sessions, bans, impersonation, the audit trail, and what
+								this instance resolved for origins and cookies.
+							</CardDescription>
+						</CardHeader>
+						<CardContent>
+							<Button asChild size="sm">
+								<a href="/admin">Open console</a>
+							</Button>
+						</CardContent>
+					</Card>
+
 					<Card>
 						<CardHeader>
-							<CardTitle className="text-base">Auth screens</CardTitle>
+							<CardTitle className="text-base">
+								Auth screens{" "}
+								<span className="text-muted-foreground text-xs">(preview)</span>
+							</CardTitle>
 							<CardDescription>
 								Sign in, sign up, reset, verify, 2FA.
 							</CardDescription>

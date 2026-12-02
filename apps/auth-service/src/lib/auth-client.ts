@@ -1,4 +1,5 @@
 import { passkeyClient } from "@better-auth/passkey/client";
+import { adminClient } from "better-auth/client/plugins";
 import { twoFactorClient } from "better-auth/plugins";
 import { createAuthClient } from "better-auth/react";
 
@@ -33,7 +34,7 @@ export function createOwnAuthClient(baseURL?: string) {
 		baseURL: resolveOwnAuthUrl(baseURL),
 		// Cross-origin: the session cookie only travels if credentials are included.
 		fetchOptions: { credentials: "include" },
-		plugins: [twoFactorClient(), passkeyClient()],
+		plugins: [twoFactorClient(), passkeyClient(), adminClient()],
 	});
 }
 

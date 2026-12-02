@@ -5,7 +5,14 @@ export interface HealthReport {
 	status: "ok" | "degraded";
 	version: string;
 	uptimeSeconds: number;
-	database: { ok: boolean; latencyMs: number | null; error?: string };
+	database: {
+		ok: boolean;
+		latencyMs: number | null;
+		/** What Postgres reports for this connection, not what the config claims. */
+		schema?: string;
+		searchPath?: string;
+		error?: string;
+	};
 	config: {
 		source: string;
 		mode: "dedicated" | "schema";
