@@ -1,5 +1,6 @@
 import { createAuthClient } from "better-auth/react";
 import { twoFactorClient } from "better-auth/plugins";
+import { passkeyClient } from "@better-auth/passkey/client";
 
 /**
  * Same-origin client: the service serves both the API and this UI, so the
@@ -8,7 +9,7 @@ import { twoFactorClient } from "better-auth/plugins";
  */
 export const authClient = createAuthClient({
   baseURL: typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
-  plugins: [twoFactorClient()],
+  plugins: [twoFactorClient(), passkeyClient()],
 });
 
 export type AuthClient = typeof authClient;
