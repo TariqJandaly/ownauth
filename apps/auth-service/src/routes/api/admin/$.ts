@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
 	banUser,
 	impersonate,
+	recordAudit,
 	removeUser,
 	revokeSessions,
 	setRole,
@@ -23,6 +24,11 @@ import {
 	adminRoles,
 } from "@/lib/admin-session";
 import { ensureReady } from "@/lib/bootstrap";
+import {
+	type EditableSettings,
+	readSettings,
+	saveSettings,
+} from "@/lib/settings";
 import { trustReport } from "@/lib/trust";
 
 function json(body: unknown, status = 200): Response {
@@ -65,6 +71,7 @@ export const Route = createFileRoute("/api/admin/$")({
 						return json(await listAudit({ limit: 200 }));
 					if (parts[0] === "trust") return json(await trustReport());
 					if (parts[0] === "configuration") return json(configView());
+					if (parts[0] === "settings") return json(await readSettings());
 					if (parts[0] === "roles") return json({ roles: adminRoles() });
 					if (parts[0] === "sessions") return json(await listSessions(200));
 					if (parts[0] === "api-keys") return json(await listApiKeys());
@@ -150,6 +157,22 @@ export const Route = createFileRoute("/api/admin/$")({
 							affected += 1;
 						}
 						return json({ ok: true, affected });
+					}
+
+					if (scope === "settings" && !id) {
+						const body = await readJson<{ patch?: Partial<EditableSettings> }>(
+							request,
+						);
+						const result = await saveSettings(body.patch ?? {});
+						await recordAudit({
+							actor,
+							action: "settings.update",
+							targetType: "instance",
+							targetId: "config",
+							metadata: { keys: Object.keys(body.patch ?? {}) },
+							ok: true,
+						});
+						return json(result);
 					}
 
 					if (scope === "api-keys" && id === "create") {

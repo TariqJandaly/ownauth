@@ -19,6 +19,7 @@ import { Route as AdminConfigurationRouteImport } from './routes/admin/configura
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
 import { Route as AdminSessionsRouteImport } from './routes/admin/sessions'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminTrustRouteImport } from './routes/admin/trust'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -79,6 +80,11 @@ const AdminSessionsRoute = AdminSessionsRouteImport.update({
   path: '/sessions',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminTrustRoute = AdminTrustRouteImport.update({
   id: '/trust',
   path: '/trust',
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/admin/events': typeof AdminEventsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -155,6 +162,7 @@ export interface FileRoutesByTo {
   '/admin/events': typeof AdminEventsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/admin/events': typeof AdminEventsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/organizations'
     | '/admin/sessions'
+    | '/admin/settings'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/organizations'
     | '/admin/sessions'
+    | '/admin/settings'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/organizations'
     | '/admin/sessions'
+    | '/admin/settings'
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
@@ -339,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSessionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/trust': {
       id: '/admin/trust'
       path: '/trust'
@@ -411,6 +430,7 @@ interface AdminRouteChildren {
   AdminEventsRoute: typeof AdminEventsRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
   AdminSessionsRoute: typeof AdminSessionsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTrustRoute: typeof AdminTrustRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -422,6 +442,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminEventsRoute: AdminEventsRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
   AdminSessionsRoute: AdminSessionsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
   AdminTrustRoute: AdminTrustRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,

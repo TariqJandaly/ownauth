@@ -16,7 +16,8 @@ services:
       BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
       APP_VERSION: ${APP_VERSION:-dev}
     volumes:
-      - ../config:/app/config:ro
+      # writable: the console edits settings through this file
+      - ../config:/app/config:rw
     depends_on:
       db:
         condition: service_healthy

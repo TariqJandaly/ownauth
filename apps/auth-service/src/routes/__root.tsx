@@ -1,7 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { getConfig } from "@/lib/config";
 import appCss from "../styles.css?url";
 
@@ -46,12 +45,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<style>{vars}</style>
 			</head>
 			<body>
-				<ThemeProvider>
-					<div className="fixed right-4 top-4 z-50">
-						<ThemeToggle />
-					</div>
-					{children}
-				</ThemeProvider>
+				<ThemeProvider>{children}</ThemeProvider>
 				<Scripts />
 			</body>
 		</html>

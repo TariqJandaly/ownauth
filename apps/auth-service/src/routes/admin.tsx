@@ -6,6 +6,7 @@ import {
 	useNavigate,
 	useRouterState,
 } from "@tanstack/react-router";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { readAdmin } from "@/lib/admin-auth";
 import { authClient } from "@/lib/auth-client";
@@ -39,6 +40,7 @@ const NAV: Array<{
 	{
 		group: "Configure",
 		items: [
+			{ to: "/admin/settings", label: "Settings" },
 			{ to: "/admin/configuration", label: "Configuration" },
 			{ to: "/admin/api-keys", label: "API keys" },
 			{ to: "/admin/trust", label: "Security" },
@@ -60,16 +62,18 @@ function AdminShell() {
 		) ?? NAV[0].items[0];
 
 	return (
-		<div className="flex min-h-dvh bg-muted/20">
+		// h-dvh + overflow-hidden: the shell owns the viewport, the main pane scrolls.
+		<div className="flex h-dvh overflow-hidden bg-muted/20">
 			<aside className="flex w-60 shrink-0 flex-col border-r bg-background">
-				<div className="border-b px-4 py-3">
+				<div className="shrink-0 border-b px-4 py-3">
 					<Link to="/admin" className="font-semibold text-sm">
 						ownauth
 					</Link>
 					<p className="text-muted-foreground text-[11px]">console</p>
 				</div>
 
-				<nav className="flex flex-1 flex-col gap-4 overflow-y-auto p-2">
+				{/* No overflow here: a console with nine links does not scroll, it fits. */}
+				<nav className="flex flex-1 flex-col gap-4 overflow-hidden p-2">
 					{NAV.map((group) => (
 						<div key={group.group}>
 							<p className="px-3 pb-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
@@ -97,7 +101,7 @@ function AdminShell() {
 					))}
 				</nav>
 
-				<div className="border-t p-3">
+				<div className="shrink-0 border-t p-3">
 					<p className="truncate text-xs">{me.email}</p>
 					<p className="text-muted-foreground text-[11px]">role: {me.role}</p>
 					<Button
@@ -121,14 +125,14 @@ function AdminShell() {
 						<span className="text-muted-foreground">/</span>
 						<span className="font-medium">{current.label}</span>
 					</div>
-					<div className="flex items-center gap-3 text-muted-foreground text-xs">
-						<span className="rounded border px-1.5 py-0.5">self-hosted</span>
-						<Link className="underline underline-offset-4" to="/org">
-							workspaces
-						</Link>
+					<div className="flex items-center gap-3">
+						<span className="rounded border px-1.5 py-0.5 text-muted-foreground text-xs">
+							self-hosted
+						</span>
+						<ThemeToggle />
 					</div>
 				</header>
-				<main className="min-w-0 flex-1 overflow-x-hidden">
+				<main className="min-w-0 flex-1 overflow-y-auto">
 					<Outlet />
 				</main>
 			</div>

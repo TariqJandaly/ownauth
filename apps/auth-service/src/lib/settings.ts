@@ -1,0 +1,174 @@
+import { readFile, rename, writeFile } from "node:fs/promises";
+import { parseConfig } from "@ownauth/config";
+import YAML from "yaml";
+import { getConfig } from "@/lib/config";
+
+/**
+ * A null in a patch means "leave this alone". The schema rejects null for these
+ * fields, so a cleared input would otherwise fail validation on an unrelated
+ * field. The UI states this rather than pretending null clears a value.
+ */
+function stripNulls<T>(value: T): T {
+	if (Array.isArray(value)) return value as T;
+	if (value && typeof value === "object") {
+		const out: Record<string, unknown> = {};
+		for (const [key, inner] of Object.entries(
+			value as Record<string, unknown>,
+		)) {
+			if (inner === null || inner === undefined) continue;
+			out[key] = typeof inner === "object" ? stripNulls(inner) : inner;
+		}
+		return out as T;
+	}
+	return value;
+}
+
+/**
+ * The console edits the same YAML the process boots from. There is no second
+ * source of truth: a settings change is a file change, validated by the same
+ * parser that guards boot, and it takes effect on restart.
+ *
+ * Validation runs before the write and the previous file is kept as .bak, so a
+ * rejected edit cannot leave the instance unable to start.
+ */
+export interface EditableSettings {
+	branding: { name: string; accent: string; accentDark: string | null };
+	ui: { preview: boolean };
+	auth: { session: { expiresInHours: number; updateAgeHours: number } };
+	email: {
+		provider: "console" | "smtp" | "resend";
+		from: string | null;
+		host: string | null;
+		port: number | null;
+	};
+	organization: {
+		allowUserToCreateOrganization: boolean;
+		membershipLimit: number | null;
+	};
+}
+
+function configPath(): string {
+	const path = process.env.CONFIG_PATH;
+	if (!path)
+		throw new Error(
+			"CONFIG_PATH is not set; this instance cannot be edited from the console",
+		);
+	return path;
+}
+
+async function readRaw(): Promise<string> {
+	return readFile(configPath(), "utf8");
+}
+
+function hours(seconds: number): number {
+	return Math.round((seconds / 3600) * 10) / 10;
+}
+
+export async function readSettings(): Promise<{
+	settings: EditableSettings;
+	writable: boolean;
+}> {
+	const { config } = getConfig();
+	let writable = true;
+	try {
+		// Probe rather than guess: the mount is read-only in some deployments.
+		const { access, constants } = await import("node:fs/promises");
+		await access(configPath(), constants.W_OK);
+	} catch {
+		writable = false;
+	}
+
+	return {
+		settings: {
+			branding: {
+				name: config.branding.name,
+				accent: config.branding.accent,
+				accentDark: config.branding.accentDark ?? null,
+			},
+			ui: { preview: config.ui.preview },
+			auth: {
+				session: {
+					expiresInHours: hours(config.auth.session.expiresIn),
+					updateAgeHours: hours(config.auth.session.updateAge),
+				},
+			},
+			email: {
+				provider: config.email.provider,
+				from: config.email.from ?? null,
+				host: config.email.host ?? null,
+				port: config.email.port ?? null,
+			},
+			organization: {
+				allowUserToCreateOrganization:
+					config.plugins.organization?.allowUserToCreateOrganization ?? true,
+				membershipLimit: config.plugins.organization?.membershipLimit ?? null,
+			},
+		},
+		writable,
+	};
+}
+
+function applyPatch(
+	doc: Record<string, any>,
+	patch: Partial<EditableSettings>,
+): void {
+	if (patch.branding) {
+		doc.branding = { ...(doc.branding ?? {}), ...patch.branding };
+	}
+	if (patch.ui) {
+		doc.ui = { ...(doc.ui ?? {}), ...patch.ui };
+	}
+	if (patch.auth?.session) {
+		doc.auth = doc.auth ?? {};
+		doc.auth.session = {
+			...(doc.auth.session ?? {}),
+			expiresIn: Math.round(patch.auth.session.expiresInHours * 3600),
+			updateAge: Math.round(patch.auth.session.updateAgeHours * 3600),
+		};
+	}
+	if (patch.email) {
+		doc.email = { ...(doc.email ?? {}), ...patch.email };
+	}
+	if (patch.organization) {
+		doc.plugins = doc.plugins ?? {};
+		doc.plugins.organization = {
+			...(doc.plugins.organization ?? {}),
+			...patch.organization,
+		};
+	}
+}
+
+export interface SaveResult {
+	restartRequired: boolean;
+	warnings: string[];
+}
+
+export async function saveSettings(
+	patch: Partial<EditableSettings>,
+): Promise<SaveResult> {
+	const path = configPath();
+	const raw = await readRaw();
+	const doc = (YAML.parse(raw) ?? {}) as Record<string, any>;
+
+	applyPatch(doc, stripNulls(patch));
+
+	const next = YAML.stringify(doc, { lineWidth: 0 });
+
+	// The same validator the process uses at boot. A patch that would not start is
+	// not written at all.
+	parseConfig(next);
+
+	const backup = `${path}.bak`;
+	await writeFile(backup, raw, "utf8");
+	const temporary = `${path}.tmp`;
+	await writeFile(temporary, next, "utf8");
+	await rename(temporary, path);
+
+	return {
+		restartRequired: true,
+		warnings: [
+			"Restart the container to apply: the configuration is read once, at boot.",
+			"An invalid change is rejected before writing, and the previous file is kept as auth.config.yaml.bak.",
+		],
+	};
+}

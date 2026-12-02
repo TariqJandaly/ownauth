@@ -154,6 +154,18 @@ Two rules the components encode because the API enforces them:
    `403 YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION` even if they
    craft the request themselves.
 
+## Settings are a file edit
+
+`/admin/settings` writes the same YAML the process boots from. Three consequences
+worth knowing before you use it:
+
+- The change is **validated by the boot parser first**. An invalid edit is
+  rejected with the field and the reason, and nothing is written.
+- It **takes effect on restart** — configuration is read once, at boot.
+- The container runs as `node` (uid 1000), so the config directory must be
+  writable by that user: `chown -R 1000:1000 config/`. If it is not, the page
+  says so and behaves as a viewer instead of pretending to save.
+
 ## Examples
 
 Four runnable proofs, each answering one question:
@@ -177,7 +189,7 @@ role listed in `plugins.admin.adminRoles` gets a 404, not a redirect.
 ```
 Manage     Overview · Users · Organizations · Sessions
 Observe    Events
-Configure  Configuration · API keys · Security
+Configure  Settings · Configuration · API keys · Security
 ```
 
 | Page | What it does |
@@ -187,6 +199,7 @@ Configure  Configuration · API keys · Security
 | `/admin/organizations` | every workspace with owner, member count and a drill-in of members, roles, invitations |
 | `/admin/sessions` | every session on the instance, impersonations flagged, revoke per user |
 | `/admin/events` | every admin mutation with actor, target, and outcome |
+| `/admin/settings` | **edits** the config file: branding, session lifetimes, email, organization limits — validated by the boot parser, with the previous file kept as `.bak` |
 | `/admin/configuration` | the resolved config, and the three ways this deployment is not production-ready |
 | `/admin/api-keys` | create and revoke the keys the apiKey plugin issues |
 | `/admin/trust` | what this instance resolved: `BASE_URL`, origins, cookie domain, schema, `search_path` |
