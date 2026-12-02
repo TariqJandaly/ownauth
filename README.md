@@ -51,6 +51,7 @@ in a Postgres you own, and nothing phoning home.
 | Linked providers (link / unlink, keeps one way in) | ✅ |
 | TOTP enrolment with QR + recovery codes, passkey management | ✅ |
 | Boot guard: refuses to start if `BETTER_AUTH_SECRET` no longer matches | ✅ |
+| Dark mode: light / dark / system, persisted, no flash on load | ✅ |
 | shadcn registry install loop | ✅ |
 | Docker image, compose stack with healthchecks | ✅ |
 | Organizations UI | M3 |
@@ -109,7 +110,19 @@ and the `lib/auth-errors.ts` + `lib/auth-flow.ts` copies — plus whatever shadc
 | `linked-accounts` | Connected providers, link and unlink |
 | `security-settings` | 2FA enrolment (QR + codes) and passkeys |
 
+| `theme-toggle` | Light / dark / system switcher |
+
 See `docs/component-contract.md` for the five rules every component obeys.
+
+### Theming
+
+`ThemeProvider` (next-themes) puts `.dark` on `<html>`; the token block in `src/styles.css` does the rest.
+The choice is stored in `localStorage` and the class is applied before paint, so a reload does not flash white.
+
+A single accent hex cannot be readable on both a white and a near-black surface, so the accent is
+theme-aware: `branding.accent` drives `--brand` in light mode, and `branding.accentDark` drives
+`--brand-dark` in dark mode. Omit `accentDark` and dark mode keeps the neutral light primary instead of
+inheriting a dark accent that would render an invisible button.
 
 ## Configuration
 
@@ -118,7 +131,11 @@ config mistakes never degrade into silent behaviour changes.
 
 ```yaml
 version: 1
-branding:  { name: ACME, accent: "#171717" }
+branding:
+  name: ACME
+  accent: "#171717"      # light surfaces
+  # accentDark: "#a3a3a3"  # optional; omit for the theme's light neutral
+
 database:  { mode: dedicated, schema: auth }
 auth:
   emailPassword: { enabled: true, requireEmailVerification: false }
