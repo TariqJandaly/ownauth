@@ -21,3 +21,18 @@ export {
   registrableDomain,
   type CookieConfig,
 } from "./cookies";
+export {
+  describeAuthError,
+  KNOWN_ERROR_CODES,
+  type DescribedError,
+  type AuthErrorShape,
+} from "./errors";
+export {
+  nextFlowState,
+  canTransition,
+  legalEvents,
+  requirementEvent,
+  type FlowState,
+  type FlowEvent,
+  type PostAuthRequirements,
+} from "./flow";
