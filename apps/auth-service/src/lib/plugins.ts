@@ -1,8 +1,8 @@
 import { apiKey } from "@better-auth/api-key";
 import { passkey } from "@better-auth/passkey";
-import { tanstackStartCookies } from "better-auth/tanstack-start";
-import { jwt, organization, twoFactor } from "better-auth/plugins";
 import type { AuthPlugin, PluginFactories } from "@ownauth/core";
+import { jwt, organization, twoFactor } from "better-auth/plugins";
+import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 type Opt = Record<string, unknown> | undefined;
 
@@ -14,23 +14,25 @@ type Opt = Record<string, unknown> | undefined;
  * honoured it is absent from the schema rather than silently dropped.
  */
 export const pluginFactories = {
-  organization: (options: Opt) => {
-    const teams = Boolean((options ?? {}).teams);
-    return organization({ teams } as unknown as Parameters<typeof organization>[0]);
-  },
+	organization: (options: Opt) => {
+		const teams = Boolean(options?.teams);
+		return organization({ teams } as unknown as Parameters<
+			typeof organization
+		>[0]);
+	},
 
-  twoFactor: (options: Opt) => {
-    const issuer = ((options ?? {}).issuer as string | undefined) ?? "ownauth";
-    return twoFactor({ issuer } as Parameters<typeof twoFactor>[0]);
-  },
+	twoFactor: (options: Opt) => {
+		const issuer = (options?.issuer as string | undefined) ?? "ownauth";
+		return twoFactor({ issuer } as Parameters<typeof twoFactor>[0]);
+	},
 
-  passkey: () => passkey(),
+	passkey: () => passkey(),
 
-  apiKey: () => apiKey(),
+	apiKey: () => apiKey(),
 
-  jwt: () => jwt(),
+	jwt: () => jwt(),
 } as unknown as PluginFactories;
 
 export function cookiesPlugin(): AuthPlugin {
-  return tanstackStartCookies() as unknown as AuthPlugin;
+	return tanstackStartCookies() as unknown as AuthPlugin;
 }

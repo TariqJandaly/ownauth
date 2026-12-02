@@ -7,16 +7,19 @@
  * pools). globalThis is the only shared scope inside the server process.
  */
 export interface OwnAuthState {
-  config?: unknown;
-  pool?: unknown;
-  auth?: unknown;
-  ready?: unknown;
+	config?: unknown;
+	pool?: unknown;
+	auth?: unknown;
+	ready?: unknown;
 }
 
 const globalKey = "__ownauth_state__";
 
 export function state(): OwnAuthState {
-  const target = globalThis as unknown as Record<string, OwnAuthState | undefined>;
-  target[globalKey] ??= {};
-  return target[globalKey] as OwnAuthState;
+	const target = globalThis as unknown as Record<
+		string,
+		OwnAuthState | undefined
+	>;
+	target[globalKey] ??= {};
+	return target[globalKey] as OwnAuthState;
 }

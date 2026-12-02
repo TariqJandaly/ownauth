@@ -1,5 +1,5 @@
 import { getAuth } from "./auth";
-import { migrate, type MigrationReport } from "./migrations";
+import { type MigrationReport, migrate } from "./migrations";
 import { state } from "./state";
 
 type Ready = Promise<{ report: MigrationReport }>;
@@ -11,19 +11,19 @@ type Ready = Promise<{ report: MigrationReport }>;
  * keeps that safe, but it is wasted work and noisy logs).
  */
 export function ensureReady(): Ready {
-  const shared = state();
-  const existing = shared.ready as Ready | undefined;
-  if (existing) return existing;
+	const shared = state();
+	const existing = shared.ready as Ready | undefined;
+	if (existing) return existing;
 
-  const started = (async () => {
-    const report = await migrate();
-    getAuth();
-    return { report };
-  })().catch((error) => {
-    shared.ready = undefined; // allow a retry on the next request
-    throw error;
-  });
+	const started = (async () => {
+		const report = await migrate();
+		getAuth();
+		return { report };
+	})().catch((error) => {
+		shared.ready = undefined; // allow a retry on the next request
+		throw error;
+	});
 
-  shared.ready = started;
-  return started;
+	shared.ready = started;
+	return started;
 }

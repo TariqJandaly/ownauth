@@ -1,6 +1,6 @@
-import { createAuthClient } from "better-auth/react";
-import { twoFactorClient } from "better-auth/plugins";
 import { passkeyClient } from "@better-auth/passkey/client";
+import { twoFactorClient } from "better-auth/plugins";
+import { createAuthClient } from "better-auth/react";
 
 /**
  * Same-origin client: the service serves both the API and this UI, so the
@@ -8,8 +8,11 @@ import { passkeyClient } from "@better-auth/passkey/client";
  * component calls the client during SSR.
  */
 export const authClient = createAuthClient({
-  baseURL: typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
-  plugins: [twoFactorClient(), passkeyClient()],
+	baseURL:
+		typeof window !== "undefined"
+			? window.location.origin
+			: "http://localhost:3000",
+	plugins: [twoFactorClient(), passkeyClient()],
 });
 
 export type AuthClient = typeof authClient;

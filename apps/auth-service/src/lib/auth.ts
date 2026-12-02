@@ -1,5 +1,9 @@
+import {
+	assertOrderingInvariant,
+	buildPlugins,
+	deriveCookieConfig,
+} from "@ownauth/core";
 import { betterAuth } from "better-auth";
-import { assertOrderingInvariant, buildPlugins, deriveCookieConfig } from "@ownauth/core";
 import { getConfig, trustedOrigins } from "./config";
 import { getPool } from "./db";
 import { sendMail } from "./mail";
@@ -10,66 +14,73 @@ type AuthOptions = Parameters<typeof betterAuth>[0];
 export type AuthInstance = ReturnType<typeof betterAuth>;
 
 export function createAuth(): AuthInstance {
-  const { config } = getConfig();
-  const origins = trustedOrigins();
-  const cookies = deriveCookieConfig(process.env.BASE_URL ?? "", origins);
+	const { config } = getConfig();
+	const origins = trustedOrigins();
+	const cookies = deriveCookieConfig(process.env.BASE_URL ?? "", origins);
 
-  for (const warning of cookies.warnings) console.warn(`[ownauth] ${warning}`);
+	for (const warning of cookies.warnings) console.warn(`[ownauth] ${warning}`);
 
-  const built = buildPlugins(config, pluginFactories, cookiesPlugin);
-  assertOrderingInvariant(built);
+	const built = buildPlugins(config, pluginFactories, cookiesPlugin);
+	assertOrderingInvariant(built);
 
-  // One cast at the boundary: our AuthPlugin is structural, Better Auth's plugin
-  // type is nominal. Everything inside the object is typed.
-  const options = {
-    appName: config.branding.name,
-    secret: process.env.BETTER_AUTH_SECRET,
-    baseURL: process.env.BASE_URL,
-    trustedOrigins: origins,
-    database: getPool(),
-    session: {
-      expiresIn: config.auth.session.expiresIn,
-      updateAge: config.auth.session.updateAge,
-    },
-    emailAndPassword: {
-      enabled: config.auth.emailPassword.enabled,
-      requireEmailVerification: config.auth.emailPassword.requireEmailVerification,
-      sendResetPassword: async ({ user, url }: { user: { email: string }; url: string }) => {
-        await sendMail({
-          to: user.email,
-          subject: `Reset your ${config.branding.name} password`,
-          text: `Open this link to choose a new password:\n${url}`,
-        });
-      },
-    },
-    emailVerification: {
-      sendVerificationEmail: async ({
-        user,
-        url,
-      }: {
-        user: { email: string };
-        url: string;
-      }) => {
-        await sendMail({
-          to: user.email,
-          subject: `Verify your ${config.branding.name} email`,
-          text: `Open this link to verify your email address:\n${url}`,
-        });
-      },
-    },
-    socialProviders: config.auth.social,
-    advanced: { crossSubDomainCookies: cookies.crossSubDomainCookies },
-    plugins: built.plugins,
-  } as unknown as AuthOptions;
+	// One cast at the boundary: our AuthPlugin is structural, Better Auth's plugin
+	// type is nominal. Everything inside the object is typed.
+	const options = {
+		appName: config.branding.name,
+		secret: process.env.BETTER_AUTH_SECRET,
+		baseURL: process.env.BASE_URL,
+		trustedOrigins: origins,
+		database: getPool(),
+		session: {
+			expiresIn: config.auth.session.expiresIn,
+			updateAge: config.auth.session.updateAge,
+		},
+		emailAndPassword: {
+			enabled: config.auth.emailPassword.enabled,
+			requireEmailVerification:
+				config.auth.emailPassword.requireEmailVerification,
+			sendResetPassword: async ({
+				user,
+				url,
+			}: {
+				user: { email: string };
+				url: string;
+			}) => {
+				await sendMail({
+					to: user.email,
+					subject: `Reset your ${config.branding.name} password`,
+					text: `Open this link to choose a new password:\n${url}`,
+				});
+			},
+		},
+		emailVerification: {
+			sendVerificationEmail: async ({
+				user,
+				url,
+			}: {
+				user: { email: string };
+				url: string;
+			}) => {
+				await sendMail({
+					to: user.email,
+					subject: `Verify your ${config.branding.name} email`,
+					text: `Open this link to verify your email address:\n${url}`,
+				});
+			},
+		},
+		socialProviders: config.auth.social,
+		advanced: { crossSubDomainCookies: cookies.crossSubDomainCookies },
+		plugins: built.plugins,
+	} as unknown as AuthOptions;
 
-  return betterAuth(options);
+	return betterAuth(options);
 }
 
 export function getAuth(): AuthInstance {
-  const shared = state();
-  const existing = shared.auth as AuthInstance | undefined;
-  if (existing) return existing;
-  const created = createAuth();
-  shared.auth = created;
-  return created;
+	const shared = state();
+	const existing = shared.auth as AuthInstance | undefined;
+	if (existing) return existing;
+	const created = createAuth();
+	shared.auth = created;
+	return created;
 }
