@@ -18,10 +18,10 @@ import { Route as AdminEventsRouteImport } from './routes/admin/events'
 import { Route as AdminTrustRouteImport } from './routes/admin/trust'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiOpenapiDotjsonRouteImport } from './routes/api/openapi[.]json'
 import { Route as AuthPathRouteImport } from './routes/auth/$path'
 import { Route as ApiAdminSplatRouteImport } from './routes/api/admin/$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiOpenapiJsonRouteImport } from './routes/api/openapi.json'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +68,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOpenapiDotjsonRoute = ApiOpenapiDotjsonRouteImport.update({
+  id: '/api/openapi.json',
+  path: '/api/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthPathRoute = AuthPathRouteImport.update({
   id: '/auth/$path',
   path: '/auth/$path',
@@ -83,11 +88,6 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiOpenapiJsonRoute = ApiOpenapiJsonRouteImport.update({
-  id: '/api/openapi/json',
-  path: '/api/openapi/json',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -98,11 +98,11 @@ export interface FileRoutesByFullPath {
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -112,11 +112,11 @@ export interface FileRoutesByTo {
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -128,11 +128,11 @@ export interface FileRoutesById {
   '/admin/trust': typeof AdminTrustRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -145,11 +145,11 @@ export interface FileRouteTypes {
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
+    | '/api/openapi.json'
     | '/auth/$path'
     | '/admin/'
     | '/api/admin/$'
     | '/api/auth/$'
-    | '/api/openapi/json'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -159,11 +159,11 @@ export interface FileRouteTypes {
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
+    | '/api/openapi.json'
     | '/auth/$path'
     | '/admin'
     | '/api/admin/$'
     | '/api/auth/$'
-    | '/api/openapi/json'
   id:
     | '__root__'
     | '/'
@@ -174,11 +174,11 @@ export interface FileRouteTypes {
     | '/admin/trust'
     | '/admin/users'
     | '/api/health'
+    | '/api/openapi.json'
     | '/auth/$path'
     | '/admin/'
     | '/api/admin/$'
     | '/api/auth/$'
-    | '/api/openapi/json'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -187,10 +187,10 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ShowcaseRoute: typeof ShowcaseRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
   AuthPathRoute: typeof AuthPathRoute
   ApiAdminSplatRoute: typeof ApiAdminSplatRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiOpenapiJsonRoute: typeof ApiOpenapiJsonRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -258,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/openapi.json': {
+      id: '/api/openapi.json'
+      path: '/api/openapi.json'
+      fullPath: '/api/openapi.json'
+      preLoaderRoute: typeof ApiOpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/$path': {
       id: '/auth/$path'
       path: '/auth/$path'
@@ -277,13 +284,6 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/openapi/json': {
-      id: '/api/openapi/json'
-      path: '/api/openapi/json'
-      fullPath: '/api/openapi/json'
-      preLoaderRoute: typeof ApiOpenapiJsonRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -311,10 +311,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ShowcaseRoute: ShowcaseRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
   AuthPathRoute: AuthPathRoute,
   ApiAdminSplatRoute: ApiAdminSplatRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiOpenapiJsonRoute: ApiOpenapiJsonRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

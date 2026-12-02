@@ -7,7 +7,7 @@ import { getConfig } from "@/lib/config";
  * paths are an API commitment; the plugin's location is an implementation
  * detail that can move between versions.
  */
-export const Route = createFileRoute("/api/openapi/json")({
+export const Route = createFileRoute("/api/openapi.json")({
 	server: {
 		handlers: {
 			GET: async () => {
