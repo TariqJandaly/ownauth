@@ -23,21 +23,14 @@ auth:
     updateAge: 86400
 
 plugins:
+  # role configuration arrives with the organizations milestone
   organization:
     teams: false
-    defaultRoles: [owner, admin, member]
   twoFactor:
     issuer: ownauth
   passkey: true
   apiKey: true
-  jwt:
-    audience: ownauth-app
+  jwt: true
 
 email:
-  # console: write the link to the service log (development)
-  # resend:  send through Resend (needs RESEND_API_KEY + from)
-  # smtp:    send through your own mail server (needs host, port, from)
   provider: console
-  # host: smtp.example.com
-  # port: 587
-  # from: auth@example.com

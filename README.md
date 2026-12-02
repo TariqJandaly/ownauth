@@ -125,11 +125,11 @@ auth:
   social: {}
   session: { expiresIn: 604800, updateAge: 86400 }
 plugins:
-  organization: { teams: false, defaultRoles: [owner, admin, member] }
+  organization: { teams: false }   # role configuration lands with M3
   twoFactor:    { issuer: ACME }
   passkey: true
   apiKey:  true
-  jwt:     { audience: acme-app }
+  jwt:     true
 email: { provider: console }   # console | resend | smtp
 ```
 

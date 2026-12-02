@@ -51,17 +51,22 @@ export const AuthSchema = z.strictObject({
   }),
 });
 
+/**
+ * Only options this build actually applies are accepted. Role configuration and
+ * JWT audience are deliberately absent until the milestones that implement them
+ * (M3 organizations, M5 token contracts) — an accepted-but-ignored option is a
+ * silent behaviour bug, not a convenience.
+ */
 export const PluginsSchema = z.strictObject({
   organization: z
     .strictObject({
       teams: z.boolean().optional(),
-      defaultRoles: z.array(z.string().min(1)).optional(),
     })
     .optional(),
   twoFactor: z.strictObject({ issuer: z.string().min(1).optional() }).optional(),
   passkey: z.boolean().optional(),
   apiKey: z.boolean().optional(),
-  jwt: z.strictObject({ audience: z.string().min(1).optional() }).optional(),
+  jwt: z.boolean().optional(),
 });
 
 export const EmailSchema = z.strictObject({

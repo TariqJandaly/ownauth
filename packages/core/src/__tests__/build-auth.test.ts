@@ -34,7 +34,7 @@ describe("plugin assembly", () => {
     const config = configWith(`plugins:
   twoFactor: { issuer: ACME }
   passkey: true
-  organization: { teams: true, defaultRoles: [owner, member] }
+  organization: { teams: true }
 `);
     const built = buildPlugins(config, factories);
     expect(built.plugins).toHaveLength(4);
@@ -61,14 +61,11 @@ describe("plugin assembly", () => {
   it("passes options through to the factory", () => {
     const built = buildPlugins(
       configWith(`plugins:
-  organization: { teams: true, defaultRoles: [owner, member] }
+  organization: { teams: true }
 `),
       factories,
     );
-    expect(built.plugins[0]?.options).toMatchObject({
-      teams: true,
-      defaultRoles: ["owner", "member"],
-    });
+    expect(built.plugins[0]?.options).toMatchObject({ teams: true });
   });
 
   it("refuses a factory that collides with the cookie plugin id", () => {
