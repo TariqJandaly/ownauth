@@ -15,7 +15,8 @@ reordering of work — it was a broken numbering scheme. Fixed here.
 | M4 | **M4** | Admin console |
 | M5 | **M5** | Integration: examples, OpenAPI, schema mode |
 | M3 | **M6** | Organizations |
-| M6 | **M7** | Release: docs site, live demo, v0.1 |
+| — | **M7** | Console restructure (new: the landing page and four-route admin were a demo, not a product) |
+| M6 | **M8** | Release: docs site, live demo, v0.1 |
 
 ## Scope contract (unchanged)
 
@@ -146,7 +147,24 @@ a permission matrix, eight components (`can`, `organization-switcher`, `organiza
 
 ---
 
-## M7 — Release · 4.5 days
+## M7 — Console ✅ `tag m7`
+
+The product surface, rebuilt as a management system rather than a gallery of components.
+
+**Delivered:** the console is the root (`/` redirects an admin session to `/admin`, everyone else to
+sign-in) · a persistent shell with grouped navigation (Manage / Observe / Configure) · a dashboard with a
+14-day signup series, live health and failed actions · users with server-side filters, sorting and bulk
+ban · organizations with member, role and invitation drill-in · every session on the instance · a
+configuration view that states what this deployment is actually doing, including the three ways it is
+not production-ready · API keys, which the apiKey plugin had been issuing invisibly all along.
+
+**Found:** the runtime-role table is `"organizationRole"`, not `organization_role` — the console returned
+500 until the identifier was quoted correctly. Expiry columns used a past-tense formatter and read
+"just now" for future timestamps.
+
+---
+
+## M8 — Release · 4.5 days
 
 **Build**
 1. Docs site: install, config reference, embedding guide, security model, upgrade path

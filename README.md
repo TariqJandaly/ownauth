@@ -168,18 +168,28 @@ Four runnable proofs, each answering one question:
 Each has its own README with the exact commands. The public API surface they
 exercise is documented in machine-readable form at `/api/openapi.json`.
 
-## Admin console
+## The console
 
-`/admin`, served by this instance, for the operator only. A session without a
-role listed in `plugins.admin.adminRoles` gets a 404, not a redirect — the
-console does not advertise itself.
+`/admin`, served by this instance, for the operator only — and it is the root: `/`
+redirects an admin session here, and anyone else to sign-in. A session without a
+role listed in `plugins.admin.adminRoles` gets a 404, not a redirect.
+
+```
+Manage     Overview · Users · Organizations · Sessions
+Observe    Events
+Configure  Configuration · API keys · Security
+```
 
 | Page | What it does |
 |---|---|
-| `/admin` | users, verified, active sessions, organizations, 24h of admin activity |
-| `/admin/users` | search, paginate, and a detail panel: sessions with device/IP, linked accounts, organizations |
+| `/admin` | 14-day signup series, live health, counts, recent and failed admin actions |
+| `/admin/users` | filters (verified, unverified, banned, admin), sorting, bulk ban, detail drawer |
+| `/admin/organizations` | every workspace with owner, member count and a drill-in of members, roles, invitations |
+| `/admin/sessions` | every session on the instance, impersonations flagged, revoke per user |
 | `/admin/events` | every admin mutation with actor, target, and outcome |
-| `/admin/trust` | what this instance actually resolved: `BASE_URL`, trusted origins, cookie domain, database schema and `search_path` |
+| `/admin/configuration` | the resolved config, and the three ways this deployment is not production-ready |
+| `/admin/api-keys` | create and revoke the keys the apiKey plugin issues |
+| `/admin/trust` | what this instance resolved: `BASE_URL`, origins, cookie domain, schema, `search_path` |
 
 Actions: ban (with reason and optional expiry), unban, revoke sessions, set
 role, delete, impersonate. All but impersonation go through Better Auth's own

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { relative } from "@/components/admin/format";
+import { relative, until } from "@/components/admin/format";
 import { useAdminData } from "@/components/admin/use-admin-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -103,7 +103,7 @@ function SessionsPage() {
 										{relative(session.createdAt)}
 									</TableCell>
 									<TableCell className="text-xs">
-										{relative(session.expiresAt).replace("ago", "")}
+										{until(session.expiresAt)}
 									</TableCell>
 									<TableCell>
 										<div className="flex gap-1">

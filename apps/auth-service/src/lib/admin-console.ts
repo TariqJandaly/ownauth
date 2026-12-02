@@ -28,7 +28,7 @@ export async function listOrganizations(): Promise<AdminOrganizationRow[]> {
 	const { rows } = await getPool().query<AdminOrganizationRow>(
 		`SELECT o.id, o.name, o.slug, o."createdAt"::text AS "createdAt",
 		        (SELECT count(*)::int FROM ${schema}."member" m WHERE m."organizationId" = o.id) AS members,
-		        (SELECT count(*)::int FROM ${schema}.organization_role r WHERE r."organizationId" = o.id) AS "roleCount",
+		        (SELECT count(*)::int FROM ${schema}."organizationRole" r WHERE r."organizationId" = o.id) AS "roleCount",
 		        (SELECT u.email FROM ${schema}."member" m
 		           JOIN ${schema}."user" u ON u.id = m."userId"
 		          WHERE m."organizationId" = o.id AND m.role = 'owner' LIMIT 1) AS "ownerEmail"
@@ -70,7 +70,7 @@ export async function getOrganization(
 	const org = await pool.query<AdminOrganizationRow>(
 		`SELECT o.id, o.name, o.slug, o."createdAt"::text AS "createdAt",
 		        (SELECT count(*)::int FROM ${schema}."member" m WHERE m."organizationId" = o.id) AS members,
-		        (SELECT count(*)::int FROM ${schema}.organization_role r WHERE r."organizationId" = o.id) AS "roleCount",
+		        (SELECT count(*)::int FROM ${schema}."organizationRole" r WHERE r."organizationId" = o.id) AS "roleCount",
 		        (SELECT u.email FROM ${schema}."member" m JOIN ${schema}."user" u ON u.id = m."userId"
 		          WHERE m."organizationId" = o.id AND m.role = 'owner' LIMIT 1) AS "ownerEmail"
 		   FROM ${schema}.organization o WHERE o.id = $1`,
@@ -91,7 +91,7 @@ export async function getOrganization(
 			[id],
 		),
 		pool.query(
-			`SELECT role, permission FROM ${schema}.organization_role WHERE "organizationId" = $1 ORDER BY role`,
+			`SELECT role, permission FROM ${schema}."organizationRole" WHERE "organizationId" = $1 ORDER BY role`,
 			[id],
 		),
 	]);
