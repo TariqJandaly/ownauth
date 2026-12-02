@@ -1,26 +1,74 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [{ title: "ownauth" }],
-  }),
+  head: () => ({ meta: [{ title: "ownauth" }] }),
   component: Home,
 });
 
 function Home() {
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: "3rem", lineHeight: 1.6 }}>
-      <h1 style={{ margin: 0 }}>ownauth</h1>
-      <p style={{ color: "#666" }}>Self-hosted authentication service. M0 foundation build.</p>
-      <ul>
-        <li>
-          <a href="/api/health">/api/health</a> — service and database status
-        </li>
-        <li>/api/auth/* — Better Auth endpoints</li>
-      </ul>
-      <p style={{ color: "#999", fontSize: 13 }}>
-        The sign-in surface, organizations, and admin dashboard land in M1–M4.
-      </p>
+    <main className="min-h-dvh bg-muted/30 px-4 py-16">
+      <div className="mx-auto flex max-w-3xl flex-col gap-8">
+        <header className="flex flex-col gap-3">
+          <div className="flex items-center gap-2">
+            <h1 className="text-3xl font-semibold tracking-tight">ownauth</h1>
+            <Badge variant="secondary">M1</Badge>
+          </div>
+          <p className="text-muted-foreground">
+            Self-hosted authentication service. Your users, your Postgres, no telemetry.
+          </p>
+        </header>
+
+        <Separator />
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Auth screens</CardTitle>
+              <CardDescription>Sign in, sign up, reset, verify, 2FA.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              <Button asChild size="sm">
+                <a href="/auth/sign-in">Sign in</a>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <a href="/auth/sign-up">Sign up</a>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Component showcase</CardTitle>
+              <CardDescription>Every registry component on one page.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild size="sm" variant="outline">
+                <a href="/showcase">Open showcase</a>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        <footer className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+          <a className="underline underline-offset-4" href="/api/health">
+            Service health
+          </a>
+          <a className="underline underline-offset-4" href="/showcase">
+            Components
+          </a>
+        </footer>
+      </div>
     </main>
   );
 }
