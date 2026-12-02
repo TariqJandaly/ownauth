@@ -1,4 +1,9 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	notFound,
+	redirect,
+	useNavigate,
+} from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { AccountSettings } from "@/components/auth/account-settings";
@@ -14,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getAuth } from "@/lib/auth";
 import { authClient } from "@/lib/auth-client";
 import { ensureReady } from "@/lib/bootstrap";
+import { readUiFlags } from "@/lib/server-config";
 
 interface ProfileSession {
 	user: {
@@ -49,6 +55,8 @@ const readSession = createServerFn({ method: "GET" }).handler(
 export const Route = createFileRoute("/profile")({
 	head: () => ({ meta: [{ title: "Your account — ownauth" }] }),
 	beforeLoad: async () => {
+		const { preview } = await readUiFlags();
+		if (!preview) throw notFound();
 		const session = await readSession();
 		// /auth/$path takes a param, so the redirect must name it.
 		if (!session)

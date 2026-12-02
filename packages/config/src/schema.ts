@@ -71,6 +71,15 @@ export const PluginsSchema = z.strictObject({
   jwt: z.boolean().optional(),
 });
 
+/**
+ * The service's own UI. `preview` exposes the end-user screens (/auth/*,
+ * /profile) for development and the demo; a real deployment leaves it off and
+ * ships those screens inside the customer's app via the registry.
+ */
+export const UiSchema = z.strictObject({
+  preview: z.boolean(),
+});
+
 export const EmailSchema = z.strictObject({
   provider: z.enum(["smtp", "resend", "console"]),
   host: z.string().optional(),
@@ -85,6 +94,7 @@ export const ConfigSchema = z.strictObject({
   auth: AuthSchema,
   plugins: PluginsSchema,
   email: EmailSchema,
+  ui: UiSchema,
 });
 
 export type OwnAuthConfig = z.infer<typeof ConfigSchema>;
@@ -107,6 +117,7 @@ export const DEFAULT_CONFIG = {
   },
   plugins: {},
   email: { provider: "console" },
+  ui: { preview: false },
 } as const satisfies Record<string, unknown>;
 
 type PlainObject = Record<string, unknown>;

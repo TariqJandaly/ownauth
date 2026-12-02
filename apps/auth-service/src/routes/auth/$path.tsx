@@ -1,4 +1,9 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	notFound,
+	redirect,
+	useNavigate,
+} from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AuthProvider } from "@/components/auth/auth-provider";
@@ -10,6 +15,7 @@ import { TwoFactorChallenge } from "@/components/auth/two-factor-challenge";
 import { VerifyEmail } from "@/components/auth/verify-email";
 import { authClient } from "@/lib/auth-client";
 import { getConfig } from "@/lib/config";
+import { readUiFlags } from "@/lib/server-config";
 
 const AUTH_PATHS = [
 	"sign-in",
@@ -39,6 +45,11 @@ const readAuthConfig = createServerFn({ method: "GET" }).handler(() => {
 
 export const Route = createFileRoute("/auth/$path")({
 	beforeLoad: async ({ params }) => {
+		const { preview } = await readUiFlags();
+		if (!preview) {
+			// These are the customer's screens, not ours. Off in production.
+			throw notFound();
+		}
 		if (!AUTH_PATHS.includes(params.path as AuthPath)) {
 			throw redirect({ to: "/showcase" });
 		}

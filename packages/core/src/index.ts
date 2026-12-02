@@ -16,6 +16,7 @@ export {
   PluginConfigError,
   type BuiltPlugins,
 } from "./build-auth";
+export { corsFor, isAllowedOrigin, type CorsDecision } from "./cors";
 export {
   deriveCookieConfig,
   registrableDomain,

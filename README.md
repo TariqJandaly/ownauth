@@ -1,8 +1,12 @@
 # ownauth
 
-A standalone, self-hosted authentication service. One container, one Postgres, one config file.
-Better Auth for the engine, TanStack Start for the UI, an in-house shadcn registry for the components,
-and no outbound calls to anyone.
+A self-hosted **auth backend and admin console**. One container, one Postgres, one config file.
+Better Auth for the engine, TanStack Start for the admin UI, an in-house shadcn registry for the
+end-user screens, and no outbound calls to anyone.
+
+**Your users never visit ownauth.** They sign in on the customer's own site using components installed
+from the registry; ownauth answers the API calls those components make. The only UI ownauth owns is the
+admin console.
 
 ```
 docker compose up -d   # → http://localhost:3000
@@ -12,15 +16,17 @@ docker compose up -d   # → http://localhost:3000
 avatar, email change, password change, session management, linked providers and passkeys. Thirteen
 components published to the registry. Organizations (M3) and the admin dashboard (M4) are next.
 
-| Surface | Where |
-|---|---|
-| **Your account** | **`/profile`** — server-guarded, no signed-out flash |
-| Sign in / sign up | `/auth/sign-in`, `/auth/sign-up` |
-| Password reset | `/auth/forgot-password`, `/auth/reset-password` |
-| Email verification | `/auth/verify-email` |
-| Two-factor challenge | `/auth/two-factor` |
-| **Component showcase** | **`/showcase`** |
-| Service health | `/api/health` |
+| Surface | Where | For whom |
+|---|---|---|
+| Auth API | `/api/auth/*` (CORS-enabled) | the customer's app |
+| JWKS | `/api/auth/jwks` | their backend, any language |
+| Admin console | `/admin` (M4) | the operator |
+| Component showcase | `/showcase` | developers |
+| Service health | `/api/health` | containers |
+| Preview screens | `/auth/*`, `/profile` — **`ui.preview` only** | development and the demo |
+
+The preview screens exist so components can be built and demonstrated against a live backend. A real
+deployment sets `ui.preview: false` and they 404.
 
 ---
 
@@ -78,6 +84,33 @@ build succeeds and is tagged, then fails afterwards with `Internal: context dead
 
 First boot creates the schema, applies migrations, and (if `BOOTSTRAP_ADMIN_EMAIL` is set) creates an
 admin, printing a generated password **once** to the logs.
+
+## Embedding ownauth in your app
+
+This is the intended deployment: the customer's site hosts the UI, ownauth is the backend.
+
+```html
+<!-- 1. tell the components where ownauth lives -->
+<script>window.__OWNAUTH_URL__ = "https://auth.customer.com";</script>
+```
+
+```bash
+# 2. install the screens you want (they are yours to edit)
+npx shadcn@latest add https://<ownauth-host>/r/sign-in.json
+npx shadcn@latest add https://<ownauth-host>/r/sign-up.json
+```
+
+```yaml
+# 3. let their origin talk to the API — exact match, never a wildcard
+TRUSTED_ORIGINS=https://app.customer.com
+```
+
+CORS is served by `/api/auth/*` with `Access-Control-Allow-Credentials: true`, reflecting only origins
+listed in `TRUSTED_ORIGINS`. Untrusted origins get a 403 preflight and no CORS headers.
+
+**Install ownauth on a subdomain of the customer's domain.** `app.customer.com` calling
+`auth.customer.com` shares a first-party cookie; `auth.example.com` serving a site on `customer.com`
+would be a third-party cookie, which browsers block regardless of configuration.
 
 ## Using the components in your own app
 

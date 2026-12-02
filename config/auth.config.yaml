@@ -34,5 +34,10 @@ plugins:
   apiKey: true
   jwt: true
 
+ui:
+  # End-user screens (/auth/*, /profile): development and demo only.
+  # A real deployment turns this off and hosts them in the customer's app.
+  preview: true
+
 email:
   provider: console
