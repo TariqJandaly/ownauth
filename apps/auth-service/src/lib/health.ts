@@ -22,8 +22,15 @@ export async function health(): Promise<HealthReport> {
 	let database: HealthReport["database"] = { ok: false, latencyMs: null };
 
 	try {
-		await getPool().query("SELECT 1");
-		database = { ok: true, latencyMs: Date.now() - started };
+		const probe = await getPool().query<{ schema: string; path: string }>(
+			"SELECT current_schema() AS schema, current_setting('search_path') AS path",
+		);
+		database = {
+			ok: true,
+			latencyMs: Date.now() - started,
+			schema: probe.rows[0]?.schema,
+			searchPath: probe.rows[0]?.path,
+		};
 	} catch (error) {
 		database = {
 			ok: false,

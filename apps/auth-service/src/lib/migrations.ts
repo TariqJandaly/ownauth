@@ -176,7 +176,7 @@ async function promoteToAdmin(
 			? `"${config.database.schema}"`
 			: "public";
 	await client.query(
-		`UPDATE ${schemaRef}."user" SET role = 'admin' WHERE id = $1 AND role <> 'admin'`,
+		`UPDATE ${schemaRef}."user" SET role = 'admin' WHERE id = $1 AND role IS DISTINCT FROM 'admin'`,
 		[userId],
 	);
 }
