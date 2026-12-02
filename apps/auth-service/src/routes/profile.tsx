@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -55,11 +55,20 @@ export const Route = createFileRoute("/profile")({
 
 function ProfilePage() {
   const { session } = Route.useRouteContext();
+  const navigate = useNavigate();
   const { user } = session;
 
   return (
     <div className="min-h-dvh bg-muted/30 px-4 py-10">
-      <AuthProvider client={authClient} redirectTo="/profile">
+      <AuthProvider
+        client={authClient}
+        redirectTo="/profile"
+        onSuccess={() => {
+          // UserButton reports a completed sign-out here. Without this the page
+          // keeps rendering stale account data until the next navigation.
+          void navigate({ to: "/auth/$path", params: { path: "sign-in" } });
+        }}
+      >
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
           <header className="flex items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
