@@ -168,7 +168,9 @@ worth knowing before you use it:
 
 ## Does it actually install?
 
-
+```bash
+bash scripts/cleanroom.sh
+```
 
 Clones the repository into /tmp, builds the image, starts it against an empty
 database with a random password, and asserts the whole first run: setup screen,
