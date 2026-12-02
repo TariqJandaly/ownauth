@@ -7,12 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { describeAuthError } from "@/lib/auth-errors";
 import { useAuth } from "./auth-provider";
 
-export interface ChangePasswordProps {
-  /** Offered when the account has no password yet (social-only sign-up). */
-  mode?: "change" | "set";
-}
-
-export function ChangePassword({ mode = "change" }: ChangePasswordProps) {
+export function ChangePassword() {
   const { client, onError } = useAuth();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -80,7 +75,7 @@ export function ChangePassword({ mode = "change" }: ChangePasswordProps) {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="new-password">{mode === "set" ? "Password" : "New password"}</Label>
+        <Label htmlFor="new-password">New password</Label>
         <Input
           id="new-password"
           type="password"
