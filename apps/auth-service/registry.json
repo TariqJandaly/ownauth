@@ -1,704 +1,1020 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "ownauth",
-  "homepage": "https://github.com/TariqJandaly/ownauth",
-  "items": [
-    {
-      "name": "auth-provider",
-      "type": "registry:ui",
-      "title": "Auth Provider",
-      "description": "Context supplying the client, redirect target and error handler.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "auth-card",
-      "type": "registry:ui",
-      "title": "Auth Card",
-      "description": "Card shell shared by every auth screen.",
-      "dependencies": [],
-      "registryDependencies": [
-        "card"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "otp-input",
-      "type": "registry:ui",
-      "title": "OTP Input",
-      "description": "Segmented one-time-code input built on shadcn InputOTP.",
-      "dependencies": [],
-      "registryDependencies": [
-        "input-otp"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/otp-input.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/otp-input.tsx"
-        }
-      ]
-    },
-    {
-      "name": "provider-buttons",
-      "type": "registry:ui",
-      "title": "Provider Buttons",
-      "description": "Social sign-in buttons with a pending state.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "separator"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/provider-buttons.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/provider-buttons.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "sign-in",
-      "type": "registry:ui",
-      "title": "Sign In",
-      "description": "Email/password sign-in with social providers and mapped errors.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "input",
-        "label",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/sign-in.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/sign-in.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/components/auth/provider-buttons.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/provider-buttons.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-flow.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-flow.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "sign-up",
-      "type": "registry:ui",
-      "title": "Sign Up",
-      "description": "Account creation that parks in the verification state.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "input",
-        "label",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/sign-up.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/sign-up.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/components/auth/provider-buttons.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/provider-buttons.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-flow.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-flow.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "forgot-password",
-      "type": "registry:ui",
-      "title": "Forgot Password",
-      "description": "Requests a reset link without revealing whether the address exists.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "input",
-        "label",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/forgot-password.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/forgot-password.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "reset-password",
-      "type": "registry:ui",
-      "title": "Reset Password",
-      "description": "Sets a new password from the emailed token.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "input",
-        "label",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/reset-password.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/reset-password.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "verify-email",
-      "type": "registry:ui",
-      "title": "Verify Email",
-      "description": "Verifies on mount when a token is present.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/verify-email.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/verify-email.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "two-factor-challenge",
-      "type": "registry:ui",
-      "title": "Two Factor Challenge",
-      "description": "TOTP entry via shadcn InputOTP with a recovery-code toggle.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "input",
-        "label",
-        "alert"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/two-factor-challenge.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/two-factor-challenge.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-card.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-card.tsx"
-        },
-        {
-          "path": "src/components/auth/otp-input.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/otp-input.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-flow.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-flow.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "loading-button",
-      "type": "registry:ui",
-      "title": "Loading Button",
-      "description": "A button with a pending state that blocks double submits.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/components/ui/loading-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/loading-button.tsx"
-        }
-      ]
-    },
-    {
-      "name": "user-avatar",
-      "type": "registry:ui",
-      "title": "User Avatar",
-      "description": "Avatar with initials fallback derived from name or email.",
-      "dependencies": [],
-      "registryDependencies": [
-        "avatar"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/user-avatar.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/user-avatar.tsx"
-        },
-        {
-          "path": "src/lib/sessions.ts",
-          "type": "registry:lib",
-          "target": "lib/sessions.ts"
-        }
-      ]
-    },
-    {
-      "name": "user-button",
-      "type": "registry:ui",
-      "title": "User Button",
-      "description": "Account dropdown with profile, security and sign-out actions.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "button",
-        "dropdown-menu",
-        "avatar"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/user-button.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/user-button.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/user-avatar.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/user-avatar.tsx"
-        },
-        {
-          "path": "src/lib/sessions.ts",
-          "type": "registry:lib",
-          "target": "lib/sessions.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "account-settings",
-      "type": "registry:ui",
-      "title": "Account Settings",
-      "description": "Name, avatar URL and a verified email change.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "alert",
-        "button",
-        "input",
-        "label",
-        "separator",
-        "avatar"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/account-settings.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/account-settings.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/user-avatar.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/user-avatar.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/sessions.ts",
-          "type": "registry:lib",
-          "target": "lib/sessions.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "change-password",
-      "type": "registry:ui",
-      "title": "Change Password",
-      "description": "Update the password and optionally end every other session.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "alert",
-        "button",
-        "input",
-        "label",
-        "switch"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/change-password.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/change-password.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "active-sessions",
-      "type": "registry:ui",
-      "title": "Active Sessions",
-      "description": "Parsed devices, relative timestamps, per-session and bulk revoke.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "alert",
-        "badge",
-        "button",
-        "table"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/active-sessions.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/active-sessions.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/sessions.ts",
-          "type": "registry:lib",
-          "target": "lib/sessions.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "linked-accounts",
-      "type": "registry:ui",
-      "title": "Linked Accounts",
-      "description": "Connected providers with link and unlink, keeping one way in.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth"
-      ],
-      "registryDependencies": [
-        "alert",
-        "badge",
-        "button",
-        "separator"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/linked-accounts.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/linked-accounts.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "security-settings",
-      "type": "registry:ui",
-      "title": "Security Settings",
-      "description": "TOTP enrolment with QR and recovery codes, plus passkey management.",
-      "dependencies": [
-        "@better-auth/passkey",
-        "better-auth",
-        "qrcode.react"
-      ],
-      "registryDependencies": [
-        "alert",
-        "badge",
-        "button",
-        "input",
-        "label",
-        "separator",
-        "tabs",
-        "input-otp"
-      ],
-      "files": [
-        {
-          "path": "src/components/auth/security-settings.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/security-settings.tsx"
-        },
-        {
-          "path": "src/components/auth/auth-provider.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/auth-provider.tsx"
-        },
-        {
-          "path": "src/components/auth/otp-input.tsx",
-          "type": "registry:ui",
-          "target": "components/auth/otp-input.tsx"
-        },
-        {
-          "path": "src/lib/auth-errors.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-errors.ts"
-        },
-        {
-          "path": "src/lib/sessions.ts",
-          "type": "registry:lib",
-          "target": "lib/sessions.ts"
-        },
-        {
-          "path": "src/lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "lib/auth-client.ts"
-        }
-      ]
-    },
-    {
-      "name": "theme-toggle",
-      "type": "registry:ui",
-      "title": "Theme Toggle",
-      "description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
-      "dependencies": [
-        "next-themes",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "button",
-        "dropdown-menu"
-      ],
-      "files": [
-        {
-          "path": "src/components/theme-toggle.tsx",
-          "type": "registry:ui",
-          "target": "components/theme-toggle.tsx"
-        }
-      ]
-    }
-  ]
+	"$schema": "https://ui.shadcn.com/schema/registry.json",
+	"name": "ownauth",
+	"homepage": "https://github.com/TariqJandaly/ownauth",
+	"items": [
+		{
+			"name": "auth-provider",
+			"type": "registry:ui",
+			"title": "Auth Provider",
+			"description": "Context supplying the client, redirect target and error handler.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "auth-card",
+			"type": "registry:ui",
+			"title": "Auth Card",
+			"description": "Card shell shared by every auth screen.",
+			"dependencies": [],
+			"registryDependencies": [
+				"card"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				}
+			]
+		},
+		{
+			"name": "otp-input",
+			"type": "registry:ui",
+			"title": "OTP Input",
+			"description": "Segmented one-time-code input built on shadcn InputOTP.",
+			"dependencies": [],
+			"registryDependencies": [
+				"input-otp"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/otp-input.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/otp-input.tsx"
+				}
+			]
+		},
+		{
+			"name": "provider-buttons",
+			"type": "registry:ui",
+			"title": "Provider Buttons",
+			"description": "Social sign-in buttons with a pending state.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/provider-buttons.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/provider-buttons.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "sign-in",
+			"type": "registry:ui",
+			"title": "Sign In",
+			"description": "Email/password sign-in with social providers and mapped errors.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/sign-in.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/sign-in.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/components/auth/provider-buttons.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/provider-buttons.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-flow.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-flow.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "sign-up",
+			"type": "registry:ui",
+			"title": "Sign Up",
+			"description": "Account creation that parks in the verification state.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/sign-up.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/sign-up.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/components/auth/provider-buttons.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/provider-buttons.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-flow.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-flow.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "forgot-password",
+			"type": "registry:ui",
+			"title": "Forgot Password",
+			"description": "Requests a reset link without revealing whether the address exists.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/forgot-password.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/forgot-password.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "reset-password",
+			"type": "registry:ui",
+			"title": "Reset Password",
+			"description": "Sets a new password from the emailed token.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/reset-password.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/reset-password.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "verify-email",
+			"type": "registry:ui",
+			"title": "Verify Email",
+			"description": "Verifies on mount when a token is present.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/verify-email.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/verify-email.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "two-factor-challenge",
+			"type": "registry:ui",
+			"title": "Two Factor Challenge",
+			"description": "TOTP entry via shadcn InputOTP with a recovery-code toggle.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/two-factor-challenge.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/two-factor-challenge.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-card.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-card.tsx"
+				},
+				{
+					"path": "src/components/auth/otp-input.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/otp-input.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-flow.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-flow.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "loading-button",
+			"type": "registry:ui",
+			"title": "Loading Button",
+			"description": "A button with a pending state that blocks double submits.",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/components/ui/loading-button.tsx",
+					"type": "registry:ui",
+					"target": "components/ui/loading-button.tsx"
+				}
+			]
+		},
+		{
+			"name": "user-avatar",
+			"type": "registry:ui",
+			"title": "User Avatar",
+			"description": "Avatar with initials fallback derived from name or email.",
+			"dependencies": [],
+			"registryDependencies": [
+				"avatar"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/user-avatar.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/user-avatar.tsx"
+				},
+				{
+					"path": "src/lib/sessions.ts",
+					"type": "registry:lib",
+					"target": "lib/sessions.ts"
+				}
+			]
+		},
+		{
+			"name": "user-button",
+			"type": "registry:ui",
+			"title": "User Button",
+			"description": "Account dropdown with profile, security and sign-out actions.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"dropdown-menu",
+				"avatar"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/user-button.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/user-button.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/user-avatar.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/user-avatar.tsx"
+				},
+				{
+					"path": "src/lib/sessions.ts",
+					"type": "registry:lib",
+					"target": "lib/sessions.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "account-settings",
+			"type": "registry:ui",
+			"title": "Account Settings",
+			"description": "Name, avatar URL and a verified email change.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"alert",
+				"button",
+				"input",
+				"label",
+				"separator",
+				"avatar"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/account-settings.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/account-settings.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/user-avatar.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/user-avatar.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/sessions.ts",
+					"type": "registry:lib",
+					"target": "lib/sessions.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "change-password",
+			"type": "registry:ui",
+			"title": "Change Password",
+			"description": "Update the password and optionally end every other session.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"alert",
+				"button",
+				"input",
+				"label",
+				"switch"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/change-password.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/change-password.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "active-sessions",
+			"type": "registry:ui",
+			"title": "Active Sessions",
+			"description": "Parsed devices, relative timestamps, per-session and bulk revoke.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"alert",
+				"badge",
+				"button",
+				"table"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/active-sessions.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/active-sessions.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/sessions.ts",
+					"type": "registry:lib",
+					"target": "lib/sessions.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "linked-accounts",
+			"type": "registry:ui",
+			"title": "Linked Accounts",
+			"description": "Connected providers with link and unlink, keeping one way in.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"alert",
+				"badge",
+				"button",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/linked-accounts.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/linked-accounts.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "security-settings",
+			"type": "registry:ui",
+			"title": "Security Settings",
+			"description": "TOTP enrolment with QR and recovery codes, plus passkey management.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth",
+				"qrcode.react"
+			],
+			"registryDependencies": [
+				"alert",
+				"badge",
+				"button",
+				"input",
+				"label",
+				"separator",
+				"tabs",
+				"input-otp"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/security-settings.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/security-settings.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/otp-input.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/otp-input.tsx"
+				},
+				{
+					"path": "src/lib/auth-errors.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-errors.ts"
+				},
+				{
+					"path": "src/lib/sessions.ts",
+					"type": "registry:lib",
+					"target": "lib/sessions.ts"
+				},
+				{
+					"path": "src/lib/auth-client.ts",
+					"type": "registry:lib",
+					"target": "lib/auth-client.ts"
+				}
+			]
+		},
+		{
+			"name": "theme-toggle",
+			"type": "registry:ui",
+			"title": "Theme Toggle",
+			"description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
+			"dependencies": [
+				"next-themes",
+				"lucide-react"
+			],
+			"registryDependencies": [
+				"button",
+				"dropdown-menu"
+			],
+			"files": [
+				{
+					"path": "src/components/theme-toggle.tsx",
+					"type": "registry:ui",
+					"target": "components/theme-toggle.tsx"
+				}
+			]
+		},
+		{
+			"name": "can",
+			"type": "registry:ui",
+			"title": "Permission gate",
+			"description": "Hides UI the role cannot use. The API must refuse the same thing.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-switcher",
+			"type": "registry:ui",
+			"title": "Organization switcher",
+			"description": "Lists the viewer's organizations and changes the active one on the server.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-switcher.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-switcher.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-list",
+			"type": "registry:ui",
+			"title": "Organization list",
+			"description": "Every organization the viewer belongs to, with slug and role.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-list.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-list.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "create-organization",
+			"type": "registry:ui",
+			"title": "Create organization",
+			"description": "Name, derived slug, and activates the new organization.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/create-organization.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/create-organization.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-members",
+			"type": "registry:ui",
+			"title": "Organization members",
+			"description": "Members, roles, removal \u2014 gated by the viewer's permissions.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-members.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-members.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-invitations",
+			"type": "registry:ui",
+			"title": "Organization invitations",
+			"description": "Invite, list pending, revoke. Exists because there is no add-member endpoint.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-invitations.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-invitations.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-general",
+			"type": "registry:ui",
+			"title": "Organization settings",
+			"description": "Rename, change slug, delete. Owner-only destructive action.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-general.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-general.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		},
+		{
+			"name": "organization-roles",
+			"type": "registry:ui",
+			"title": "Organization roles",
+			"description": "Runtime roles and a permission matrix built from the declared vocabulary.",
+			"dependencies": [
+				"@better-auth/passkey",
+				"better-auth"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"label",
+				"alert",
+				"badge",
+				"skeleton",
+				"tabs",
+				"separator"
+			],
+			"files": [
+				{
+					"path": "src/components/auth/organization-roles.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/organization-roles.tsx"
+				},
+				{
+					"path": "src/components/auth/auth-provider.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/auth-provider.tsx"
+				},
+				{
+					"path": "src/components/auth/can.tsx",
+					"type": "registry:ui",
+					"target": "components/auth/can.tsx"
+				},
+				{
+					"path": "src/lib/org.ts",
+					"type": "registry:lib",
+					"target": "lib/org.ts"
+				}
+			]
+		}
+	]
 }

@@ -8,6 +8,7 @@ import {
 	organization,
 	twoFactor,
 } from "better-auth/plugins";
+import { createAccessControl } from "better-auth/plugins/access";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 type Opt = Record<string, unknown> | undefined;
@@ -21,10 +22,84 @@ type Opt = Record<string, unknown> | undefined;
  */
 export const pluginFactories = {
 	organization: (options: Opt) => {
-		const teams = Boolean(options?.teams);
-		return organization({ teams } as unknown as Parameters<
-			typeof organization
-		>[0]);
+		const membershipLimit = options?.membershipLimit as number | undefined;
+		const invitationExpiresIn = options?.invitationExpiresIn as
+			| number
+			| undefined;
+		const allowUserToCreate = options?.allowUserToCreateOrganization as
+			| boolean
+			| undefined;
+		const dynamic = options?.dynamicAccessControl as boolean | undefined;
+		const custom =
+			(options?.accessControl as Record<string, string[]> | undefined) ?? {};
+		const overrides =
+			(options?.roles as
+				| Record<string, Record<string, string[]>>
+				| undefined) ?? {};
+
+		// The plugin's own vocabulary, plus whatever the operator declares. A
+		// custom `ac` replaces the defaults rather than extending them, so the
+		// default resources have to be carried over explicitly or the built-in
+		// organization endpoints stop being permitted for anyone.
+		// `read` is added to every built-in resource: the plugin's own guards check
+		// permissions like `member:read` before allowing a role change, and its
+		// default statement omits them, which makes role management impossible for
+		// everyone once a custom `ac` replaces the defaults.
+		const statement: Record<string, string[]> = {
+			organization: ["read", "update", "delete"],
+			member: ["read", "create", "update", "delete"],
+			invitation: ["read", "create", "cancel"],
+			team: ["read", "create", "update", "delete"],
+			ac: ["read", "create", "update", "delete"],
+			...custom,
+		};
+
+		const ac = createAccessControl(statement);
+		const everything = Object.fromEntries(Object.entries(statement));
+		const readOnly = Object.fromEntries(
+			Object.entries(statement).map(([resource, actions]) => [
+				resource,
+				actions.filter((action) => /read|view/.test(action)),
+			]),
+		);
+		// Admin keeps every grant except the two that destroy the organization
+		// or its role definitions. Those stay with the owner.
+		const adminGrants = Object.fromEntries(
+			Object.entries(statement).map(([resource, actions]) => [
+				resource,
+				actions.filter(
+					(action) =>
+						!(
+							action === "delete" &&
+							(resource === "organization" || resource === "ac")
+						),
+				),
+			]),
+		);
+
+		const roles = {
+			owner: ac.newRole(everything),
+			admin: ac.newRole(adminGrants),
+			member: ac.newRole(readOnly),
+			...Object.fromEntries(
+				Object.entries(overrides).map(([name, grants]) => [
+					name,
+					ac.newRole(grants),
+				]),
+			),
+		};
+
+		return organization({
+			teams: Boolean(options?.teams),
+			...(allowUserToCreate === undefined
+				? {}
+				: { allowUserToCreateOrganization: allowUserToCreate }),
+			...(membershipLimit ? { membershipLimit } : {}),
+			...(invitationExpiresIn ? { invitationExpiresIn } : {}),
+			...(dynamic
+				? { dynamicAccessControl: { enabled: true }, ac, roles }
+				: {}),
+		} as unknown as Parameters<typeof organization>[0]);
 	},
 
 	admin: (options: Opt) => {

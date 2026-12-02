@@ -66,6 +66,26 @@ export const PluginsSchema = z.strictObject({
 	organization: z
 		.strictObject({
 			teams: z.boolean().optional(),
+			/** Whether members may create organizations, or only invited ones exist. */
+			allowUserToCreateOrganization: z.boolean().optional(),
+			/** Members per organization. Absent means unlimited. */
+			membershipLimit: z.number().int().positive().optional(),
+			/** How long an invitation stays valid, in seconds. */
+			invitationExpiresIn: z.number().int().positive().optional(),
+			/**
+			 * Runtime roles: owners can create roles and edit their permissions.
+			 * The console's role editor has no meaning without this.
+			 */
+			dynamicAccessControl: z.boolean().optional(),
+			/**
+			 * The permission vocabulary. Dynamic access control refuses to start
+			 * without one: a runtime role cannot grant what is not declared here.
+			 */
+			accessControl: z.record(z.string().min(1), z.array(z.string().min(1))).optional(),
+			/** Overrides for the derived owner/admin/member grants. */
+			roles: z
+				.record(z.string().min(1), z.record(z.string().min(1), z.array(z.string())))
+				.optional(),
 		})
 		.optional(),
 	admin: z

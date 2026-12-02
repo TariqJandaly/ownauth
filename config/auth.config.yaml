@@ -32,9 +32,17 @@ plugins:
   admin:
     adminRoles: [admin]
     defaultRole: user
-  # role configuration arrives with the organizations milestone
   organization:
     teams: false
+    # Runtime roles: owners can create roles and edit their permissions.
+    # The role editor has no meaning without this.
+    dynamicAccessControl: true
+    allowUserToCreateOrganization: true
+    # The vocabulary runtime roles are expressed in. owner gets all of it,
+    # admin everything except deleting the org or a role, member reads only.
+    accessControl:
+      board: [create, read, update, delete]
+      workspace: [invite, remove, billing]
   twoFactor:
     issuer: ownauth
   passkey: true

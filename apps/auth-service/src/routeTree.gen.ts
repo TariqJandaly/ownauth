@@ -20,6 +20,8 @@ import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiOpenapiDotjsonRouteImport } from './routes/api/openapi[.]json'
 import { Route as AuthPathRouteImport } from './routes/auth/$path'
+import { Route as OrgIndexRouteImport } from './routes/org/index'
+import { Route as OrgSlugRouteImport } from './routes/org/$slug'
 import { Route as ApiAdminSplatRouteImport } from './routes/api/admin/$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -78,6 +80,16 @@ const AuthPathRoute = AuthPathRouteImport.update({
   path: '/auth/$path',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrgIndexRoute = OrgIndexRouteImport.update({
+  id: '/org/',
+  path: '/org/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrgSlugRoute = OrgSlugRouteImport.update({
+  id: '/org/$slug',
+  path: '/org/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminSplatRoute = ApiAdminSplatRouteImport.update({
   id: '/api/admin/$',
   path: '/api/admin/$',
@@ -100,7 +112,9 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
+  '/org/$slug': typeof OrgSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/org/': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -114,7 +128,9 @@ export interface FileRoutesByTo {
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
+  '/org/$slug': typeof OrgSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/org': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -130,7 +146,9 @@ export interface FileRoutesById {
   '/api/health': typeof ApiHealthRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/auth/$path': typeof AuthPathRoute
+  '/org/$slug': typeof OrgSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/org/': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -147,7 +165,9 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/openapi.json'
     | '/auth/$path'
+    | '/org/$slug'
     | '/admin/'
+    | '/org/'
     | '/api/admin/$'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
@@ -161,7 +181,9 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/openapi.json'
     | '/auth/$path'
+    | '/org/$slug'
     | '/admin'
+    | '/org'
     | '/api/admin/$'
     | '/api/auth/$'
   id:
@@ -176,7 +198,9 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/openapi.json'
     | '/auth/$path'
+    | '/org/$slug'
     | '/admin/'
+    | '/org/'
     | '/api/admin/$'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
@@ -189,6 +213,8 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
   AuthPathRoute: typeof AuthPathRoute
+  OrgSlugRoute: typeof OrgSlugRoute
+  OrgIndexRoute: typeof OrgIndexRoute
   ApiAdminSplatRoute: typeof ApiAdminSplatRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -272,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPathRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/org/': {
+      id: '/org/'
+      path: '/org'
+      fullPath: '/org/'
+      preLoaderRoute: typeof OrgIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/org/$slug': {
+      id: '/org/$slug'
+      path: '/org/$slug'
+      fullPath: '/org/$slug'
+      preLoaderRoute: typeof OrgSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/$': {
       id: '/api/admin/$'
       path: '/api/admin/$'
@@ -313,6 +353,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHealthRoute: ApiHealthRoute,
   ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
   AuthPathRoute: AuthPathRoute,
+  OrgSlugRoute: OrgSlugRoute,
+  OrgIndexRoute: OrgIndexRoute,
   ApiAdminSplatRoute: ApiAdminSplatRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
