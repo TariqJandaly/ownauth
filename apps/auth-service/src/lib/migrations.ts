@@ -1,4 +1,5 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { ConfigError } from "@ownauth/config";
 import { getMigrations } from "better-auth/db/migration";
 import type { PoolClient } from "pg";
 import { getAuth } from "./auth";
@@ -46,6 +47,73 @@ async function applyOpsSchema(client: PoolClient): Promise<void> {
     `INSERT INTO ${OPS_SCHEMA}._migrations (id) VALUES ($1) ON CONFLICT DO NOTHING`,
     ["0001_ops_schema"],
   );
+}
+
+/**
+ * JWKS private keys are encrypted with BETTER_AUTH_SECRET. Rotate the secret and
+ * every existing key becomes unreadable, which surfaces as a 500 on the first
+ * session check — an error nobody can diagnose from the message. Fail at boot
+ * instead, with instructions.
+ */
+async function guardSecret(client: PoolClient): Promise<"new" | "unchanged"> {
+  const secret = process.env.BETTER_AUTH_SECRET ?? "";
+  if (!secret) {
+    throw new ConfigError("BETTER_AUTH_SECRET is required", [
+      "generate one with: openssl rand -base64 32",
+    ]);
+  }
+
+  const fingerprint = createHash("sha256").update(secret).digest("hex");
+
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS ${OPS_SCHEMA}.instance (
+      id smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+      secret_fingerprint text NOT NULL,
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )`);
+
+  const existing = await client.query(
+    `SELECT secret_fingerprint FROM ${OPS_SCHEMA}.instance WHERE id = 1`,
+  );
+
+  if (existing.rowCount === 0) {
+    const { config } = getConfig();
+    const authSchema = config.database.mode === "schema" ? config.database.schema : "public";
+    const jwks = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM ${authSchema}.jwks`,
+    );
+    const keyCount = jwks.rows[0]?.n ?? 0;
+    if (keyCount > 0) {
+      // Keys exist but this instance has no recorded fingerprint: we cannot prove
+      // the secret is the one that encrypted them. Say so instead of guessing.
+      console.warn(
+        `[ownauth] ${keyCount} existing JWKS key(s) found and no secret fingerprint recorded. ` +
+          "If session checks fail with \"Failed to decrypt private key\", you are using a different " +
+          "BETTER_AUTH_SECRET than the one that created this database.",
+      );
+    }
+    await client.query(
+      `INSERT INTO ${OPS_SCHEMA}.instance (id, secret_fingerprint) VALUES (1, $1)
+       ON CONFLICT (id) DO NOTHING`,
+      [fingerprint],
+    );
+    return "new";
+  }
+
+  if (existing.rows[0]?.secret_fingerprint === fingerprint) return "unchanged";
+
+  const { config } = getConfig();
+  const authSchema = config.database.mode === "schema" ? config.database.schema : "public";
+  const jwks = await client.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM ${authSchema}.jwks`,
+  );
+  const keyCount = jwks.rows[0]?.n ?? 0;
+
+  throw new ConfigError("BETTER_AUTH_SECRET does not match this instance", [
+    `this database was initialised with a different secret (${keyCount} JWKS key(s) are encrypted with it)`,
+    "restore the previous BETTER_AUTH_SECRET — sessions and JWTs depend on it",
+    "to rotate deliberately: truncate the jwks table, then start with the new secret (all sessions and issued tokens become invalid)",
+  ]);
 }
 
 async function bootstrapAdmin(): Promise<{ created: boolean; email: string | null }> {
@@ -99,6 +167,7 @@ export async function migrate(): Promise<MigrationReport> {
     await runMigrations();
 
     await applyOpsSchema(client);
+    await guardSecret(client);
     const bootstrap = await bootstrapAdmin();
 
     return {
