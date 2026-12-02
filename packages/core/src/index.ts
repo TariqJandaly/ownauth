@@ -28,6 +28,12 @@ export {
   type AuthErrorShape,
 } from "./errors";
 export {
+  describeUserAgent,
+  formatRelativeTime,
+  initialsOf,
+  type DeviceDescription,
+} from "./sessions";
+export {
   nextFlowState,
   canTransition,
   legalEvents,
