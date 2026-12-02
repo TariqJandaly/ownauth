@@ -166,6 +166,16 @@ worth knowing before you use it:
   writable by that user: `chown -R 1000:1000 config/`. If it is not, the page
   says so and behaves as a viewer instead of pretending to save.
 
+## Does it actually install?
+
+
+
+Clones the repository into /tmp, builds the image, starts it against an empty
+database with a random password, and asserts the whole first run: setup screen,
+administrator creation, console reachable, setup closed afterwards, registry and
+OpenAPI served, organization creation working. It is the release gate — every
+bug in the 0.1.0 release notes was found by it.
+
 ## Examples
 
 Four runnable proofs, each answering one question:
