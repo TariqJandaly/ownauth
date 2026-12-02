@@ -1,4 +1,5 @@
-import { loadConfig, parseConfig, type LoadedConfig } from "@ownauth/config";
+import { existsSync } from "node:fs";
+import { ConfigError, loadConfig, parseConfig, type LoadedConfig } from "@ownauth/config";
 import { state } from "./state";
 
 /**
@@ -15,7 +16,19 @@ export function getConfig(): LoadedConfig {
   if (inline && inline.trim().length > 0) {
     loaded = parseConfig(inline, "CONFIG_YAML");
   } else {
-    loaded = loadConfig(process.env.CONFIG_PATH ?? "./config/auth.config.yaml");
+    // CONFIG_PATH wins. Otherwise look next to the app, then at the repo root,
+    // so `pnpm dev` and the container resolve the same file.
+    const candidates = process.env.CONFIG_PATH
+      ? [process.env.CONFIG_PATH]
+      : ["./config/auth.config.yaml", "../../config/auth.config.yaml"];
+    const found = candidates.find((candidate) => existsSync(candidate));
+    if (!found) {
+      throw new ConfigError("Configuration file not found", [
+        `looked in: ${candidates.join(", ")}`,
+        "set CONFIG_PATH to the file you want to use",
+      ]);
+    }
+    loaded = loadConfig(found);
   }
 
   shared.config = loaded;
