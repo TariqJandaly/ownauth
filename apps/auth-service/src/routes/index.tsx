@@ -22,7 +22,7 @@ function Home() {
 				<header className="flex flex-col gap-3">
 					<div className="flex items-center gap-2">
 						<h1 className="text-3xl font-semibold tracking-tight">ownauth</h1>
-						<Badge variant="secondary">M4</Badge>
+						<Badge variant="secondary">M6</Badge>
 					</div>
 					<p className="text-muted-foreground">
 						Self-hosted auth backend and admin console. Your users sign in on
@@ -44,6 +44,25 @@ function Home() {
 						<CardContent>
 							<Button asChild size="sm">
 								<a href="/admin">Open console</a>
+							</Button>
+						</CardContent>
+					</Card>
+
+					<Card className="sm:col-span-2">
+						<CardHeader>
+							<CardTitle className="text-base">Organizations</CardTitle>
+							<CardDescription>
+								Workspaces, members, invitations, and runtime roles. The
+								permission vocabulary is config; roles are created at runtime
+								and enforced by the API.
+							</CardDescription>
+						</CardHeader>
+						<CardContent className="flex flex-wrap gap-2">
+							<Button asChild size="sm">
+								<a href="/org">Open organizations</a>
+							</Button>
+							<Button asChild size="sm" variant="outline">
+								<a href="/r/organization-members.json">Registry item</a>
 							</Button>
 						</CardContent>
 					</Card>
@@ -89,6 +108,9 @@ function Home() {
 					</a>
 					<a className="underline underline-offset-4" href="/showcase">
 						Components
+					</a>
+					<a className="underline underline-offset-4" href="/org">
+						Organizations
 					</a>
 				</footer>
 			</div>
