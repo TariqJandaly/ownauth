@@ -157,6 +157,30 @@ select u.email, p.title from auth."user" u join public.posts p on p.author_id = 
 
 Our own tables always live in the `ownauth` schema.
 
+## Security posture
+
+Verified by probe, not by assertion:
+
+| Control | State |
+|---|---|
+| CSRF / origin check on state-changing endpoints | foreign `Origin` → **403 `INVALID_ORIGIN`** |
+| Rate limiting on auth endpoints | 25 rapid sign-ins → **1×401 then 24×429** |
+| Security headers (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) | set by the app |
+| Secrets | only in `.env` (gitignored); nothing hardcoded |
+| Session verification | signed cookies; JWKS keys encrypted with `BETTER_AUTH_SECRET` |
+| Secret rotation | refused at boot on mismatch, with instructions |
+
+Two things are deliberately left to the deployment: **HSTS** and a **Content-Security-Policy**, because both
+depend on the real hostnames and the proxy in front. Set them at nginx/Caddy:
+
+```
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+`/api/health` is unauthenticated by design (containers need it) and discloses the plugin list, database mode
+and config source path — no secrets, no user data. Put it behind the proxy's access rules if that is still
+too much.
+
 ## Architecture invariants
 
 Enforced in code, not convention — each is a bug that is expensive to find later.
