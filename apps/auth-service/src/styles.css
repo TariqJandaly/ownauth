@@ -12,6 +12,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
+  /* light surface: the configured accent, else near-black */
   --primary: var(--brand, oklch(0.205 0 0));
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
@@ -34,7 +35,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--brand, oklch(0.922 0 0));
+  /* dark surface: a light accent is required for contrast. --brand (light mode)
+     inherits through CSS variables, so it must not be referenced here or a dark
+     configured accent becomes an invisible button. */
+  --primary: var(--brand-dark, oklch(0.922 0 0));
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);

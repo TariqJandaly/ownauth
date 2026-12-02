@@ -5,6 +5,8 @@ version: 1
 branding:
   name: ownauth
   accent: "#171717"
+  # accent used on dark backgrounds; omit to keep the theme light neutral
+  # accentDark: "#a3a3a3"
 
 database:
   # dedicated: own database (default)

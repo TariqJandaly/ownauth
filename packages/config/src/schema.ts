@@ -27,6 +27,8 @@ export const BrandingSchema = z.strictObject({
   name: z.string().min(1),
   logo: z.url().optional(),
   accent: hexColour,
+  /** Optional accent for dark mode. Without it, dark mode uses a light neutral. */
+  accentDark: hexColour.optional(),
 });
 
 export const DatabaseSchema = z.strictObject({

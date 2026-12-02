@@ -678,6 +678,27 @@
           "target": "lib/auth-client.ts"
         }
       ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
+      "dependencies": [
+        "next-themes",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/theme-toggle.tsx"
+        }
+      ]
     }
   ]
 }
