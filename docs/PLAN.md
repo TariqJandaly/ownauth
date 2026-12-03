@@ -169,8 +169,9 @@ not production-ready · API keys, which the apiKey plugin had been issuing invis
 **Delivered so far:** a clean-room acceptance script (`scripts/cleanroom.sh`, 16 checks) that found and fixed
 seven install defects — no administrator on a fresh install, a hardcoded database password, self-calls
 through `BASE_URL`, a registry missing from the image, hardcoded container names, the schema-mode demo
-starting by default, and a committed config backup. Also: a first-run `/setup` screen, the Astro
-Starlight docs site in `apps/docs`, and its deployment to Coolify at ownauth.tariqjandaly.com, which
+starting by default, and a committed config backup. Also: a first-run `/setup` screen, the Fumadocs
+docs site in `apps/docs` (ported from Starlight for the design), and its deployment to Coolify at
+ownauth.tariqjandaly.com, which
 also mirrors the registry so the documented install command works verbatim.
 
 **Build**

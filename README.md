@@ -169,8 +169,8 @@ worth knowing before you use it:
 ## Documentation
 
 **https://ownauth.tariqjandaly.com** — install, embedding, configuration, components, HTTP API,
-upgrade, security and troubleshooting. The site lives in `apps/docs` and is built with Astro
-Starlight, so it versions with the product. It also mirrors the registry, which means the install
+upgrade, security and troubleshooting. The site lives in `apps/docs`, built with Fumadocs on
+Next 16, so it versions with the product. It also mirrors the registry, which means the install
 command in the docs works verbatim:
 
 ```bash
