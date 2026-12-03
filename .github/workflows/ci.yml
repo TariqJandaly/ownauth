@@ -47,24 +47,38 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Start the stack and probe it
+        env:
+          OWNAUTH_IMAGE: ownauth:ci
         run: |
           cd docker
           cp .env.example .env
-          sed -i "s|^BETTER_AUTH_SECRET=.*|BETTER_AUTH_SECRET=$(openssl rand -base64 32)|" .env
-          sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 12)|" .env
+          secret=$(openssl rand -base64 32)
+          password=$(openssl rand -hex 12)
+          sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$password|" .env
           sed -i "s|^BASE_URL=.*|BASE_URL=http://127.0.0.1:3100|" .env
-          printf '\nAUTH_PORT=3100\n' >> .env
+          sed -i "s|^AUTH_PORT=.*|AUTH_PORT=3100|" .env
+          if grep -q '^BETTER_AUTH_SECRET=' .env; then
+            sed -i "s|^BETTER_AUTH_SECRET=.*|BETTER_AUTH_SECRET=$secret|" .env
+          else
+            printf 'BETTER_AUTH_SECRET=%s\n' "$secret" >> .env
+          fi
+
           docker compose up -d --no-build
+
+          code=000
           for i in $(seq 1 40); do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/api/health || true)
             [ "$code" = "200" ] && break
             sleep 3
           done
+
           echo "health: $code"
-          curl -sf http://127.0.0.1:3100/api/health | head -c 400
-          curl -sf http://127.0.0.1:3100/api/auth/ok
-          curl -sf http://127.0.0.1:3100/api/auth/jwks >/dev/null
           docker compose logs --no-color auth | tail -30
+          [ "$code" = "200" ] || exit 1
+          curl -sf http://127.0.0.1:3100/api/health | head -c 400
+          echo
+          curl -sf http://127.0.0.1:3100/api/auth/ok
+          curl -sf http://127.0.0.1:3100/api/auth/jwks >/dev/null && echo "jwks ok"
           docker compose down -v
 
   cleanroom:
