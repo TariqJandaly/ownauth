@@ -1,4 +1,7 @@
 node_modules
+.next
+.source
 dist
 .astro
-npm-debug.log
+.env*
+npm-debug.log*

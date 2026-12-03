@@ -21,10 +21,12 @@ plugins:
 `accessControl` is the vocabulary. Every role, built-in or runtime, is expressed in these terms, and a
 role cannot grant a permission that is not declared here.
 
-:::caution
+<Callout type="warn">
+
 Runtime roles require the vocabulary. Enabling `dynamicAccessControl` without it fails with
 `MISSING_AC_INSTANCE` — the plugin has nothing to talk about.
-:::
+
+</Callout>
 
 The built-in roles are derived from that vocabulary:
 

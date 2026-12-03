@@ -27,7 +27,7 @@ applies to scripts.
 ## Tokens
 
 JWTs are EdDSA (Ed25519), 15 minutes, with `iss` and `aud` set to `BASE_URL`. Verification elsewhere
-needs only the JWKS endpoint. See [Verifying tokens](/guides/tokens/).
+needs only the JWKS endpoint. See [Verifying tokens](/docs/guides/tokens).
 
 ## Secrets
 
@@ -53,7 +53,7 @@ A SHA-256 fingerprint of the secret is stored in `ownauth.instance`. That is wha
 - **TLS.** Terminate it at your proxy. The instance will happily tell you `BASE_URL is not https`, and
   you should listen.
 - **Rate limiting across replicas.** Limits are per process.
-- **Backups.** Your database, your responsibility; see [Upgrade](/operations/upgrade/).
+- **Backups.** Your database, your responsibility; see [Upgrade](/docs/operations/upgrade).
 - **Email deliverability.** With `provider: console` nothing is delivered; that is a development
   setting and the Configuration page says so.
 
