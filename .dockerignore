@@ -1,5 +1,13 @@
 **/node_modules
 **/.output
 **/.tanstack
-.git
+**/.next
+**/.source
+**/dist
 **/*.log
+.git
+.github
+apps/docs
+examples
+docs
+public/r
