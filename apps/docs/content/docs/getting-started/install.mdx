@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Run ownauth from source with Docker Compose.
+description: Run the released image, or build from source.
 ---
 
 ## Requirements
@@ -10,15 +10,35 @@ description: Run ownauth from source with Docker Compose.
 - A hostname that browsers can reach. A LAN IP works for evaluation; shared cookies need a domain
   (see [Embedding](/docs/guides/embedding))
 
-## 1. Clone and configure
+Both paths below start from the repository, because the compose file and the config file live in it. The
+image only saves you the build.
+
+## Path A: the released image
+
+```bash
+docker login ghcr.io        # the package follows the repository's visibility while it is private
+
+git clone https://github.com/TariqJandaly/ownauth.git
+cd ownauth/docker
+cp .env.example .env
+docker compose -f compose.yml -f compose.image.yml up -d
+```
+
+`OWNAUTH_VERSION` pins a release, for example `OWNAUTH_VERSION=0.1.1`. With the override file left out,
+Compose builds the image from the source you have checked out.
+
+## Path B: build from source
 
 ```bash
 git clone https://github.com/TariqJandaly/ownauth.git
 cd ownauth/docker
 cp .env.example .env
+docker compose up -d
 ```
 
-The three values that must be set:
+## Configure
+
+Three values must be set in `docker/.env`:
 
 ```ini title="docker/.env"
 # openssl rand -base64 32
@@ -46,19 +66,19 @@ TRUSTED_ORIGINS=https://app.example.com,https://auth.example.com
 
 Exact origins only, no wildcards, no trailing slashes, no `*.example.com`.
 
-## 2. Start it
+## Start and verify
 
 ```bash
-docker compose up -d
 docker compose ps        # both services should report healthy
 curl -s localhost:3000/api/health
+curl -s localhost:3000/api/auth/ok
 ```
 
 The first boot runs the schema migrations under a Postgres advisory lock, creates the ops tables in
 `ownauth.*`, and fingerprints the secret. That takes a few seconds; the health check has a 30 second
 grace period for exactly this reason.
 
-## 3. First run
+## First run
 
 Open `BASE_URL` in a browser. An instance with no accounts redirects to `/setup`, where the first
 account becomes the administrator. See [First run](/docs/getting-started/first-run).
@@ -88,15 +108,8 @@ pnpm --filter @ownauth/auth-service dev      # http://localhost:3000
 | `/r/<name>.json` | registry items for `shadcn add` |
 | `/api/health` | container health |
 
-## Running the published image
+## Next
 
-Every release publishes `ghcr.io/tariqjandaly/ownauth`. To skip the build:
-
-```bash
-docker login ghcr.io        # the package follows the repository's visibility
-cd ownauth/docker
-docker compose -f compose.yml -f compose.image.yml up -d
-```
-
-Pin a release with `OWNAUTH_VERSION=0.1.1`. Without the override file, `docker compose up -d` builds the
-image from the source you have checked out.
+- [First run](/docs/getting-started/first-run): create the administrator, set the site URL, invite yourself.
+- [Embedding](/docs/guides/embedding): install the sign-in screens into your app.
+- [Upgrade](/docs/operations/upgrade): what survives a version change, measured.

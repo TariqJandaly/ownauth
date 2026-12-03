@@ -1,60 +1,77 @@
 ---
 title: Components
-description: Every registry item, what it does, and how to install it.
+description: Every registry item, what it does, and how many files it installs.
 ---
 
-Registry items are source files, installed with the shadcn CLI from your own instance:
+Registry items are source files. Install one against your own instance:
 
 ```bash
 npx shadcn@latest add https://auth.example.com/r/sign-in.json
 ```
 
-Each item reports its dependencies; install them with your package manager.
+The path column is the part after your `BASE_URL`. Each item declares its dependencies, so the CLI also
+installs the shadcn primitives it needs. Add the runtime packages with your package manager.
 
-## Authentication
+<Callout type="info">
 
-| Item | Purpose |
-|---|---|
-| `sign-in` | email + password, error mapping, redirect on success |
-| `sign-up` | registration, config-driven verification behaviour |
-| `forgot-password` | request a reset link |
-| `reset-password` | set a new password from the link's token |
-| `verify-email` | consume a verification token |
-| `two-factor-challenge` | TOTP / backup code step |
-| `provider-buttons` | social providers, rendered from the configured set |
-| `otp-input` | shared OTP primitive |
-| `auth-card` | layout shell shared by the screens |
-| `auth-provider` | client context and redirect behaviour |
+Items are self contained. Better Auth and the shared client are bundled into each one, because the
+ownauth packages are not published to npm. Nothing resolves against a private registry.
 
-## Account
+</Callout>
 
-| Item | Purpose |
-|---|---|
-| `user-avatar` | image or initials |
-| `user-button` | session menu |
-| `account-settings` | name, email, image |
-| `change-password` | current + new password |
-| `active-sessions` | devices, revoke |
-| `linked-accounts` | OAuth accounts, link/unlink |
-| `security-settings` | 2FA and passkeys |
+## Authentication screens
+
+The pages a user sees. Each one calls the API directly and reports errors in plain language.
+
+| Item | What it does | Files | Path |
+|---|---|---|---|
+| `sign-in` | Email/password sign-in with social providers and mapped errors. | 7 | `/r/sign-in.json` |
+| `sign-up` | Account creation that parks in the verification state. | 7 | `/r/sign-up.json` |
+| `forgot-password` | Requests a reset link without revealing whether the address exists. | 5 | `/r/forgot-password.json` |
+| `reset-password` | Sets a new password from the emailed token. | 5 | `/r/reset-password.json` |
+| `verify-email` | Verifies on mount when a token is present. | 5 | `/r/verify-email.json` |
+| `two-factor-challenge` | TOTP entry via shadcn InputOTP with a recovery-code toggle. | 7 | `/r/two-factor-challenge.json` |
+
+## Account and security
+
+Profile, password, sessions, connected accounts, two factor and passkeys.
+
+| Item | What it does | Files | Path |
+|---|---|---|---|
+| `account-settings` | Name, avatar URL and a verified email change. | 6 | `/r/account-settings.json` |
+| `change-password` | Update the password and optionally end every other session. | 4 | `/r/change-password.json` |
+| `active-sessions` | Parsed devices, relative timestamps, per-session and bulk revoke. | 5 | `/r/active-sessions.json` |
+| `linked-accounts` | Connected providers with link and unlink, keeping one way in. | 4 | `/r/linked-accounts.json` |
+| `security-settings` | TOTP enrolment with QR and recovery codes, plus passkey management. | 6 | `/r/security-settings.json` |
+| `user-avatar` | Avatar with initials fallback derived from name or email. | 2 | `/r/user-avatar.json` |
+| `user-button` | Account dropdown with profile, security and sign-out actions. | 5 | `/r/user-button.json` |
 
 ## Organizations
 
-| Item | Purpose |
-|---|---|
-| `organization-switcher` | list and switch the active organization |
-| `organization-list` | every organization with role |
-| `create-organization` | name and derived slug |
-| `organization-general` | rename, slug, delete |
-| `organization-members` | members, roles, removal |
-| `organization-invitations` | invite, list, revoke |
-| `organization-roles` | runtime roles and permission matrix |
-| `can` | permission gate for the UI |
+Switching, creating, membership, invitations, roles and per-permission rendering.
 
-## Notes on using them
+| Item | What it does | Files | Path |
+|---|---|---|---|
+| `organization-switcher` | Lists the viewer's organizations and changes the active one on the server. | 3 | `/r/organization-switcher.json` |
+| `organization-list` | Every organization the viewer belongs to, with slug and role. | 3 | `/r/organization-list.json` |
+| `create-organization` | Name, derived slug, and activates the new organization. | 3 | `/r/create-organization.json` |
+| `organization-members` | Members, roles, removal, gated by the viewer's permissions. | 4 | `/r/organization-members.json` |
+| `organization-invitations` | Invite, list pending, revoke. Exists because there is no add-member endpoint. | 4 | `/r/organization-invitations.json` |
+| `organization-general` | Rename, change slug, delete. Owner-only destructive action. | 4 | `/r/organization-general.json` |
+| `organization-roles` | Runtime roles and a permission matrix built from the declared vocabulary. | 4 | `/r/organization-roles.json` |
+| `can` | Hides UI the role cannot use. The API must refuse the same thing. | 3 | `/r/can.json` |
 
-- **`auth-provider` needs the client.** It accepts one from `lib/auth-client.ts`, which every item
-  that needs it ships. Set `window.__OWNAUTH_URL__` before your bundle loads.
-- **Permission gates are cosmetic.** `can` hides a button. The API still refuses the action, and that
-  is what you rely on.
-- **You own the code.** Restyle freely; there is no upstream to fight with, because it is a copy.
+## Primitives
+
+Shared pieces the screens are built from. Install these when you write your own screen.
+
+| Item | What it does | Files | Path |
+|---|---|---|---|
+| `auth-provider` | Context supplying the client, redirect target and error handler. | 2 | `/r/auth-provider.json` |
+| `auth-card` | Card shell shared by every auth screen. | 1 | `/r/auth-card.json` |
+| `otp-input` | Segmented one-time-code input built on shadcn InputOTP. | 1 | `/r/otp-input.json` |
+| `provider-buttons` | Social sign-in buttons with a pending state. | 3 | `/r/provider-buttons.json` |
+| `loading-button` | A button with a pending state that blocks double submits. | 1 | `/r/loading-button.json` |
+| `theme-toggle` | Light/dark/system switcher for a class-based theme, with no hydration flash. | 1 | `/r/theme-toggle.json` |
+
+27 items, regenerated from the registry mirror on every build.
