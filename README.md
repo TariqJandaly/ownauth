@@ -166,6 +166,17 @@ worth knowing before you use it:
   writable by that user: `chown -R 1000:1000 config/`. If it is not, the page
   says so and behaves as a viewer instead of pretending to save.
 
+## Documentation
+
+**https://ownauth.tariqjandaly.com** — install, embedding, configuration, components, HTTP API,
+upgrade, security and troubleshooting. The site lives in `apps/docs` and is built with Astro
+Starlight, so it versions with the product. It also mirrors the registry, which means the install
+command in the docs works verbatim:
+
+```bash
+npx shadcn@latest add https://ownauth.tariqjandaly.com/r/sign-in.json
+```
+
 ## Does it actually install?
 
 ```bash
