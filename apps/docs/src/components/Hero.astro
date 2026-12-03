@@ -1,0 +1,258 @@
+---
+/**
+ * Splash hero. Deliberately not Starlight's default: the install command is the
+ * call to action, because the first thing a visitor needs is a working instance.
+ */
+import { Image } from "astro:assets";
+import mark from "../assets/mark.svg";
+---
+
+<section class="oa-hero">
+	<div class="oa-hero__inner">
+		<p class="oa-badge">
+			<span class="oa-badge__dot"></span>
+			v0.1 · self-hosted · no telemetry
+		</p>
+
+		<h1 class="oa-title">
+			Authentication you<br /><span class="oa-title__accent">actually own.</span>
+		</h1>
+
+		<p class="oa-lede">
+			A Better Auth backend and an admin console that run on your server, against your Postgres.
+			Your users sign in on your site with components from a registry — not on ours.
+		</p>
+
+		<div class="oa-install" data-install>
+			<code>docker compose up -d</code>
+			<button type="button" class="oa-copy" aria-label="Copy command" data-copy>
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+			</button>
+		</div>
+
+		<div class="oa-actions">
+			<a class="oa-btn oa-btn--primary" href="/getting-started/install/">Install it</a>
+			<a class="oa-btn" href="/guides/embedding/">Embed the screens</a>
+		</div>
+
+		<div class="oa-mark">
+			<Image src={mark} alt="" width={44} height={44} />
+		</div>
+	</div>
+
+	<ul class="oa-features">
+		<li>
+			<h2>Your database</h2>
+			<p>
+				Accounts, sessions and organizations are rows in your Postgres. Nothing is mirrored to
+				anyone, and there is no account to sign up for.
+			</p>
+		</li>
+		<li>
+			<h2>Clerk-grade ergonomics</h2>
+			<p>
+				Sign in, 2FA, passkeys, organizations, an admin console and a component registry — the
+				parts that usually take months.
+			</p>
+		</li>
+		<li>
+			<h2>No vendor lock</h2>
+			<p>
+				The screens are source files you install into your own app. No iframe, no redirect, no
+				SDK version to chase.
+			</p>
+		</li>
+	</ul>
+</section>
+
+<style>
+	.oa-hero {
+		padding-block: 4rem 3rem;
+	}
+
+	.oa-hero__inner {
+		position: relative;
+		max-width: 52rem;
+	}
+
+	.oa-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 1.6rem;
+		padding: 0.3rem 0.65rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 999px;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+	}
+
+	.oa-badge__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--sl-color-accent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+	}
+
+	.oa-title {
+		margin: 0;
+		font-size: clamp(2.4rem, 5.4vw, 3.9rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.oa-title__accent {
+		color: var(--sl-color-accent);
+	}
+
+	.oa-lede {
+		margin: 1.5rem 0 2rem;
+		max-width: 40rem;
+		font-size: 1.06rem;
+		line-height: 1.7;
+		color: var(--sl-color-gray-3);
+	}
+
+	.oa-install {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.7rem 0.7rem 0.7rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.55rem;
+		background: var(--oa-panel, #101012);
+	}
+
+	.oa-install code {
+		font-family: var(--sl-font-mono);
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-1);
+		background: none;
+		border: 0;
+		padding: 0;
+	}
+
+	.oa-copy {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.9rem;
+		height: 1.9rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.35rem;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+		transition: color 0.12s ease, border-color 0.12s ease;
+	}
+
+	.oa-copy:hover {
+		color: var(--sl-color-accent);
+		border-color: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+	}
+
+	.oa-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 1.6rem;
+	}
+
+	.oa-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.6rem 1.1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.45rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--sl-color-white);
+		text-decoration: none;
+		transition: border-color 0.12s ease, background-color 0.12s ease;
+	}
+
+	.oa-btn:hover {
+		border-color: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+		background: color-mix(in srgb, var(--sl-color-white) 4%, transparent);
+	}
+
+	.oa-btn--primary {
+		background: var(--sl-color-accent);
+		border-color: var(--sl-color-accent);
+		color: #0b0b0c;
+	}
+
+	.oa-btn--primary:hover {
+		background: color-mix(in srgb, var(--sl-color-accent) 88%, white);
+		color: #0b0b0c;
+	}
+
+	.oa-mark {
+		position: absolute;
+		top: 0.2rem;
+		right: 0;
+		opacity: 0.9;
+	}
+
+	.oa-features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1px;
+		margin: 3.5rem 0 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.6rem;
+		overflow: hidden;
+		background: var(--sl-color-hairline);
+	}
+
+	.oa-features li {
+		padding: 1.4rem 1.5rem;
+		background: var(--sl-color-bg);
+	}
+
+	.oa-features h2 {
+		margin: 0 0 0.5rem;
+		font-size: 0.95rem;
+		letter-spacing: -0.01em;
+		color: var(--sl-color-white);
+		border: 0;
+		padding: 0;
+	}
+
+	.oa-features p {
+		margin: 0;
+		font-size: 0.86rem;
+		line-height: 1.65;
+		color: var(--sl-color-gray-3);
+	}
+
+	@media (max-width: 50rem) {
+		.oa-mark {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll("[data-install]").forEach((box) => {
+		const button = box.querySelector("[data-copy]");
+		const code = box.querySelector("code");
+		button?.addEventListener("click", async () => {
+			if (!code?.textContent) return;
+			await navigator.clipboard.writeText(code.textContent.trim());
+			button.setAttribute("aria-label", "Copied");
+			button.style.color = "var(--sl-color-accent)";
+			setTimeout(() => {
+				button.setAttribute("aria-label", "Copy command");
+				button.style.color = "";
+			}, 1200);
+		});
+	});
+</script>

@@ -6,10 +6,13 @@
     "sync-registry": "node scripts/sync-registry.mjs",
     "dev": "astro dev",
     "build": "npm run sync-registry && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5"
   }
 }
