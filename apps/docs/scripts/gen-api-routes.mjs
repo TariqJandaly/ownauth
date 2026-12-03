@@ -49,7 +49,7 @@ for (const [route, methods] of Object.entries(paths).sort(([a], [b]) => a.locale
 		const summary =
 			operation.summary ||
 			(operation.description ? operation.description.split("\n")[0] : "") ||
-			humanize(operation.operationId ?? "");
+			humanize(operation.operationId || route);
 		const entry = `| \`${method.toUpperCase()}\` | \`${prefix}${route}\` | ${String(summary).replace(/\|/g, "\\|")} |`;
 		if (!groups.has(group)) groups.set(group, []);
 		groups.get(group).push(entry);
