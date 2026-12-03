@@ -1,9 +1,9 @@
-// Bundled copy of packages/core/src/sessions.ts — shipped so registry consumers
+// Bundled copy of packages/core/src/sessions.ts, shipped so registry consumers
 // need no dependency on an unpublished package. Keep the two identical.
 /**
  * Sessions arrive as a user-agent string and a timestamp. Users need "Chrome on
- * macOS" and "2 hours ago". Kept pure and unit-tested so every surface — the
- * account page, the future admin table — renders the same words.
+ * macOS" and "2 hours ago". Kept pure and unit-tested so every surface, the
+ * account page, the future admin table, renders the same words.
  */
 export interface DeviceDescription {
 	browser: string;

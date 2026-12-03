@@ -5,13 +5,13 @@ import { createAuthClient } from "better-auth/react";
 
 /**
  * Points at the ownauth instance. In a customer's app this is NOT the app's own
- * origin — the components run on their site and talk to your auth service.
+ * origin, the components run on their site and talk to your auth service.
  *
  * Resolution order:
- *   1. `createOwnAuthClient(url)` — explicit, when you import the factory
- *   2. `globalThis.__OWNAUTH_URL__` — set once in the host app's HTML
- *   3. `import.meta.env.VITE_OWNAUTH_URL` — Vite/Astro/Nuxt/SvelteKit
- *   4. the current origin — correct only when the service serves its own preview UI
+ *   1. `createOwnAuthClient(url)`, explicit, when you import the factory
+ *   2. `globalThis.__OWNAUTH_URL__`, set once in the host app's HTML
+ *   3. `import.meta.env.VITE_OWNAUTH_URL`, Vite/Astro/Nuxt/SvelteKit
+ *   4. the current origin, correct only when the service serves its own preview UI
  */
 declare global {
 	// biome-ignore lint/style/useNamingConvention: global set by the host app

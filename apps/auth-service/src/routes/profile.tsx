@@ -53,7 +53,7 @@ const readSession = createServerFn({ method: "GET" }).handler(
 );
 
 export const Route = createFileRoute("/profile")({
-	head: () => ({ meta: [{ title: "Your account — ownauth" }] }),
+	head: () => ({ meta: [{ title: "Your account, ownauth" }] }),
 	beforeLoad: async () => {
 		const { preview } = await readUiFlags();
 		if (!preview) throw notFound();

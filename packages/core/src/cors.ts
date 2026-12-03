@@ -1,7 +1,7 @@
 /**
  * Cross-origin support for the embeddable model: the customer's app runs on
  * their domain, the auth service on another, and the browser refuses to read
- * responses that do not name the exact origin — never "*" when credentials
+ * responses that do not name the exact origin, never "*" when credentials
  * (cookies) are involved.
  */
 export interface CorsDecision {

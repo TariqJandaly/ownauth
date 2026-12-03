@@ -229,7 +229,7 @@ function UsersPage() {
 											onClick={() => setDetailId(user.id)}
 										>
 											<div className="flex flex-col">
-												<span className="font-medium">{user.name ?? "—"}</span>
+												<span className="font-medium">{user.name ?? ", "}</span>
 												<span className="text-muted-foreground text-xs">
 													{user.email}
 												</span>
@@ -371,7 +371,7 @@ function UserDetailPanel({
 			<div className="space-y-3 rounded-md border bg-background p-4">
 				<div className="flex items-start justify-between gap-2">
 					<div className="min-w-0">
-						<p className="truncate font-medium">{user.name ?? "—"}</p>
+						<p className="truncate font-medium">{user.name ?? ", "}</p>
 						<p className="break-all text-muted-foreground text-xs">
 							{user.email}
 						</p>

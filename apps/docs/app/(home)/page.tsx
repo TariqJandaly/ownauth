@@ -2,31 +2,31 @@ import Link from "next/link";
 
 const SPEC = [
 	["API", "/api/auth/*", "accounts, sessions, 2FA, passkeys, organizations, JWKS"],
-	["Console", "/admin", "users, bans, audit trail, configuration — operators only"],
+	["Console", "/admin", "users, bans, audit trail, configuration, operators only"],
 	["Screens", "your app", "installed from the registry, on your domain"],
 	["Storage", "your Postgres", "no copy, no mirror, no vendor"],
 ];
 
 const PRINCIPLES = [
 	{
-		term: "Ownership is structural",
+		term: "The users stay yours",
 		detail:
-			"Accounts are rows in your database. Delete this container and your users still exist; nothing needs exporting.",
+			"Accounts are rows in your database. Remove this container and the rows are still there. There is no export step, because there is nothing to export.",
 	},
 	{
-		term: "The UI is source code",
+		term: "Screens are source files",
 		detail:
-			"Sign-in, profile and org screens install into your app as files. No iframe, no redirect, no SDK to chase.",
+			"Sign-in, profile and organization pages install into your app. No iframe, no redirect to a vendor domain, no SDK version to keep up with.",
 	},
 	{
-		term: "Verification without trust",
+		term: "Checks run server-side",
 		detail:
-			"JWKS covers other runtimes. A ban is checked server-side on every request, not cached in a client context.",
+			"A banned account is refused on its next request, not on its next page load. Sessions are revoked in the database you already read from.",
 	},
 	{
-		term: "Refuses to lie",
+		term: "It refuses to start broken",
 		detail:
-			"Invalid config fails at boot. A rotated secret stops the process. The console names every part of the deployment that isn't production-ready.",
+			"Invalid config stops the boot. A rotated secret stops the boot. The console names the parts of the deployment that are not ready for production.",
 	},
 ];
 
@@ -35,15 +35,15 @@ export default function Home() {
 		<div className="oa-wrap">
 			<section className="oa-hero">
 				<div className="oa-hero__text">
-					<p className="oa-kicker">self-hosted auth · v0.1</p>
+					<p className="oa-kicker">self-hosted auth, v0.1</p>
 					<h1>
-						Authentication you
+						Authentication
 						<br />
-						<span className="oa-accent">actually own.</span>
+						<span className="oa-accent">you own.</span>
 					</h1>
 					<p className="oa-lede">
-						A Better Auth backend and an admin console on your server, against your Postgres. Your
-						users sign in on your site with components from a registry — never on ours.
+						Better Auth running on your server, against your Postgres, with an admin console beside
+						it. The sign-in screens install into your own app, so your users never leave your domain.
 					</p>
 
 					<div className="oa-actions">
@@ -83,15 +83,15 @@ export default function Home() {
 						</pre>
 					</div>
 					<p className="oa-terminal__note">
-						Every release is installed from scratch, into an empty database, before it ships.
+						Every release gets installed from scratch, on an empty database, before it ships.
 					</p>
 				</aside>
 			</section>
 
 			<section className="oa-spec" aria-label="What runs where">
 				<div className="oa-spec__head">
-					<h2>Four surfaces, one of them public</h2>
-					<p>The only thing on the internet is this page and the registry it mirrors.</p>
+					<h2>Four surfaces. One is public.</h2>
+					<p>This page and the registry beside it are the only things exposed to the internet.</p>
 				</div>
 				<dl className="oa-spec__rows">
 					{SPEC.map(([label, where, what]) => (
@@ -116,10 +116,10 @@ export default function Home() {
 
 			<section className="oa-cta">
 				<div>
-					<h2>Five minutes, and you can check it yourself.</h2>
+					<h2>Five minutes, then check it yourself.</h2>
 					<p>
-						Clone, set three values, <code>docker compose up -d</code>. Open{" "}
-						<code>/setup</code> and the console is yours.
+						Clone the repo, set three values, run <code>docker compose up -d</code>. Open{" "}
+						<code>/setup</code> and the first account becomes the administrator.
 					</p>
 				</div>
 				<Link className="oa-btn oa-btn--primary" href="/docs/getting-started/install">

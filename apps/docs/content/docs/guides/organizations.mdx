@@ -4,7 +4,7 @@ description: Workspaces, members, invitations, and runtime roles.
 ---
 
 An organization is a workspace: members, roles, invitations, and its own slug. Boards, projects,
-documents — whatever your app scopes — belong to it.
+documents, whatever your app scopes, belong to it.
 
 ## Turning it on
 
@@ -24,7 +24,7 @@ role cannot grant a permission that is not declared here.
 <Callout type="warn">
 
 Runtime roles require the vocabulary. Enabling `dynamicAccessControl` without it fails with
-`MISSING_AC_INSTANCE` — the plugin has nothing to talk about.
+`MISSING_AC_INSTANCE`, the plugin has nothing to talk about.
 
 </Callout>
 
@@ -45,7 +45,7 @@ this because the API enforces it; `POST /organization/add-member` does not exist
 
 The flow is `invite-member` → the link arrives by email → `accept-invitation` with the invitation id.
 Invitations can be listed and revoked while pending. This is why enabling it in production means
-configuring a real mail provider — with `console` the link only reaches the container log.
+configuring a real mail provider, with `console` the link only reaches the container log.
 
 ## Enforcing on the server
 

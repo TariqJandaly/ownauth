@@ -1,6 +1,6 @@
 /**
  * Session cookies must be shared between the auth service and the app that
- * trusts it — but only when that is actually possible.
+ * trusts it, but only when that is actually possible.
  *
  * A cookie with `domain=.68.200` is rejected by every browser, silently: the
  * user is created, the Set-Cookie is dropped, and every later request is

@@ -1,4 +1,4 @@
-// Bundled copy of packages/core/src/errors.ts — shipped so registry consumers
+// Bundled copy of packages/core/src/errors.ts, shipped so registry consumers
 // need no dependency on an unpublished package. Keep the two identical.
 /**
  * Better Auth returns machine codes. Users read sentences.

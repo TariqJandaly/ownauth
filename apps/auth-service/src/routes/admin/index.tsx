@@ -112,7 +112,7 @@ function Overview() {
 				<Metric label="Orgs" value={data.organizations} />
 				<Metric
 					label="DB"
-					value={`${data.health.database.latencyMs ?? "—"}ms`}
+					value={`${data.health.database.latencyMs ?? ", "}ms`}
 					hint={data.health.database.schema}
 				/>
 			</div>

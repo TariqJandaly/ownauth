@@ -103,7 +103,7 @@ function OrganizationsPage() {
 											</div>
 										</TableCell>
 										<TableCell className="text-xs">
-											{org.ownerEmail ?? "—"}
+											{org.ownerEmail ?? ", "}
 										</TableCell>
 										<TableCell className="text-right tabular-nums">
 											{org.members}

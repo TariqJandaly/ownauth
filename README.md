@@ -12,7 +12,7 @@ admin console.
 docker compose up -d   # → http://localhost:3000
 ```
 
-**Status: M2 — accounts work end to end.** Sign in, sign up, verification, password reset, 2FA, profile,
+**Status: M2, accounts work end to end.** Sign in, sign up, verification, password reset, 2FA, profile,
 avatar, email change, password change, session management, linked providers and passkeys. Thirteen
 components published to the registry. Organizations (M3) and the admin dashboard (M4) are next.
 
@@ -23,7 +23,7 @@ components published to the registry. Organizations (M3) and the admin dashboard
 | **Admin console** | **`/admin`** | the operator |
 | Component showcase | `/showcase` | developers |
 | Service health | `/api/health` | containers |
-| Preview screens | `/auth/*`, `/profile` — **`ui.preview` only** | development and the demo |
+| Preview screens | `/auth/*`, `/profile`, **`ui.preview` only** | development and the demo |
 
 The preview screens exist so components can be built and demonstrated against a live backend. A real
 deployment sets `ui.preview: false` and they 404.
@@ -46,7 +46,7 @@ in a Postgres you own, and nothing phoning home.
 | `GET /api/health` (DB latency, plugins, config source) | ✅ |
 | Bootstrap admin on first boot | ✅ |
 | Plugin assembly with a guaranteed ordering invariant | ✅ |
-| Sign in, sign up, verify, reset, 2FA — ten shadcn components | ✅ |
+| Sign in, sign up, verify, reset, 2FA, ten shadcn components | ✅ |
 | Error codes mapped to sentences (`describeAuthError`) | ✅ |
 | Auth flow state machine (`nextFlowState`) | ✅ |
 | Component showcase at `/showcase` | ✅ |
@@ -101,7 +101,7 @@ npx shadcn@latest add https://<ownauth-host>/r/sign-up.json
 ```
 
 ```yaml
-# 3. let their origin talk to the API — exact match, never a wildcard
+# 3. let their origin talk to the API, exact match, never a wildcard
 TRUSTED_ORIGINS=https://app.customer.com
 ```
 
@@ -130,9 +130,9 @@ plugins:
 
 `accessControl` is not optional when runtime roles are on: the server refuses to
 start role management with `MISSING_AC_INSTANCE`, and a stored role cannot grant
-a permission that is not declared. Built-in roles are derived from it — **owner**
+a permission that is not declared. Built-in roles are derived from it, **owner**
 gets everything, **admin** everything except deleting the organization or a role,
-**member** reads only — and `roles:` overrides any of them.
+**member** reads only, and `roles:` overrides any of them.
 
 | Component | What it does |
 |---|---|
@@ -161,14 +161,14 @@ worth knowing before you use it:
 
 - The change is **validated by the boot parser first**. An invalid edit is
   rejected with the field and the reason, and nothing is written.
-- It **takes effect on restart** — configuration is read once, at boot.
+- It **takes effect on restart**, configuration is read once, at boot.
 - The container runs as `node` (uid 1000), so the config directory must be
   writable by that user: `chown -R 1000:1000 config/`. If it is not, the page
   says so and behaves as a viewer instead of pretending to save.
 
 ## Documentation
 
-**https://ownauth.tariqjandaly.com** — install, embedding, configuration, components, HTTP API,
+**https://ownauth.tariqjandaly.com**, install, embedding, configuration, components, HTTP API,
 upgrade, security and troubleshooting. The site lives in `apps/docs`, built with Fumadocs on
 Next 16, so it versions with the product. It also mirrors the registry, which means the install
 command in the docs works verbatim:
@@ -186,7 +186,7 @@ bash scripts/cleanroom.sh
 Clones the repository into /tmp, builds the image, starts it against an empty
 database with a random password, and asserts the whole first run: setup screen,
 administrator creation, console reachable, setup closed afterwards, registry and
-OpenAPI served, organization creation working. It is the release gate — every
+OpenAPI served, organization creation working. It is the release gate, every
 bug in the 0.1.0 release notes was found by it.
 
 ## Examples
@@ -195,9 +195,9 @@ Four runnable proofs, each answering one question:
 
 | Directory | Question it answers | Status |
 |---|---|---|
-| `examples/next-app` | can a Next.js app own its UI and still use this as its accounts? | **runs** — registry component installed, `/protected` verifies server-side |
-| `examples/express-api` | can a non-Better-Auth backend trust the tokens? | **runs** — `jose` only, no ownauth dependency |
-| `examples/schema-mode` | do the auth tables live in *my* database, joinable to my tables? | **runs** — one query joins `auth."user"` to `public.app_note` |
+| `examples/next-app` | can a Next.js app own its UI and still use this as its accounts? | **runs**, registry component installed, `/protected` verifies server-side |
+| `examples/express-api` | can a non-Better-Auth backend trust the tokens? | **runs**, `jose` only, no ownauth dependency |
+| `examples/schema-mode` | do the auth tables live in *my* database, joinable to my tables? | **runs**, one query joins `auth."user"` to `public.app_note` |
 | `examples/jwks` | what does a Go/Python/Ruby service need to implement? | Python **verified**; Go and Ruby are references, toolchains absent here |
 
 Each has its own README with the exact commands. The public API surface they
@@ -205,7 +205,7 @@ exercise is documented in machine-readable form at `/api/openapi.json`.
 
 ## The console
 
-`/admin`, served by this instance, for the operator only — and it is the root: `/`
+`/admin`, served by this instance, for the operator only, and it is the root: `/`
 redirects an admin session here, and anyone else to sign-in. A session without a
 role listed in `plugins.admin.adminRoles` gets a 404, not a redirect.
 
@@ -222,7 +222,7 @@ Configure  Settings · Configuration · API keys · Security
 | `/admin/organizations` | every workspace with owner, member count and a drill-in of members, roles, invitations |
 | `/admin/sessions` | every session on the instance, impersonations flagged, revoke per user |
 | `/admin/events` | every admin mutation with actor, target, and outcome |
-| `/admin/settings` | **edits** the config file: branding, session lifetimes, email, organization limits — validated by the boot parser, with the previous file kept as `.bak` |
+| `/admin/settings` | **edits** the config file: branding, session lifetimes, email, organization limits, validated by the boot parser, with the previous file kept as `.bak` |
 | `/admin/configuration` | the resolved config, and the three ways this deployment is not production-ready |
 | `/admin/api-keys` | create and revoke the keys the apiKey plugin issues |
 | `/admin/trust` | what this instance resolved: `BASE_URL`, origins, cookie domain, schema, `search_path` |
@@ -230,7 +230,7 @@ Configure  Settings · Configuration · API keys · Security
 Actions: ban (with reason and optional expiry), unban, revoke sessions, set
 role, delete, impersonate. All but impersonation go through Better Auth's own
 admin endpoints, so its invariants hold; each one writes to
-`ownauth.audit_event` — including failures, which is what you want when a ban
+`ownauth.audit_event`, including failures, which is what you want when a ban
 "did not work".
 
 Two deliberate refusals:
@@ -266,7 +266,7 @@ npx shadcn@latest add https://<your-host>/r/sign-in.json
 ```
 
 That writes `components/auth/sign-in.tsx`, the shared `auth-provider` / `auth-card` / `provider-buttons`,
-and the `lib/auth-errors.ts` + `lib/auth-flow.ts` copies — plus whatever shadcn primitives it needs.
+and the `lib/auth-errors.ts` + `lib/auth-flow.ts` copies, plus whatever shadcn primitives it needs.
 
 | Component | Purpose |
 |---|---|
@@ -304,7 +304,7 @@ inheriting a dark accent that would render an invisible button.
 
 ## Configuration
 
-`config/auth.config.yaml` is mounted read-only. Unknown keys fail the boot with the supported list —
+`config/auth.config.yaml` is mounted read-only. Unknown keys fail the boot with the supported list, 
 config mistakes never degrade into silent behaviour changes.
 
 ```yaml
@@ -336,14 +336,14 @@ email: { provider: console }   # console | resend | smtp
 | `resend` | Sends via Resend; requires `RESEND_API_KEY` and `email.from`. |
 | `smtp` | Sends via any SMTP server; requires `email.host`, `port`, `from`; optional `SMTP_USER` / `SMTP_PASSWORD`. |
 
-`console` with `requireEmailVerification: true` is refused at boot — you cannot demand verification
+`console` with `requireEmailVerification: true` is refused at boot, you cannot demand verification
 through a provider that only writes to stdout.
 
 ### Database modes
 
-**`dedicated`** (default) — the service has its own database and volume.
+**`dedicated`** (default), the service has its own database and volume.
 
-**`schema`** — point `DATABASE_URL` at the database your app already uses and auth tables land in their
+**`schema`**, point `DATABASE_URL` at the database your app already uses and auth tables land in their
 own schema, so you can join identity to application data in one query:
 
 ```sql
@@ -373,12 +373,12 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 ```
 
 `/api/health` is unauthenticated by design (containers need it) and discloses the plugin list, database mode
-and config source path — no secrets, no user data. Put it behind the proxy's access rules if that is still
+and config source path, no secrets, no user data. Put it behind the proxy's access rules if that is still
 too much.
 
 ## Architecture invariants
 
-Enforced in code, not convention — each is a bug that is expensive to find later.
+Enforced in code, not convention, each is a bug that is expensive to find later.
 
 1. **Plugin order is builder-owned.** `tanstackStartCookies()` is always appended last.
 2. **Canonical plugin order, not config order.** Zod normalises keys to schema order.
@@ -415,7 +415,7 @@ pnpm registry:build   # rebuild public/r/*.json
 ```
 
 Config resolves from `CONFIG_PATH`, then `./config/auth.config.yaml`, then
-`../../config/auth.config.yaml` — so `pnpm dev` and the container agree on one file at the repo root.
+`../../config/auth.config.yaml`, so `pnpm dev` and the container agree on one file at the repo root.
 
 The shadcn primitives import `cn` from the `cn` package (shadcn's own clsx + tailwind-merge
 replacement), not from a local `lib/utils.ts`. Do not add a second `cn` helper.

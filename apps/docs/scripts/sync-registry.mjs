@@ -12,7 +12,7 @@ const source = process.env.REGISTRY_SRC ?? "../auth-service/public/r";
 const target = "public/r";
 
 if (!existsSync(source)) {
-	console.error(`[docs] no registry at ${source} — run pnpm registry:build in apps/auth-service first`);
+	console.error(`[docs] no registry at ${source}, run pnpm registry:build in apps/auth-service first`);
 	process.exitCode = 0;
 	process.exit();
 }

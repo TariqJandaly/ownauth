@@ -1,4 +1,4 @@
-// Bundled copy of packages/core/src/flow.ts — see auth-errors.ts for why.
+// Bundled copy of packages/core/src/flow.ts, see auth-errors.ts for why.
 /**
  * Authentication is a sequence, not a form. These are the only states a sign-in
  * or sign-up flow can be in, and the only legal moves between them.

@@ -5,7 +5,7 @@ import { internalOrigin, publicOrigin } from "@/lib/internal";
 /**
  * Every mutation is (a) performed through Better Auth's own admin endpoints so
  * its invariants hold, and (b) written to ownauth.audit_event with the acting
- * admin — including failures, because a rejected ban is exactly what an
+ * admin, including failures, because a rejected ban is exactly what an
  * operator needs to see afterwards.
  *
  * The endpoints are called over HTTP rather than through `auth.api`: the type

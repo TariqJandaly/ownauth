@@ -18,7 +18,7 @@ import { Separator } from "@/components/ui/separator";
 import { authClient } from "@/lib/auth-client";
 
 export const Route = createFileRoute("/showcase")({
-	head: () => ({ meta: [{ title: "Component showcase — ownauth" }] }),
+	head: () => ({ meta: [{ title: "Component showcase, ownauth" }] }),
 	component: Showcase,
 });
 
@@ -169,7 +169,7 @@ function Showcase() {
 					</h1>
 					<p className="max-w-2xl text-sm text-muted-foreground">
 						Every auth and account component in the registry, rendered against
-						the live service. These are the real components — submitting a form
+						the live service. These are the real components, submitting a form
 						calls the API on this same origin.
 					</p>
 					<div className="flex flex-wrap gap-2 pt-1">

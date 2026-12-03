@@ -1,7 +1,7 @@
 /**
  * Sessions arrive as a user-agent string and a timestamp. Users need "Chrome on
- * macOS" and "2 hours ago". Kept pure and unit-tested so every surface — the
- * account page, the future admin table — renders the same words.
+ * macOS" and "2 hours ago". Kept pure and unit-tested so every surface, the
+ * account page, the future admin table, renders the same words.
  */
 export interface DeviceDescription {
 	browser: string;

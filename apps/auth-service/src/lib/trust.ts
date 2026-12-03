@@ -47,12 +47,12 @@ export async function trustReport(): Promise<TrustReport> {
 	if (!baseUrl) problems.push("BASE_URL is not set");
 	if (baseUrl && !baseUrl.startsWith("https://")) {
 		problems.push(
-			"BASE_URL is not https — session cookies are sent in clear text",
+			"BASE_URL is not https, session cookies are sent in clear text",
 		);
 	}
 	if (origins.length === 0) {
 		problems.push(
-			"TRUSTED_ORIGINS is empty — no browser origin can call the API",
+			"TRUSTED_ORIGINS is empty, no browser origin can call the API",
 		);
 	}
 
@@ -68,13 +68,13 @@ export async function trustReport(): Promise<TrustReport> {
 		if (!valid) note = "not a valid URL";
 		else if (!sameSite) {
 			note =
-				"different registrable domain — cross-origin calls work, but the session cookie will not follow";
+				"different registrable domain, cross-origin calls work, but the session cookie will not follow";
 		} else if (
 			!https &&
 			origin.startsWith("http://") &&
 			!host?.startsWith("192.168.")
 		) {
-			note = "plain http — fine for local development only";
+			note = "plain http, fine for local development only";
 		}
 
 		if (!valid) problems.push(`TRUSTED_ORIGINS entry is not a URL: ${origin}`);

@@ -92,7 +92,7 @@ function ApiKeysPage() {
 				<Alert>
 					<AlertDescription>
 						<p className="mb-1 font-medium text-sm">
-							Copy this now — it is not shown again
+							Copy this now, it is not shown again
 						</p>
 						<code className="block break-all rounded bg-muted p-2 font-mono text-xs">
 							{created}
@@ -137,7 +137,7 @@ function ApiKeysPage() {
 						<TableBody>
 							{(data ?? []).map((key) => (
 								<TableRow key={key.id}>
-									<TableCell className="text-sm">{key.name ?? "—"}</TableCell>
+									<TableCell className="text-sm">{key.name ?? ", "}</TableCell>
 									<TableCell className="font-mono text-xs">
 										{key.start ?? key.prefix ?? "…"}
 									</TableCell>

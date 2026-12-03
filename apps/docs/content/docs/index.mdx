@@ -1,31 +1,27 @@
 ---
 title: What ownauth is
-description: A self-hosted auth backend and admin console. Your users, your database, the ergonomics of Clerk.
-template: splash
-hero:
-  tagline: A self-hosted auth backend and console. Your users, your database.
+description: A self-hosted auth backend and admin console. Your users, your database, your rules.
 ---
 
-ownauth is an authentication **backend** and an **admin console** that you run yourself. It is not a
-service you sign up for, and your users never visit it.
+ownauth is an authentication backend and an admin console that you run. It is not a service you sign
+up for, and your users never visit it.
 
-## Two halves, two places
+## Three parts, two machines
 
-| Half | Runs on | Who touches it |
+| Part | Where it runs | Who touches it |
 |---|---|---|
-| The API — accounts, sessions, 2FA, passkeys, organizations, API keys, JWKS | your server, your Postgres | your application |
-| The console — users, sessions, bans, audit trail, configuration | your server | you, the operator |
-| The screens — sign in, sign up, profile, organization settings | **your app**, installed from the registry | your users |
+| The API: accounts, sessions, 2FA, passkeys, organizations, API keys, JWKS | your server, your Postgres | your application |
+| The console: users, sessions, bans, audit trail, configuration | your server | you, the operator |
+| The screens: sign in, sign up, profile, organization settings | **your app**, installed from the registry | your users |
 
-That split is the whole design. You get the ergonomics of a hosted auth product without handing anyone
-your user table.
+The console is for you. Everything a user sees lives in your own application, on your own domain, in
+your own styling.
 
 ## What it does not do
 
 - **No hosted anything.** There is no ownauth cloud, no license check, no telemetry. If this repository
   disappeared, your users would still exist in your database.
-- **No iframes, no redirects to a vendor domain.** The screens are source files installed into your app,
-  on your domain, in your styling.
+- **No iframes and no vendor redirect.** The screens are source files installed into your app.
 - **No control plane.** ownauth never holds another deployment's credentials.
 
 ## Five minutes, honestly
@@ -46,5 +42,5 @@ Would you rather verify than trust?
 bash scripts/cleanroom.sh
 ```
 
-It clones the repository into `/tmp`, installs it against an empty database with a random password, and
-asserts the entire first run — 16 checks. It is the gate every release passes.
+It clones the repository into `/tmp`, installs it against an empty database with a random password,
+and asserts the whole first run: 16 checks, run before every release.

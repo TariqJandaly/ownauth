@@ -52,7 +52,7 @@ async function applyOpsSchema(client: PoolClient): Promise<void> {
 /**
  * JWKS private keys are encrypted with BETTER_AUTH_SECRET. Rotate the secret and
  * every existing key becomes unreadable, which surfaces as a 500 on the first
- * session check — an error nobody can diagnose from the message. Fail at boot
+ * session check, an error nobody can diagnose from the message. Fail at boot
  * instead, with instructions.
  */
 async function guardSecret(client: PoolClient): Promise<"new" | "unchanged"> {
@@ -113,7 +113,7 @@ async function guardSecret(client: PoolClient): Promise<"new" | "unchanged"> {
 
 	throw new ConfigError("BETTER_AUTH_SECRET does not match this instance", [
 		`this database was initialised with a different secret (${keyCount} JWKS key(s) are encrypted with it)`,
-		"restore the previous BETTER_AUTH_SECRET — sessions and JWTs depend on it",
+		"restore the previous BETTER_AUTH_SECRET, sessions and JWTs depend on it",
 		"to rotate deliberately: truncate the jwks table, then start with the new secret (all sessions and issued tokens become invalid)",
 	]);
 }

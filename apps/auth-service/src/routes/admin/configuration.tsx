@@ -108,7 +108,7 @@ function ConfigurationPage() {
 						/>
 						<Row
 							label="accent (dark)"
-							value={data.branding.accentDark ?? "—"}
+							value={data.branding.accentDark ?? ", "}
 						/>
 					</CardContent>
 				</Card>
@@ -151,8 +151,8 @@ function ConfigurationPage() {
 					</CardHeader>
 					<CardContent>
 						<Row label="provider" value={data.email.provider} />
-						<Row label="from" value={data.email.from ?? "—"} />
-						<Row label="host" value={data.email.host ?? "—"} />
+						<Row label="from" value={data.email.from ?? ", "} />
+						<Row label="host" value={data.email.host ?? ", "} />
 					</CardContent>
 				</Card>
 

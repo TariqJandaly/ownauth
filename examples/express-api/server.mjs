@@ -3,7 +3,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 /**
  * The point of this example: an API that trusts ownauth without installing it.
- * No Better Auth, no shared secret, no database — only the public keys at
+ * No Better Auth, no shared secret, no database, only the public keys at
  * /api/auth/jwks. Any runtime that can fetch a URL and verify a signature can
  * do the same, which is what makes ownauth a backend rather than a framework.
  */

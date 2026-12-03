@@ -4,7 +4,7 @@
  * BASE_URL is the public origin: it may be https, a domain, or a host port that
  * is only published outside the container. Calling BASE_URL from inside the
  * process therefore fails on any deployment where the public port differs from
- * the listening port — which is every reverse-proxied install, and was the
+ * the listening port, which is every reverse-proxied install, and was the
  * clean-room install too.
  */
 export function internalOrigin(): string {

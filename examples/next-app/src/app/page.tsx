@@ -28,7 +28,7 @@ export default function Home() {
 			</AuthProvider>
 
 			<Link className="text-muted-foreground text-xs underline underline-offset-4" href="/protected">
-				/protected — a server-guarded page
+				/protected, a server-guarded page
 			</Link>
 		</main>
 	);

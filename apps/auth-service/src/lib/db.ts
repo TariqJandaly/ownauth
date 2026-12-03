@@ -4,7 +4,7 @@ import { state } from "./state";
 
 /**
  * Every connection states its schema. Leaving `dedicated` to the server default
- * let the auth tables be created in one schema and read from another — a
+ * let the auth tables be created in one schema and read from another, a
  * split brain whose only symptom was "column \"role\" does not exist" at boot.
  */
 export function withSearchPath(

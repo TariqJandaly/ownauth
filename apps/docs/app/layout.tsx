@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
 	metadataBase: new URL("https://ownauth.tariqjandaly.com"),
 	title: { default: "ownauth", template: "%s · ownauth" },
-	description: "Self-hosted authentication you own, with the ergonomics of Clerk.",
+	description: "Self-hosted authentication for apps that keep their own users.",
 	icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon-32.png", sizes: "32x32" }], apple: "/apple-touch-icon.png" },
 	openGraph: { images: "/og.png" },
 };

@@ -47,7 +47,7 @@ services:
       retries: 12
       start_period: 25s
 
-  # Second instance proving database.mode: schema — same database, auth tables
+  # Second instance proving database.mode: schema, same database, auth tables
   # in their own schema so app queries can join them.
   auth-schema:
     # Not part of a normal deployment: started only with --profile schema-mode,

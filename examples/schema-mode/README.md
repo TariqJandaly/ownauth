@@ -1,4 +1,4 @@
-# `database.mode: schema` — ownauth inside your existing database
+# `database.mode: schema`, ownauth inside your existing database
 
 The default is `mode: dedicated`: ownauth gets its own database. `mode: schema`
 puts the auth tables in a schema of your database instead, so an app query can
@@ -42,7 +42,7 @@ same Postgres as the data it belongs to.
 | Target | its own database (`DATABASE_URL`) | one schema in your database |
 | `search_path` | pinned to `public` | pinned to the configured schema |
 | Ops tables | `ownauth.*` | `ownauth.*` (always, both modes) |
-| Manual schema setup | not needed | **not needed** — created at boot |
+| Manual schema setup | not needed | **not needed**, created at boot |
 | Join with app tables | across databases, impossible | one query |
 
 The schema must not be `public`: dumping auth tables into an application's

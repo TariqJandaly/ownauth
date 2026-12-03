@@ -49,7 +49,7 @@ ui:
 | `dedicated` (default) | their own database | no |
 | `schema` | a schema in *your* database | yes, one query |
 
-`mode: schema` requires `schema:`, and refuses `public` — dumping auth tables into an application's
+`mode: schema` requires `schema:` and refuses `public`; otherwise auth tables land in an application's
 public schema is a collision waiting to happen. The schema is created at boot.
 
 ## `auth`

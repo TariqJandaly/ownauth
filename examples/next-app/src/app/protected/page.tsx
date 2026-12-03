@@ -35,7 +35,7 @@ export default async function ProtectedPage() {
 				<dt className="text-muted-foreground">email</dt>
 				<dd className="font-mono">{user.email}</dd>
 				<dt className="text-muted-foreground">name</dt>
-				<dd>{user.name ?? "—"}</dd>
+				<dd>{user.name ?? ", "}</dd>
 				<dt className="text-muted-foreground">role</dt>
 				<dd className="font-mono">{user.role ?? "user"}</dd>
 				<dt className="text-muted-foreground">id</dt>

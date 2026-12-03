@@ -59,7 +59,7 @@ export const AuthSchema = z.strictObject({
 /**
  * Only options this build actually applies are accepted. Role configuration and
  * JWT audience are deliberately absent until the milestones that implement them
- * (M3 organizations, M5 token contracts) — an accepted-but-ignored option is a
+ * (M3 organizations, M5 token contracts), an accepted-but-ignored option is a
  * silent behaviour bug, not a convenience.
  */
 export const PluginsSchema = z.strictObject({
@@ -141,7 +141,7 @@ export type Plugins = OwnAuthConfig["plugins"];
  * The single source of defaults. Applied by merging before validation, so every
  * default is visible in one object instead of scattered across schema nodes.
  * (Zod 4's .default() returns its literal without parsing, which silently drops
- * nested defaults — the reason this approach exists.)
+ * nested defaults, the reason this approach exists.)
  */
 export const DEFAULT_CONFIG = {
 	version: CONFIG_VERSION,

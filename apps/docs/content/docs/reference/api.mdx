@@ -4,7 +4,7 @@ description: The endpoints your application calls, and the ones only the console
 ---
 
 The machine-readable document is at `/api/openapi.json`, generated from the plugins this instance
-actually has enabled — 89 paths on a default deployment.
+actually has enabled, 89 paths on a default deployment.
 
 ## Authentication
 
@@ -47,7 +47,7 @@ GET  /api/admin/organizations/:id
 GET  /api/admin/sessions            every session on the instance
 GET  /api/admin/events              audit trail
 GET  /api/admin/settings            editable settings + writability
-POST /api/admin/settings            { patch } — validated, written, restart required
+POST /api/admin/settings            { patch }, validated, written, restart required
 GET  /api/admin/configuration       resolved config
 GET  /api/admin/trust               origins, cookies, schema
 GET  /api/admin/api-keys
@@ -60,7 +60,7 @@ POST /api/admin/api-keys/revoke/:id
 | Path | Purpose |
 |---|---|
 | `GET /api/health` | status, version, DB latency, resolved schema |
-| `GET /api/setup` | `{"needsSetup":boolean}` — false forever once a user exists |
+| `GET /api/setup` | `{"needsSetup":boolean}`, false forever once a user exists |
 | `POST /api/setup` | create the first administrator; `409` afterwards |
 | `GET /r/<name>.json` | registry items |
 

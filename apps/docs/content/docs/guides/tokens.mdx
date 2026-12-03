@@ -13,7 +13,7 @@ no database access.
 |---|---|
 | `sub` | user id |
 | `email`, `name`, `role`, `emailVerified` | snapshot at issue time |
-| `iss`, `aud` | your ownauth `BASE_URL` — check both |
+| `iss`, `aud` | your ownauth `BASE_URL`, check both |
 | `exp` | 15 minutes after issue |
 
 Because `email` and `role` are snapshots, a role change is not reflected in a token already issued.
@@ -52,5 +52,5 @@ integrations break quietly.
 | `aud` equals your instance | replay against another audience |
 | `exp` | a token that should have stopped working |
 
-A token signed by a *different* instance fails with a key id that is not in your key set — which is
+A token signed by a *different* instance fails with a key id that is not in your key set, which is
 the behaviour you want, and a good test that your issuer check is real.

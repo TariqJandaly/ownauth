@@ -97,7 +97,7 @@ function SessionsPage() {
 										{session.userAgent ?? "unknown"}
 									</TableCell>
 									<TableCell className="text-xs">
-										{session.ipAddress ?? "—"}
+										{session.ipAddress ?? ", "}
 									</TableCell>
 									<TableCell className="text-xs">
 										{relative(session.createdAt)}

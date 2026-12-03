@@ -34,7 +34,7 @@ BOOTSTRAP_ADMIN_PASSWORD=a-long-password-you-chose
 ```
 
 The account is created at boot and promoted to the admin role. If you omit the password, one is
-generated and printed once to the container log — which means the credential lives in your logs, so
+generated and printed once to the container log, which means the credential lives in your logs, so
 set it explicitly in production.
 
 ## Where the console is
@@ -43,4 +43,4 @@ set it explicitly in production.
 advertise itself to people who cannot use it.
 
 The first thing worth doing there is **Settings → Configuration**, which tells you what the running
-process actually resolved — and which parts of the deployment are not production-ready yet.
+process actually resolved, and which parts of the deployment are not production-ready yet.

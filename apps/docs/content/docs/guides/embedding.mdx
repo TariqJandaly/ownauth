@@ -16,10 +16,10 @@ Before any client bundle runs:
 
 Resolution order inside the components:
 
-1. `createOwnAuthClient(url)` — explicit
-2. `globalThis.__OWNAUTH_URL__` — set by your page, as above
-3. `import.meta.env.VITE_OWNAUTH_URL` — Vite, Astro, Nuxt, SvelteKit
-4. the current origin — correct only when ownauth serves its own preview UI
+1. `createOwnAuthClient(url)`, explicit
+2. `globalThis.__OWNAUTH_URL__`, set by your page, as above
+3. `import.meta.env.VITE_OWNAUTH_URL`, Vite, Astro, Nuxt, SvelteKit
+4. the current origin, correct only when ownauth serves its own preview UI
 
 ## 2. Install the screens you want
 
@@ -71,7 +71,7 @@ Install ownauth on a **subdomain of the same registrable domain as your app**:
 |---|---|---|
 | `app.example.com` ↔ `auth.example.com` | first-party, shared via `domain=.example.com` | yes |
 | `example.com/app` ↔ `auth.example.com` | first-party | yes |
-| `app.example.com` ↔ `auth.other-domain.com` | third-party | **no** — browsers block it |
+| `app.example.com` ↔ `auth.other-domain.com` | third-party | **no**, browsers block it |
 
 No configuration fixes the third row. The instance's own console states this: **Security** shows which
 origins share the cookie and which cannot.

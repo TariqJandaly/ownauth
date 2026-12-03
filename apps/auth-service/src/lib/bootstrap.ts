@@ -6,7 +6,7 @@ type Ready = Promise<{ report: MigrationReport }>;
 
 /**
  * One-time boot: migrate, then hand back a usable auth instance.
- * Shared through globalThis so every route chunk joins the same promise —
+ * Shared through globalThis so every route chunk joins the same promise, 
  * otherwise concurrent first requests each run migrations (the advisory lock
  * keeps that safe, but it is wasted work and noisy logs).
  */

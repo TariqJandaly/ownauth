@@ -140,12 +140,12 @@ function TrustPage() {
 						/>
 						<Row
 							label="database"
-							value={`${data.health.database.ok ? "ok" : "down"} · ${data.health.database.latencyMs ?? "—"}ms`}
+							value={`${data.health.database.ok ? "ok" : "down"} · ${data.health.database.latencyMs ?? ", "}ms`}
 						/>
-						<Row label="schema" value={data.health.database.schema ?? "—"} />
+						<Row label="schema" value={data.health.database.schema ?? ", "} />
 						<Row
 							label="search_path"
-							value={data.health.database.searchPath ?? "—"}
+							value={data.health.database.searchPath ?? ", "}
 						/>
 						<Row label="config" value={data.health.config.source} />
 						<Row label="email" value={data.health.config.emailProvider} />

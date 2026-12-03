@@ -341,7 +341,7 @@ function SettingsPage() {
 						/>
 					</div>
 					<p className="text-muted-foreground text-xs">
-						The console itself never creates organizations — that is the
+						The console itself never creates organizations, that is the
 						customer's flow, not an administrator's.
 					</p>
 				</CardContent>

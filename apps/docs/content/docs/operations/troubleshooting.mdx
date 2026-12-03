@@ -5,7 +5,7 @@ description: The failures this system actually produces, and what they mean.
 
 ## `You do not have permission to do that.`
 
-Historically this was an origin mismatch, not a permissions problem — fixed now, but the check is worth
+Historically this was an origin mismatch, not a permissions problem. It is fixed, but the check is worth
 knowing:
 
 ```
@@ -28,7 +28,7 @@ accept that every session and token becomes invalid.
 ## `column "role" does not exist`
 
 An old failure mode from a schema split, fixed by pinning `search_path` on every pool. If you see it,
-`/api/health` reports the `schema` and `searchPath` it resolved — compare with what you configured.
+`/api/health` reports the `schema` and `searchPath` it resolved, so compare those with what you configured.
 
 ## `MISSING_AC_INSTANCE`
 
@@ -47,7 +47,7 @@ build by adding `read` to every built-in resource.
 
 ## Sign-up succeeds but the browser is not signed in
 
-The cookie was rejected. On an IP, cookies are host-only — the app must be on the same host. On a
+The cookie was rejected. On an IP, cookies are host-only, so the app must be on the same host. On a
 domain, `app.example.com` and `auth.other.com` cannot share a cookie; browsers block third-party
 cookies and no configuration changes that.
 
@@ -62,7 +62,7 @@ chown -R 1000:1000 config/
 ## The console renders but stays on "loading"
 
 Historically a server-only import (`pg` needing `Buffer`) leaking into the client bundle. If you extend
-the console, keep server modules out of anything imported by a route component — import them inside the
+the console, keep server modules out of anything imported by a route component, import them inside the
 handler instead.
 
 ## Nothing works and the container is unhealthy

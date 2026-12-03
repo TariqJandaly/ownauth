@@ -37,5 +37,5 @@ why the example works on `:3020` against `:3100`.
 
 Nothing here caches the session. `/protected` asks ownauth on every request, so
 a ban, a revoked session, or a deleted account takes effect on the next page
-load — which is the argument for verifying server-side rather than trusting a
+load, which is the argument for verifying server-side rather than trusting a
 client-side context.

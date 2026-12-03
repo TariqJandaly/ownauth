@@ -65,10 +65,10 @@ function EventsPage() {
 										{event.action}
 									</TableCell>
 									<TableCell className="text-xs">
-										{event.actorEmail ?? event.actorId ?? "—"}
+										{event.actorEmail ?? event.actorId ?? ", "}
 									</TableCell>
 									<TableCell className="max-w-[220px] truncate font-mono text-xs">
-										{event.targetId ?? "—"}
+										{event.targetId ?? ", "}
 									</TableCell>
 									<TableCell>
 										<Badge

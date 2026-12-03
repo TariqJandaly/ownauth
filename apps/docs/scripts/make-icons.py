@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 INK = (14, 14, 16, 255)
-AMBER = (245, 165, 36, 255)
+PINK = (255, 77, 148, 255)
 OUT = Path("public")
 
 SS = 4  # supersample factor
@@ -25,7 +25,7 @@ def draw_mark(size: int, rounded: bool = True) -> Image.Image:
     # keyhole: circle + tapered stem, matching the SVG's 48-unit coordinates
     u = s / 48.0
     cx, cy, r = 24 * u, 20.4 * u, 5.6 * u
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=AMBER)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=PINK)
 
     stem = [
         (21.85 * u, 24.9 * u),
@@ -34,7 +34,7 @@ def draw_mark(size: int, rounded: bool = True) -> Image.Image:
         (24.00 * u, 36.60 * u),
         (20.60 * u, 33.45 * u),
     ]
-    d.polygon(stem, fill=AMBER)
+    d.polygon(stem, fill=PINK)
 
     return img.resize((size, size), Image.LANCZOS)
 
@@ -78,8 +78,8 @@ def main() -> None:
     d.text((96, 268), "ownauth", font=font(96, bold=True), fill=(250, 250, 250))
     d.text((100, 388), "Self-hosted auth you own,", font=font(44), fill=(160, 160, 168))
     d.text((100, 444), "with the ergonomics of Clerk.", font=font(44), fill=(160, 160, 168))
-    d.rectangle((100, 540, 100 + 72, 544), fill=AMBER)
-    d.text((196, 524), "ownauth.tariqjandaly.com", font=font(28), fill=AMBER)
+    d.rectangle((100, 540, 100 + 72, 544), fill=PINK)
+    d.text((196, 524), "ownauth.tariqjandaly.com", font=font(28), fill=PINK)
 
     card.save(OUT / "og.png")
     print("wrote", OUT / "og.png")

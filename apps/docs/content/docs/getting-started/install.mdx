@@ -7,8 +7,8 @@ description: Run ownauth from source with Docker Compose.
 
 - Docker 24+ with Compose v2
 - 512 MB of RAM for the auth container, plus whatever Postgres needs
-- A hostname that browsers can reach — a LAN IP is fine for evaluation, a domain is required for
-  cookies to be shared with your app (see [Embedding](/docs/guides/embedding))
+- A hostname that browsers can reach. A LAN IP works for evaluation; shared cookies need a domain
+  (see [Embedding](/docs/guides/embedding))
 
 ## 1. Clone and configure
 
@@ -44,7 +44,7 @@ refuses to start rather than silently breaking every session. Keep it.
 TRUSTED_ORIGINS=https://app.example.com,https://auth.example.com
 ```
 
-Exact origins only — no wildcards, no trailing slashes, no `*.example.com`.
+Exact origins only, no wildcards, no trailing slashes, no `*.example.com`.
 
 ## 2. Start it
 
