@@ -1,0 +1,15 @@
+{
+  "name": "@ownauth/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-registry": "node scripts/sync-registry.mjs",
+    "dev": "astro dev",
+    "build": "npm run sync-registry && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
+  }
+}

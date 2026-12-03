@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organization-list",
+  "title": "Organization list",
+  "description": "Every organization the viewer belongs to, with slug and role.",
+  "dependencies": [
+    "@better-auth/passkey",
+    "better-auth"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "label",
+    "alert",
+    "badge",
+    "skeleton",
+    "tabs",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/auth/organization-list.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { useAuth } from \"@/components/auth/auth-provider\";\nimport { Button } from \"@/components/ui/button\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\nimport { initials } from \"@/lib/org\";\n\nexport interface OrganizationRow {\n\tid: string;\n\tname: string;\n\tslug: string | null;\n\tlogo?: string | null;\n\trole?: string;\n\tmemberCount?: number;\n}\n\nexport interface OrganizationListProps {\n\tonSelect?: (organization: OrganizationRow) => void;\n\t/** Rendered after the list, typically a create form. */\n\tfooter?: React.ReactNode;\n}\n\nexport function OrganizationList({ onSelect, footer }: OrganizationListProps) {\n\tconst { client } = useAuth();\n\tconst [rows, setRows] = useState<OrganizationRow[] | null>(null);\n\tconst [error, setError] = useState<string | null>(null);\n\n\tuseEffect(() => {\n\t\tlet cancelled = false;\n\t\t(async () => {\n\t\t\ttry {\n\t\t\t\tconst result = await client.organization.list();\n\t\t\t\tif (cancelled) return;\n\t\t\t\tsetRows((result.data ?? []) as OrganizationRow[]);\n\t\t\t} catch (caught) {\n\t\t\t\tif (!cancelled)\n\t\t\t\t\tsetError(caught instanceof Error ? caught.message : String(caught));\n\t\t\t}\n\t\t})();\n\t\treturn () => {\n\t\t\tcancelled = true;\n\t\t};\n\t}, [client]);\n\n\tif (error) return <p className=\"text-destructive text-sm\">{error}</p>;\n\tif (!rows) return <Skeleton className=\"h-24\" />;\n\n\tif (rows.length === 0) {\n\t\treturn (\n\t\t\t<div className=\"space-y-3\">\n\t\t\t\t<p className=\"text-muted-foreground text-sm\">\n\t\t\t\t\tYou do not belong to an organization yet. Create one to start.\n\t\t\t\t</p>\n\t\t\t\t{footer}\n\t\t\t</div>\n\t\t);\n\t}\n\n\treturn (\n\t\t<div className=\"space-y-3\">\n\t\t\t<div className=\"divide-y rounded-md border\">\n\t\t\t\t{rows.map((org) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={org.id}\n\t\t\t\t\t\tclassName=\"flex items-center justify-between gap-3 p-3\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<div className=\"flex min-w-0 items-center gap-3\">\n\t\t\t\t\t\t\t<span className=\"flex size-8 shrink-0 items-center justify-center rounded bg-muted font-medium text-xs\">\n\t\t\t\t\t\t\t\t{initials(org.name)}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"min-w-0\">\n\t\t\t\t\t\t\t\t<p className=\"truncate font-medium text-sm\">{org.name}</p>\n\t\t\t\t\t\t\t\t<p className=\"truncate text-muted-foreground text-xs\">\n\t\t\t\t\t\t\t\t\t{org.slug ? `/${org.slug}` : \"no slug\"}\n\t\t\t\t\t\t\t\t\t{org.role ? ` · ${org.role}` : \"\"}\n\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t{onSelect ? (\n\t\t\t\t\t\t\t<Button size=\"sm\" variant=\"outline\" onClick={() => onSelect(org)}>\n\t\t\t\t\t\t\t\tOpen\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t) : null}\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</div>\n\t\t\t{footer}\n\t\t</div>\n\t);\n}\n",
+      "type": "registry:ui",
+      "target": "components/auth/organization-list.tsx"
+    },
+    {
+      "path": "src/components/auth/auth-provider.tsx",
+      "content": "import { createContext, type ReactNode, useContext } from \"react\";\nimport type { AuthClient } from \"@/lib/auth-client\";\n\nexport interface AuthContextValue {\n\tclient: AuthClient;\n\t/** Where to land after a successful sign-in. */\n\tredirectTo: string;\n\t/** Called with a human-readable message; components never render raw errors. */\n\tonError?: (message: string) => void;\n\t/** Called after a successful sign-in, before navigation. */\n\tonSuccess?: () => void;\n}\n\nconst AuthContext = createContext<AuthContextValue | null>(null);\n\nexport function AuthProvider({\n\tclient,\n\tredirectTo = \"/\",\n\tonError,\n\tonSuccess,\n\tchildren,\n}: Omit<AuthContextValue, \"client\"> & {\n\tclient: AuthClient;\n\tchildren: ReactNode;\n}) {\n\treturn (\n\t\t<AuthContext.Provider value={{ client, redirectTo, onError, onSuccess }}>\n\t\t\t{children}\n\t\t</AuthContext.Provider>\n\t);\n}\n\nexport function useAuth(): AuthContextValue {\n\tconst value = useContext(AuthContext);\n\tif (!value) {\n\t\tthrow new Error(\n\t\t\t\"useAuth must be used inside <AuthProvider>. Components never construct their own client.\",\n\t\t);\n\t}\n\treturn value;\n}\n",
+      "type": "registry:ui",
+      "target": "components/auth/auth-provider.tsx"
+    },
+    {
+      "path": "src/lib/org.ts",
+      "content": "/** Shared helpers for the organization components. */\n\nexport function slugify(value: string): string {\n\treturn value\n\t\t.toLowerCase()\n\t\t.trim()\n\t\t.replace(/[^a-z0-9\\s-]/g, \"\")\n\t\t.replace(/\\s+/g, \"-\")\n\t\t.replace(/-+/g, \"-\")\n\t\t.replace(/^-|-$/g, \"\")\n\t\t.slice(0, 48);\n}\n\nconst ROLE_STYLES: Record<string, string> = {\n\towner: \"border-transparent bg-primary text-primary-foreground\",\n\tadmin: \"border-transparent bg-secondary text-secondary-foreground\",\n\tmember: \"border-border bg-transparent\",\n};\n\nexport function roleBadgeClass(role: string): string {\n\treturn ROLE_STYLES[role] ?? \"border-border bg-muted text-muted-foreground\";\n}\n\n/** Roles that own the organization and cannot be removed by an admin. */\nexport function isProtectedRole(role: string): boolean {\n\treturn role === \"owner\";\n}\n\nexport function initials(\n\tname: string | null | undefined,\n\temail?: string,\n): string {\n\tconst source = (name ?? email ?? \"?\").trim();\n\tconst parts = source.split(/\\s+/).filter(Boolean);\n\tif (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();\n\treturn source.slice(0, 2).toUpperCase();\n}\n",
+      "type": "registry:lib",
+      "target": "lib/org.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

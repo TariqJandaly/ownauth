@@ -19,3 +19,8 @@ examples/next-app/.env.local
 examples/next-app/next-env.d.ts
 # settings writer keeps the previous config next to the live one
 config/*.bak
+
+# docs build output
+apps/docs/dist/
+apps/docs/.astro/
+apps/docs/node_modules/

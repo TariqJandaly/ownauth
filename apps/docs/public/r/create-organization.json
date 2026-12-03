@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "create-organization",
+  "title": "Create organization",
+  "description": "Name, derived slug, and activates the new organization.",
+  "dependencies": [
+    "@better-auth/passkey",
+    "better-auth"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "label",
+    "alert",
+    "badge",
+    "skeleton",
+    "tabs",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/auth/create-organization.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { useAuth } from \"@/components/auth/auth-provider\";\nimport { Alert, AlertDescription } from \"@/components/ui/alert\";\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\nimport { Label } from \"@/components/ui/label\";\nimport { slugify } from \"@/lib/org\";\n\nexport interface CreateOrganizationProps {\n\tonCreated?: (organization: {\n\t\tid: string;\n\t\tname: string;\n\t\tslug: string | null;\n\t}) => void;\n}\n\nexport function CreateOrganization({ onCreated }: CreateOrganizationProps) {\n\tconst { client } = useAuth();\n\tconst [name, setName] = useState(\"\");\n\tconst [slug, setSlug] = useState(\"\");\n\tconst [touchedSlug, setTouchedSlug] = useState(false);\n\tconst [error, setError] = useState<string | null>(null);\n\tconst [busy, setBusy] = useState(false);\n\n\tconst effectiveSlug = touchedSlug ? slug : slugify(name);\n\n\tasync function submit(event: React.FormEvent) {\n\t\tevent.preventDefault();\n\t\tsetBusy(true);\n\t\tsetError(null);\n\t\ttry {\n\t\t\tconst result = await client.organization.create({\n\t\t\t\tname: name.trim(),\n\t\t\t\tslug: effectiveSlug,\n\t\t\t});\n\t\t\tif (result.error)\n\t\t\t\tthrow new Error(\n\t\t\t\t\tresult.error.message ?? \"Could not create the organization\",\n\t\t\t\t);\n\t\t\tconst created = result.data as\n\t\t\t\t| { id: string; name: string; slug: string | null }\n\t\t\t\t| undefined;\n\t\t\tsetName(\"\");\n\t\t\tsetSlug(\"\");\n\t\t\tsetTouchedSlug(false);\n\t\t\tif (created) {\n\t\t\t\tawait client.organization.setActive({ organizationId: created.id });\n\t\t\t\tonCreated?.(created);\n\t\t\t}\n\t\t} catch (caught) {\n\t\t\tsetError(caught instanceof Error ? caught.message : String(caught));\n\t\t} finally {\n\t\t\tsetBusy(false);\n\t\t}\n\t}\n\n\treturn (\n\t\t<form className=\"flex flex-col gap-3\" onSubmit={submit}>\n\t\t\t<div className=\"flex flex-col gap-1.5\">\n\t\t\t\t<Label htmlFor=\"org-name\">Name</Label>\n\t\t\t\t<Input\n\t\t\t\t\tid=\"org-name\"\n\t\t\t\t\tvalue={name}\n\t\t\t\t\tplaceholder=\"Acme Studio\"\n\t\t\t\t\tonChange={(event) => setName(event.target.value)}\n\t\t\t\t\trequired\n\t\t\t\t/>\n\t\t\t</div>\n\t\t\t<div className=\"flex flex-col gap-1.5\">\n\t\t\t\t<Label htmlFor=\"org-slug\">URL</Label>\n\t\t\t\t<Input\n\t\t\t\t\tid=\"org-slug\"\n\t\t\t\t\tvalue={effectiveSlug}\n\t\t\t\t\tplaceholder=\"acme-studio\"\n\t\t\t\t\tonChange={(event) => {\n\t\t\t\t\t\tsetTouchedSlug(true);\n\t\t\t\t\t\tsetSlug(slugify(event.target.value));\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t\t<p className=\"text-muted-foreground text-xs\">\n\t\t\t\t\tUsed in links. Letters, numbers and hyphens.\n\t\t\t\t</p>\n\t\t\t</div>\n\t\t\t{error ? (\n\t\t\t\t<Alert variant=\"destructive\">\n\t\t\t\t\t<AlertDescription>{error}</AlertDescription>\n\t\t\t\t</Alert>\n\t\t\t) : null}\n\t\t\t<Button type=\"submit\" disabled={busy || name.trim().length === 0}>\n\t\t\t\t{busy ? \"Creating…\" : \"Create organization\"}\n\t\t\t</Button>\n\t\t</form>\n\t);\n}\n",
+      "type": "registry:ui",
+      "target": "components/auth/create-organization.tsx"
+    },
+    {
+      "path": "src/components/auth/auth-provider.tsx",
+      "content": "import { createContext, type ReactNode, useContext } from \"react\";\nimport type { AuthClient } from \"@/lib/auth-client\";\n\nexport interface AuthContextValue {\n\tclient: AuthClient;\n\t/** Where to land after a successful sign-in. */\n\tredirectTo: string;\n\t/** Called with a human-readable message; components never render raw errors. */\n\tonError?: (message: string) => void;\n\t/** Called after a successful sign-in, before navigation. */\n\tonSuccess?: () => void;\n}\n\nconst AuthContext = createContext<AuthContextValue | null>(null);\n\nexport function AuthProvider({\n\tclient,\n\tredirectTo = \"/\",\n\tonError,\n\tonSuccess,\n\tchildren,\n}: Omit<AuthContextValue, \"client\"> & {\n\tclient: AuthClient;\n\tchildren: ReactNode;\n}) {\n\treturn (\n\t\t<AuthContext.Provider value={{ client, redirectTo, onError, onSuccess }}>\n\t\t\t{children}\n\t\t</AuthContext.Provider>\n\t);\n}\n\nexport function useAuth(): AuthContextValue {\n\tconst value = useContext(AuthContext);\n\tif (!value) {\n\t\tthrow new Error(\n\t\t\t\"useAuth must be used inside <AuthProvider>. Components never construct their own client.\",\n\t\t);\n\t}\n\treturn value;\n}\n",
+      "type": "registry:ui",
+      "target": "components/auth/auth-provider.tsx"
+    },
+    {
+      "path": "src/lib/org.ts",
+      "content": "/** Shared helpers for the organization components. */\n\nexport function slugify(value: string): string {\n\treturn value\n\t\t.toLowerCase()\n\t\t.trim()\n\t\t.replace(/[^a-z0-9\\s-]/g, \"\")\n\t\t.replace(/\\s+/g, \"-\")\n\t\t.replace(/-+/g, \"-\")\n\t\t.replace(/^-|-$/g, \"\")\n\t\t.slice(0, 48);\n}\n\nconst ROLE_STYLES: Record<string, string> = {\n\towner: \"border-transparent bg-primary text-primary-foreground\",\n\tadmin: \"border-transparent bg-secondary text-secondary-foreground\",\n\tmember: \"border-border bg-transparent\",\n};\n\nexport function roleBadgeClass(role: string): string {\n\treturn ROLE_STYLES[role] ?? \"border-border bg-muted text-muted-foreground\";\n}\n\n/** Roles that own the organization and cannot be removed by an admin. */\nexport function isProtectedRole(role: string): boolean {\n\treturn role === \"owner\";\n}\n\nexport function initials(\n\tname: string | null | undefined,\n\temail?: string,\n): string {\n\tconst source = (name ?? email ?? \"?\").trim();\n\tconst parts = source.split(/\\s+/).filter(Boolean);\n\tif (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();\n\treturn source.slice(0, 2).toUpperCase();\n}\n",
+      "type": "registry:lib",
+      "target": "lib/org.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

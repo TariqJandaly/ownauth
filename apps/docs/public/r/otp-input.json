@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "OTP Input",
+  "description": "Segmented one-time-code input built on shadcn InputOTP.",
+  "dependencies": [],
+  "registryDependencies": [
+    "input-otp"
+  ],
+  "files": [
+    {
+      "path": "src/components/auth/otp-input.tsx",
+      "content": "import {\n\tInputOTP,\n\tInputOTPGroup,\n\tInputOTPSlot,\n} from \"@/components/ui/input-otp\";\n\nexport interface OtpInputProps {\n\tvalue: string;\n\tonChange: (value: string) => void;\n\tlength?: number;\n\tdisabled?: boolean;\n\tautoFocus?: boolean;\n}\n\nexport function OtpInput({\n\tvalue,\n\tonChange,\n\tlength = 6,\n\tdisabled,\n\tautoFocus,\n}: OtpInputProps) {\n\treturn (\n\t\t<InputOTP\n\t\t\tmaxLength={length}\n\t\t\tvalue={value}\n\t\t\tonChange={onChange}\n\t\t\tdisabled={disabled}\n\t\t\tautoFocus={autoFocus}\n\t\t\tcontainerClassName=\"justify-center\"\n\t\t>\n\t\t\t<InputOTPGroup>\n\t\t\t\t{Array.from({ length }).map((_, index) => (\n\t\t\t\t\t// biome-ignore lint/suspicious/noArrayIndexKey: slots are positional and never reordered\n\t\t\t\t\t<InputOTPSlot key={`slot-${index}`} index={index} />\n\t\t\t\t))}\n\t\t\t</InputOTPGroup>\n\t\t</InputOTP>\n\t);\n}\n",
+      "type": "registry:ui",
+      "target": "components/auth/otp-input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

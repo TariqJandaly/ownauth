@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "title": "Theme Toggle",
+  "description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
+  "dependencies": [
+    "next-themes",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/theme-toggle.tsx",
+      "content": "import { Monitor, Moon, Sun } from \"lucide-react\";\nimport { useTheme } from \"next-themes\";\nimport { useEffect, useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuItem,\n\tDropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\";\n\nexport interface ThemeToggleProps {\n\tclassName?: string;\n}\n\nexport function ThemeToggle({ className }: ThemeToggleProps) {\n\tconst { setTheme, resolvedTheme } = useTheme();\n\tconst [mounted, setMounted] = useState(false);\n\n\t// The server cannot know the stored/system theme, so the icon is only decided\n\t// after mount. Rendering it earlier is a hydration mismatch.\n\tuseEffect(() => setMounted(true), []);\n\n\treturn (\n\t\t<DropdownMenu>\n\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t<Button\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\tclassName={className}\n\t\t\t\t\taria-label=\"Change theme\"\n\t\t\t\t\ttitle=\"Change theme\"\n\t\t\t\t>\n\t\t\t\t\t{mounted && resolvedTheme === \"dark\" ? (\n\t\t\t\t\t\t<Moon className=\"size-4\" />\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<Sun className=\"size-4\" />\n\t\t\t\t\t)}\n\t\t\t\t</Button>\n\t\t\t</DropdownMenuTrigger>\n\t\t\t<DropdownMenuContent align=\"end\">\n\t\t\t\t<DropdownMenuItem onSelect={() => setTheme(\"light\")}>\n\t\t\t\t\t<Sun className=\"size-4\" /> Light\n\t\t\t\t</DropdownMenuItem>\n\t\t\t\t<DropdownMenuItem onSelect={() => setTheme(\"dark\")}>\n\t\t\t\t\t<Moon className=\"size-4\" /> Dark\n\t\t\t\t</DropdownMenuItem>\n\t\t\t\t<DropdownMenuItem onSelect={() => setTheme(\"system\")}>\n\t\t\t\t\t<Monitor className=\"size-4\" /> System\n\t\t\t\t</DropdownMenuItem>\n\t\t\t</DropdownMenuContent>\n\t\t</DropdownMenu>\n\t);\n}\n",
+      "type": "registry:ui",
+      "target": "components/theme-toggle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
