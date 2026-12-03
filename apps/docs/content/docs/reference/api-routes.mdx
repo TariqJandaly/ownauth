@@ -1,0 +1,140 @@
+---
+title: API routes
+description: Every route this instance publishes, generated from its OpenAPI document.
+---
+
+The service publishes its own document at `/api/openapi.json`. This page is generated from it at build
+time, so it describes the release you are running instead of a list someone forgot to update.
+
+## Authentication
+
+| Method | Path | Operation |
+|---|---|---|
+| `GET` | `/api/auth/account-info` | Get the account info provided by the provider |
+| `GET` | `/api/auth/callback/{id}` |  |
+| `POST` | `/api/auth/callback/{id}` |  |
+| `POST` | `/api/auth/change-email` | Change Email |
+| `POST` | `/api/auth/change-password` | Change the password of the user |
+| `POST` | `/api/auth/delete-user` | Delete the user |
+| `GET` | `/api/auth/delete-user/callback` | Callback to complete user deletion with verification token |
+| `GET` | `/api/auth/error` | Displays an error page |
+| `POST` | `/api/auth/get-access-token` | Get a valid access token, doing a refresh if needed |
+| `GET` | `/api/auth/get-session` | Get the current session |
+| `POST` | `/api/auth/get-session` | Get the current session |
+| `POST` | `/api/auth/link-social` | Link a social account to the user |
+| `GET` | `/api/auth/list-accounts` | List all accounts linked to the user |
+| `GET` | `/api/auth/list-sessions` | List all active sessions for the user |
+| `GET` | `/api/auth/ok` | Check if the API is working |
+| `POST` | `/api/auth/refresh-token` | Refresh the access token using a refresh token |
+| `POST` | `/api/auth/request-password-reset` | Send a password reset email to the user |
+| `POST` | `/api/auth/reset-password` | Reset the password for a user |
+| `GET` | `/api/auth/reset-password/{token}` | Redirects the user to the callback URL with the token |
+| `POST` | `/api/auth/revoke-other-sessions` | Revoke all other sessions for the user except the current one |
+| `POST` | `/api/auth/revoke-session` | Revoke a single session |
+| `POST` | `/api/auth/revoke-sessions` | Revoke all sessions for the user |
+| `POST` | `/api/auth/send-verification-email` | Send a verification email to the user |
+| `POST` | `/api/auth/sign-in/email` | Sign in with email and password |
+| `POST` | `/api/auth/sign-in/social` | Sign in with a social provider |
+| `POST` | `/api/auth/sign-out` | Sign out the current user |
+| `POST` | `/api/auth/sign-up/email` | Sign up a user using email and password |
+| `GET` | `/api/auth/token` | Get a JWT token |
+| `POST` | `/api/auth/unlink-account` | Unlink an account |
+| `POST` | `/api/auth/update-session` | Update the current session |
+| `POST` | `/api/auth/update-user` | Update the current user |
+| `GET` | `/api/auth/verify-email` | Verify the email of the user |
+| `POST` | `/api/auth/verify-password` | Verify the current user's password |
+
+## Admin
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/api/auth/admin/ban-user` | Ban a user |
+| `POST` | `/api/auth/admin/create-user` | Create a new user |
+| `GET` | `/api/auth/admin/get-user` | Get an existing user |
+| `POST` | `/api/auth/admin/has-permission` | Check if the user has permission |
+| `POST` | `/api/auth/admin/impersonate-user` | Impersonate a user |
+| `POST` | `/api/auth/admin/list-user-sessions` | List user sessions |
+| `GET` | `/api/auth/admin/list-users` | List users |
+| `POST` | `/api/auth/admin/remove-user` | Delete a user and all their sessions and accounts. Cannot be undone. |
+| `POST` | `/api/auth/admin/revoke-user-session` | Revoke a user session |
+| `POST` | `/api/auth/admin/revoke-user-sessions` | Revoke all user sessions |
+| `POST` | `/api/auth/admin/set-role` | Set the role of a user |
+| `POST` | `/api/auth/admin/set-user-password` | Set a user's password |
+| `POST` | `/api/auth/admin/stop-impersonating` |  |
+| `POST` | `/api/auth/admin/unban-user` | Unban a user |
+| `POST` | `/api/auth/admin/update-user` | Update a user's details |
+
+## API keys
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/api/auth/api-key/create` | Create a new API key for a user |
+| `POST` | `/api/auth/api-key/delete` | Delete an existing API key |
+| `GET` | `/api/auth/api-key/get` | Retrieve an existing API key by ID |
+| `GET` | `/api/auth/api-key/list` | List all API keys for the authenticated user or for a specific organization |
+| `POST` | `/api/auth/api-key/update` | Update an existing API key by ID |
+
+## JWKS
+
+| Method | Path | Operation |
+|---|---|---|
+| `GET` | `/api/auth/jwks` | Get the JSON Web Key Set |
+
+## Organizations
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/api/auth/organization/accept-invitation` | Accept an invitation to an organization |
+| `POST` | `/api/auth/organization/cancel-invitation` |  |
+| `POST` | `/api/auth/organization/check-slug` |  |
+| `POST` | `/api/auth/organization/create` | Create an organization |
+| `POST` | `/api/auth/organization/create-role` |  |
+| `POST` | `/api/auth/organization/delete` | Delete an organization |
+| `POST` | `/api/auth/organization/delete-role` |  |
+| `GET` | `/api/auth/organization/get-active-member` | Get the member details of the active organization |
+| `GET` | `/api/auth/organization/get-active-member-role` |  |
+| `GET` | `/api/auth/organization/get-full-organization` | Get the full organization |
+| `GET` | `/api/auth/organization/get-invitation` | Get an invitation by ID |
+| `GET` | `/api/auth/organization/get-organization` | Get the organization metadata |
+| `GET` | `/api/auth/organization/get-role` |  |
+| `POST` | `/api/auth/organization/has-permission` | Check if the user has permission |
+| `POST` | `/api/auth/organization/invite-member` | Create an invitation to an organization |
+| `POST` | `/api/auth/organization/leave` |  |
+| `GET` | `/api/auth/organization/list` | List all organizations |
+| `GET` | `/api/auth/organization/list-invitations` |  |
+| `GET` | `/api/auth/organization/list-members` |  |
+| `GET` | `/api/auth/organization/list-roles` |  |
+| `GET` | `/api/auth/organization/list-user-invitations` | List all invitations a user has received |
+| `POST` | `/api/auth/organization/reject-invitation` | Reject an invitation to an organization |
+| `POST` | `/api/auth/organization/remove-member` | Remove a member from an organization |
+| `POST` | `/api/auth/organization/set-active` | Set the active organization |
+| `POST` | `/api/auth/organization/update` | Update an organization |
+| `POST` | `/api/auth/organization/update-member-role` | Update the role of a member in an organization |
+| `POST` | `/api/auth/organization/update-role` |  |
+
+## Passkeys
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/api/auth/passkey/delete-passkey` | Delete a specific passkey |
+| `GET` | `/api/auth/passkey/generate-authenticate-options` | Generate authentication options for a passkey |
+| `GET` | `/api/auth/passkey/generate-register-options` | Generate registration options for a new passkey |
+| `GET` | `/api/auth/passkey/list-user-passkeys` | List all passkeys for the authenticated user |
+| `POST` | `/api/auth/passkey/update-passkey` | Update a specific passkey's name |
+| `POST` | `/api/auth/passkey/verify-authentication` | Verify authentication of a passkey |
+| `POST` | `/api/auth/passkey/verify-registration` | Verify registration of a new passkey |
+
+## Two factor
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/api/auth/two-factor/disable` | Use this endpoint to disable two factor authentication. |
+| `POST` | `/api/auth/two-factor/enable` | Enable two factor authentication. Pass method 'totp' (default) to set up an authenticator app (returns TOTP URI and backup codes), or 'otp' to enable email/SMS-based codes immediately. |
+| `POST` | `/api/auth/two-factor/generate-backup-codes` | Generate new backup codes for two-factor authentication |
+| `POST` | `/api/auth/two-factor/get-totp-uri` | Use this endpoint to get the TOTP URI |
+| `POST` | `/api/auth/two-factor/send-otp` | Send two factor OTP to the user |
+| `POST` | `/api/auth/two-factor/verify-backup-code` | Verify a backup code for two-factor authentication |
+| `POST` | `/api/auth/two-factor/verify-otp` | Verify two factor OTP |
+| `POST` | `/api/auth/two-factor/verify-totp` | Verify two factor TOTP |
+
+96 operations across 94 paths.
