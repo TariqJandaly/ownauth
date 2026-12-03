@@ -1,0 +1,51 @@
+# Changelog
+
+## 0.1.0
+
+First release. A Better Auth backend, an operator console, and a component registry you install into
+your own application. Everything runs against your own Postgres.
+
+### Service
+
+- Better Auth 1.7 with email and password, email verification, password reset, two factor, passkeys and
+  API keys, each enabled per plugin in `config/auth.config.yaml`.
+- Organizations with a configurable access control vocabulary, runtime roles and per-permission checks.
+- JWT issuance with a JWKS endpoint, so other runtimes verify tokens without calling back.
+- Migration runner with an advisory lock, a separate ops schema for audit rows, and a one time
+  administrator bootstrap.
+- Mail through `console`, `resend` or `smtp`. The console provider is refused when verification is
+  required, because it sends nothing.
+- Configuration is validated before boot. Impossible combinations fail with the reason, not a stack
+  trace.
+- Secret fingerprint guard: JWKS material is encrypted with `BETTER_AUTH_SECRET` and the process
+  refuses to start if the secret changed under an existing database.
+- Dedicated database or `database.mode: schema`, with `search_path` pinned per connection so both modes
+  read the tables they created.
+
+### Console
+
+- Overview with user, session and organization counts, a signup series and database latency.
+- Users with filters, sorting, bulk ban, impersonation and session revocation.
+- Sessions, organizations, events and an audit trail that records failures as well as successes.
+- Configuration editing against the same YAML the service boots from, validated, backed up, applied on
+  restart.
+- Every admin action goes through Better Auth's own endpoints, so the engine's invariants hold.
+
+### Registry
+
+- 28 items installable with `npx shadcn@latest add https://ownauth.tariqjandaly.com/r/<name>.json`.
+- Sign in, sign up, verify, reset, two factor, profile, security, sessions, connections, organizations,
+  members, invitations, roles and a permission helper.
+- Each item is self contained. Shared files are bundled, so there is no unpublished package to resolve.
+
+### Docs
+
+- 13 pages at `https://ownauth.tariqjandaly.com/docs`, with search and a registry mirror beside them.
+- Install, first run, embedding, organizations, token verification, configuration reference, console,
+  upgrade, security model, troubleshooting.
+
+### Known gaps
+
+- Billing and webhooks are not implemented.
+- The HTTP reference is a summary. Per endpoint pages are not written yet.
+- The AWS, Go and Ruby verifier examples are untested references. Python and Node are exercised.

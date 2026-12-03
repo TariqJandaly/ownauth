@@ -63,14 +63,23 @@ function Metric({
 	);
 }
 
+const SKELETON_SLOTS = [
+	"stat-1",
+	"stat-2",
+	"stat-3",
+	"stat-4",
+	"stat-5",
+	"stat-6",
+];
+
 function Overview() {
 	const { data, loading, error } = useAdminData<OverviewData>("");
 	if (error) return <p className="p-6 text-destructive text-sm">{error}</p>;
 	if (loading && !data) {
 		return (
 			<div className="grid gap-4 p-6 sm:grid-cols-3 lg:grid-cols-6">
-				{Array.from({ length: 6 }, (_, i) => (
-					<Skeleton key={i} className="h-24" />
+				{SKELETON_SLOTS.map((slot) => (
+					<Skeleton key={slot} className="h-24" />
 				))}
 			</div>
 		);

@@ -19,6 +19,7 @@ export interface CanProps {
 export function Can({ permission, role, fallback = null, children }: CanProps) {
 	const { client } = useAuth();
 	const [allowed, setAllowed] = useState<boolean | null>(null);
+	const permissionKey = JSON.stringify(permission);
 
 	useEffect(() => {
 		if (!role) {
@@ -31,7 +32,10 @@ export function Can({ permission, role, fallback = null, children }: CanProps) {
 				client as unknown as {
 					organization: { checkRolePermission: (input: unknown) => boolean };
 				}
-			).organization.checkRolePermission({ role, permissions: permission });
+			).organization.checkRolePermission({
+				role,
+				permissions: JSON.parse(permissionKey),
+			});
 			if (!cancelled) setAllowed(Boolean(result));
 		} catch {
 			if (!cancelled) setAllowed(false);
@@ -39,7 +43,7 @@ export function Can({ permission, role, fallback = null, children }: CanProps) {
 		return () => {
 			cancelled = true;
 		};
-	}, [client, role, JSON.stringify(permission)]);
+	}, [client, role, permissionKey]);
 
 	if (allowed === null) return null;
 	return <>{allowed ? children : fallback}</>;

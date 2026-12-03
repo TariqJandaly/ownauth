@@ -108,33 +108,39 @@ export async function readSettings(): Promise<{
 	};
 }
 
+function asObject(value: unknown): Record<string, unknown> {
+	return typeof value === "object" && value !== null
+		? (value as Record<string, unknown>)
+		: {};
+}
+
 function applyPatch(
-	doc: Record<string, any>,
+	doc: Record<string, unknown>,
 	patch: Partial<EditableSettings>,
 ): void {
 	if (patch.branding) {
-		doc.branding = { ...(doc.branding ?? {}), ...patch.branding };
-	}
-	if (patch.ui) {
-		doc.ui = { ...(doc.ui ?? {}), ...patch.ui };
+		doc.branding = { ...asObject(doc.branding), ...patch.branding };
 	}
 	if (patch.auth?.session) {
-		doc.auth = doc.auth ?? {};
-		doc.auth.session = {
-			...(doc.auth.session ?? {}),
-			expiresIn: Math.round(patch.auth.session.expiresInHours * 3600),
-			updateAge: Math.round(patch.auth.session.updateAgeHours * 3600),
+		const auth = asObject(doc.auth);
+		const session = patch.auth.session;
+		auth.session = {
+			...asObject(auth.session),
+			expiresIn: Math.round(session.expiresInHours * 3600),
+			updateAge: Math.round(session.updateAgeHours * 3600),
 		};
+		doc.auth = auth;
 	}
 	if (patch.email) {
-		doc.email = { ...(doc.email ?? {}), ...patch.email };
+		doc.email = { ...asObject(doc.email), ...patch.email };
 	}
 	if (patch.organization) {
-		doc.plugins = doc.plugins ?? {};
-		doc.plugins.organization = {
-			...(doc.plugins.organization ?? {}),
+		const plugins = asObject(doc.plugins);
+		plugins.organization = {
+			...asObject(plugins.organization),
 			...patch.organization,
 		};
+		doc.plugins = plugins;
 	}
 }
 
@@ -148,7 +154,7 @@ export async function saveSettings(
 ): Promise<SaveResult> {
 	const path = configPath();
 	const raw = await readRaw();
-	const doc = (YAML.parse(raw) ?? {}) as Record<string, any>;
+	const doc = (YAML.parse(raw) ?? {}) as Record<string, unknown>;
 
 	applyPatch(doc, stripNulls(patch));
 

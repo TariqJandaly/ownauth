@@ -142,25 +142,23 @@ export function OrganizationGeneral({
 			</form>
 
 			<Can permission={{ organization: ["delete"] }} role={viewerRole}>
-				<>
-					<Separator />
-					<div className="flex max-w-md flex-col gap-2">
-						<p className="font-medium text-sm">Delete organization</p>
-						<p className="text-muted-foreground text-xs">
-							Removes the organization and every membership. Owner only.
-						</p>
-						<Button
-							type="button"
-							variant="destructive"
-							size="sm"
-							disabled={busy}
-							className="w-fit"
-							onClick={() => void destroy()}
-						>
-							Delete
-						</Button>
-					</div>
-				</>
+				<Separator />
+				<div className="flex max-w-md flex-col gap-2">
+					<p className="font-medium text-sm">Delete organization</p>
+					<p className="text-muted-foreground text-xs">
+						Removes the organization and every membership. Owner only.
+					</p>
+					<Button
+						type="button"
+						variant="destructive"
+						size="sm"
+						disabled={busy}
+						className="w-fit"
+						onClick={() => void destroy()}
+					>
+						Delete
+					</Button>
+				</div>
 			</Can>
 		</div>
 	);

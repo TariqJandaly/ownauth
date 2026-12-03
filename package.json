@@ -1,7 +1,7 @@
 {
   "name": "ownauth",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=22"
@@ -11,7 +11,8 @@
     "build": "pnpm --filter @ownauth/auth-service build",
     "registry:build": "pnpm --filter @ownauth/auth-service registry:build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @ownauth/auth-service exec biome check ."
   },
   "pnpm": {
     "onlyBuiltDependencies": [

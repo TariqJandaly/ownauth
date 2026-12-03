@@ -14,7 +14,6 @@ import { createAuthClient } from "better-auth/react";
  *   4. the current origin, correct only when the service serves its own preview UI
  */
 declare global {
-	// biome-ignore lint/style/useNamingConvention: global set by the host app
 	var __OWNAUTH_URL__: string | undefined;
 }
 
