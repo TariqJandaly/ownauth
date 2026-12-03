@@ -11,8 +11,8 @@ time, so it describes the release you are running instead of a list someone forg
 | Method | Path | Operation |
 |---|---|---|
 | `GET` | `/api/auth/account-info` | Get the account info provided by the provider |
-| `GET` | `/api/auth/callback/{id}` |  |
-| `POST` | `/api/auth/callback/{id}` |  |
+| `GET` | `/api/auth/callback/{id}` | Callback {id} |
+| `POST` | `/api/auth/callback/{id}` | Callback {id} |
 | `POST` | `/api/auth/change-email` | Change Email |
 | `POST` | `/api/auth/change-password` | Change the password of the user |
 | `POST` | `/api/auth/delete-user` | Delete the user |
@@ -60,7 +60,7 @@ time, so it describes the release you are running instead of a list someone forg
 | `POST` | `/api/auth/admin/revoke-user-sessions` | Revoke all user sessions |
 | `POST` | `/api/auth/admin/set-role` | Set the role of a user |
 | `POST` | `/api/auth/admin/set-user-password` | Set a user's password |
-| `POST` | `/api/auth/admin/stop-impersonating` |  |
+| `POST` | `/api/auth/admin/stop-impersonating` | Admin stop impersonating |
 | `POST` | `/api/auth/admin/unban-user` | Unban a user |
 | `POST` | `/api/auth/admin/update-user` | Update a user's details |
 
@@ -85,32 +85,32 @@ time, so it describes the release you are running instead of a list someone forg
 | Method | Path | Operation |
 |---|---|---|
 | `POST` | `/api/auth/organization/accept-invitation` | Accept an invitation to an organization |
-| `POST` | `/api/auth/organization/cancel-invitation` |  |
-| `POST` | `/api/auth/organization/check-slug` |  |
+| `POST` | `/api/auth/organization/cancel-invitation` | Organization cancel invitation |
+| `POST` | `/api/auth/organization/check-slug` | Organization check slug |
 | `POST` | `/api/auth/organization/create` | Create an organization |
-| `POST` | `/api/auth/organization/create-role` |  |
+| `POST` | `/api/auth/organization/create-role` | Organization create role |
 | `POST` | `/api/auth/organization/delete` | Delete an organization |
-| `POST` | `/api/auth/organization/delete-role` |  |
+| `POST` | `/api/auth/organization/delete-role` | Organization delete role |
 | `GET` | `/api/auth/organization/get-active-member` | Get the member details of the active organization |
-| `GET` | `/api/auth/organization/get-active-member-role` |  |
+| `GET` | `/api/auth/organization/get-active-member-role` | Organization get active member role |
 | `GET` | `/api/auth/organization/get-full-organization` | Get the full organization |
 | `GET` | `/api/auth/organization/get-invitation` | Get an invitation by ID |
 | `GET` | `/api/auth/organization/get-organization` | Get the organization metadata |
-| `GET` | `/api/auth/organization/get-role` |  |
+| `GET` | `/api/auth/organization/get-role` | Organization get role |
 | `POST` | `/api/auth/organization/has-permission` | Check if the user has permission |
 | `POST` | `/api/auth/organization/invite-member` | Create an invitation to an organization |
-| `POST` | `/api/auth/organization/leave` |  |
+| `POST` | `/api/auth/organization/leave` | Organization leave |
 | `GET` | `/api/auth/organization/list` | List all organizations |
-| `GET` | `/api/auth/organization/list-invitations` |  |
-| `GET` | `/api/auth/organization/list-members` |  |
-| `GET` | `/api/auth/organization/list-roles` |  |
+| `GET` | `/api/auth/organization/list-invitations` | Organization list invitations |
+| `GET` | `/api/auth/organization/list-members` | Organization list members |
+| `GET` | `/api/auth/organization/list-roles` | Organization list roles |
 | `GET` | `/api/auth/organization/list-user-invitations` | List all invitations a user has received |
 | `POST` | `/api/auth/organization/reject-invitation` | Reject an invitation to an organization |
 | `POST` | `/api/auth/organization/remove-member` | Remove a member from an organization |
 | `POST` | `/api/auth/organization/set-active` | Set the active organization |
 | `POST` | `/api/auth/organization/update` | Update an organization |
 | `POST` | `/api/auth/organization/update-member-role` | Update the role of a member in an organization |
-| `POST` | `/api/auth/organization/update-role` |  |
+| `POST` | `/api/auth/organization/update-role` | Organization update role |
 
 ## Passkeys
 
