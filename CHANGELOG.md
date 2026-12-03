@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+Proves the upgrade path, and makes the release installable without a toolchain.
+
+- Ops migrations now have a ledger: `ownauth._migrations` records each one, so a restart is a no-op and
+  a release is a forward step. The first entry adds an index on `ownauth.audit_event (created_at)`.
+- `scripts/upgrade-test.sh` installs 0.1.0, writes accounts, a session and an organization into it, then
+  runs 0.1.1 against the same database and asserts nothing was lost.
+- The image is published to `ghcr.io/tariqjandaly/ownauth` with `0.1.1`, `0.1` and `0` tags.
+- `docker/compose.image.yml` runs the published image instead of building.
+
 ## 0.1.0
 
 First release. A Better Auth backend, an operator console, and a component registry you install into

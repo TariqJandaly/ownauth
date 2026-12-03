@@ -3,7 +3,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ${OWNAUTH_IMAGE:-ghcr.io/tariqjandaly/ownauth:0.1.0}
+    image: ${OWNAUTH_IMAGE:-ownauth:local}
     restart: unless-stopped
     ports:
       - "${AUTH_PORT:-3000}:3000"
@@ -53,7 +53,7 @@ services:
     # Not part of a normal deployment: started only with --profile schema-mode,
     # and it proves database.mode: schema in examples/schema-mode.
     profiles: ["schema-mode"]
-    image: ${OWNAUTH_IMAGE:-ghcr.io/tariqjandaly/ownauth:0.1.0}
+    image: ${OWNAUTH_IMAGE:-ownauth:local}
     depends_on:
       db:
         condition: service_healthy

@@ -30,6 +30,27 @@ check has a 30 second grace period for exactly that.
 | in-flight requests during the restart | expected |
 | anything you edited inside the container | the image is replaced; edit the repo or the config volume |
 
+## Verified, not assumed
+
+`scripts/upgrade-test.sh` installs 0.1.0, creates an administrator, three accounts and an organization
+with a member, then starts 0.1.1 against the same database and checks what came back.
+
+The run on 2026-12-03, 0.1.0 to 0.1.1:
+
+| Check | Result |
+|---|---|
+| accounts | 3 before, 3 after |
+| sessions | 4 before, 4 after |
+| organizations | 1 before, 1 after |
+| memberships | 1 before, 1 after |
+| JWKS key id | unchanged, so tokens issued before the upgrade still verify |
+| session cookie | still resolves to the same account, no re-sign-in |
+| ops migration | `0002_audit_event_created_at_idx` recorded and applied |
+| sign-in | works with a password created on the old version |
+
+The same run reported one 429 during seeding. That is the sign-up rate limiter doing its job while the
+script created three accounts in a row, not a data problem.
+
 ## Back up first, twice
 
 ```bash

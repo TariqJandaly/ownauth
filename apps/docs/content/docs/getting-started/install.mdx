@@ -87,3 +87,16 @@ pnpm --filter @ownauth/auth-service dev      # http://localhost:3000
 | `/api/openapi.json` | the generated API document |
 | `/r/<name>.json` | registry items for `shadcn add` |
 | `/api/health` | container health |
+
+## Running the published image
+
+Every release publishes `ghcr.io/tariqjandaly/ownauth`. To skip the build:
+
+```bash
+docker login ghcr.io        # the package follows the repository's visibility
+cd ownauth/docker
+docker compose -f compose.yml -f compose.image.yml up -d
+```
+
+Pin a release with `OWNAUTH_VERSION=0.1.1`. Without the override file, `docker compose up -d` builds the
+image from the source you have checked out.

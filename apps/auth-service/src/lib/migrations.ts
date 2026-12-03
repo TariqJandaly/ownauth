@@ -17,6 +17,7 @@ export interface MigrationReport {
 	authTables: number;
 	bootstrapCreated: boolean;
 	adminEmail: string | null;
+	opsMigrations: string[];
 }
 
 async function applyOpsSchema(client: PoolClient): Promise<void> {
@@ -47,6 +48,36 @@ async function applyOpsSchema(client: PoolClient): Promise<void> {
 		`INSERT INTO ${OPS_SCHEMA}._migrations (id) VALUES ($1) ON CONFLICT DO NOTHING`,
 		["0001_ops_schema"],
 	);
+}
+
+/**
+ * Forward-only ops migrations, applied in order and recorded in _migrations so a
+ * restart is a no-op. Each entry must be safe to run once on a database that
+ * already has data from an earlier release.
+ */
+const OPS_MIGRATIONS: Array<{ id: string; sql: string }> = [
+	{
+		id: "0002_audit_event_created_at_idx",
+		sql: `CREATE INDEX IF NOT EXISTS audit_event_created_at_idx ON ${OPS_SCHEMA}.audit_event (created_at DESC)`,
+	},
+];
+
+async function applyOpsMigrations(client: PoolClient): Promise<string[]> {
+	const applied: string[] = [];
+	for (const migration of OPS_MIGRATIONS) {
+		const existing = await client.query(
+			`SELECT 1 FROM ${OPS_SCHEMA}._migrations WHERE id = $1`,
+			[migration.id],
+		);
+		if (existing.rowCount) continue;
+		await client.query(migration.sql);
+		await client.query(
+			`INSERT INTO ${OPS_SCHEMA}._migrations (id) VALUES ($1)`,
+			[migration.id],
+		);
+		applied.push(migration.id);
+	}
+	return applied;
 }
 
 /**
@@ -206,6 +237,7 @@ export async function migrate(): Promise<MigrationReport> {
 		await runMigrations();
 
 		await applyOpsSchema(client);
+		const opsMigrations = await applyOpsMigrations(client);
 		await guardSecret(client);
 		const bootstrap = await bootstrapAdmin(client);
 
@@ -215,6 +247,7 @@ export async function migrate(): Promise<MigrationReport> {
 			authTables: Array.isArray(toBeCreated) ? toBeCreated.length : 0,
 			bootstrapCreated: bootstrap.created,
 			adminEmail: bootstrap.email,
+			opsMigrations,
 		};
 	} finally {
 		await client
