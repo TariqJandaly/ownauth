@@ -12,7 +12,7 @@ export function baseOptions(): BaseLayoutProps {
 		},
 		links: [
 			{ text: "Docs", url: "/docs" },
-			{ text: "Registry", url: "/docs/reference/components" },
+			{ text: "API", url: "/docs/reference/api" },
 			{ text: "GitHub", url: "https://github.com/TariqJandaly/ownauth", external: true },
 		],
 		githubUrl: "https://github.com/TariqJandaly/ownauth",

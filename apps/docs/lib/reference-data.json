@@ -1,0 +1,759 @@
+{
+	"groups": [
+		{
+			"title": "Authentication screens",
+			"blurb": "The pages a user sees. Each one calls the API directly and reports errors in plain language.",
+			"items": [
+				{
+					"name": "sign-in",
+					"title": "Sign In",
+					"description": "Email/password sign-in with social providers and mapped errors.",
+					"files": 7,
+					"path": "/r/sign-in.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "providers",
+							"type": "string[]",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "signUpHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "forgotHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "sign-up",
+					"title": "Sign Up",
+					"description": "Account creation that parks in the verification state.",
+					"files": 7,
+					"path": "/r/sign-up.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "providers",
+							"type": "string[]",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "requireEmailVerification",
+							"type": "boolean",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "signInHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "forgot-password",
+					"title": "Forgot Password",
+					"description": "Requests a reset link without revealing whether the address exists.",
+					"files": 5,
+					"path": "/r/forgot-password.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "resetPath",
+							"type": "string",
+							"required": false,
+							"description": "Where the emailed link should return to."
+						},
+						{
+							"name": "signInHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "reset-password",
+					"title": "Reset Password",
+					"description": "Sets a new password from the emailed token.",
+					"files": 5,
+					"path": "/r/reset-password.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "token",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "signInHref",
+							"type": "string",
+							"required": false,
+							"description": "Where to send the user once the password is changed."
+						}
+					]
+				},
+				{
+					"name": "verify-email",
+					"title": "Verify Email",
+					"description": "Verifies on mount when a token is present.",
+					"files": 5,
+					"path": "/r/verify-email.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "token",
+							"type": "string",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "signInHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "two-factor-challenge",
+					"title": "Two Factor Challenge",
+					"description": "TOTP entry via shadcn InputOTP with a recovery-code toggle.",
+					"files": 7,
+					"path": "/r/two-factor-challenge.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "mode",
+							"type": "\"totp\" | \"backup\"",
+							"required": false,
+							"description": "Show the recovery-code input instead of the TOTP one."
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Account and security",
+			"blurb": "Profile, password, sessions, connected accounts, two factor and passkeys.",
+			"items": [
+				{
+					"name": "account-settings",
+					"title": "Account Settings",
+					"description": "Name, avatar URL and a verified email change.",
+					"files": 6,
+					"path": "/r/account-settings.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "initialName",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "initialImage",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "email",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "emailCallbackPath",
+							"type": "string",
+							"required": false,
+							"description": "Where the change-email link should return to."
+						}
+					]
+				},
+				{
+					"name": "change-password",
+					"title": "Change Password",
+					"description": "Update the password and optionally end every other session.",
+					"files": 4,
+					"path": "/r/change-password.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": []
+				},
+				{
+					"name": "active-sessions",
+					"title": "Active Sessions",
+					"description": "Parsed devices, relative timestamps, per-session and bulk revoke.",
+					"files": 5,
+					"path": "/r/active-sessions.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": []
+				},
+				{
+					"name": "linked-accounts",
+					"title": "Linked Accounts",
+					"description": "Connected providers with link and unlink, keeping one way in.",
+					"files": 4,
+					"path": "/r/linked-accounts.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "providers",
+							"type": "string[]",
+							"required": false,
+							"description": "Providers that can be connected."
+						},
+						{
+							"name": "callbackPath",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "security-settings",
+					"title": "Security Settings",
+					"description": "TOTP enrolment with QR and recovery codes, plus passkey management.",
+					"files": 6,
+					"path": "/r/security-settings.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth",
+						"qrcode.react"
+					],
+					"props": []
+				},
+				{
+					"name": "user-avatar",
+					"title": "User Avatar",
+					"description": "Avatar with initials fallback derived from name or email.",
+					"files": 2,
+					"path": "/r/user-avatar.json",
+					"dependencies": [],
+					"props": [
+						{
+							"name": "name",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "email",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "image",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "className",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "user-button",
+					"title": "User Button",
+					"description": "Account dropdown with profile, security and sign-out actions.",
+					"files": 5,
+					"path": "/r/user-button.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "name",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "email",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "image",
+							"type": "string | null",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "profileHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "securityHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "signInHref",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Organizations",
+			"blurb": "Switching, creating, membership, invitations, roles and per-permission rendering.",
+			"items": [
+				{
+					"name": "organization-switcher",
+					"title": "Organization switcher",
+					"description": "Lists the viewer's organizations and changes the active one on the server.",
+					"files": 3,
+					"path": "/r/organization-switcher.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "onChange",
+							"type": "(organization: OrganizationSummary | null) => void",
+							"required": false,
+							"description": "Called after the active organization changes."
+						},
+						{
+							"name": "emptyLabel",
+							"type": "string",
+							"required": false,
+							"description": "Rendered when the user belongs to nothing."
+						}
+					]
+				},
+				{
+					"name": "organization-list",
+					"title": "Organization list",
+					"description": "Every organization the viewer belongs to, with slug and role.",
+					"files": 3,
+					"path": "/r/organization-list.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "onSelect",
+							"type": "(organization: OrganizationRow) => void",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "footer",
+							"type": "React.ReactNode",
+							"required": false,
+							"description": "Rendered after the list, typically a create form."
+						}
+					]
+				},
+				{
+					"name": "create-organization",
+					"title": "Create organization",
+					"description": "Name, derived slug, and activates the new organization.",
+					"files": 3,
+					"path": "/r/create-organization.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "onCreated",
+							"type": "(organization: {",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "id",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "name",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "slug",
+							"type": "string | null",
+							"required": true,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "organization-members",
+					"title": "Organization members",
+					"description": "Members, roles, removal, gated by the viewer's permissions.",
+					"files": 4,
+					"path": "/r/organization-members.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "organizationId",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "viewerRole",
+							"type": "string | null",
+							"required": true,
+							"description": "The viewer's role, used for UI gating. The API enforces the same."
+						},
+						{
+							"name": "roles",
+							"type": "string[]",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "organization-invitations",
+					"title": "Organization invitations",
+					"description": "Invite, list pending, revoke. Exists because there is no add-member endpoint.",
+					"files": 4,
+					"path": "/r/organization-invitations.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "organizationId",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "viewerRole",
+							"type": "string | null",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "roles",
+							"type": "string[]",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "organization-general",
+					"title": "Organization settings",
+					"description": "Rename, change slug, delete. Owner-only destructive action.",
+					"files": 4,
+					"path": "/r/organization-general.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "organizationId",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "viewerRole",
+							"type": "string | null",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "onSaved",
+							"type": "() => void",
+							"required": false,
+							"description": "Called after a successful save so the caller can refresh its shell."
+						},
+						{
+							"name": "onDeleted",
+							"type": "() => void",
+							"required": false,
+							"description": "Called after the organization is deleted."
+						}
+					]
+				},
+				{
+					"name": "organization-roles",
+					"title": "Organization roles",
+					"description": "Runtime roles and a permission matrix built from the declared vocabulary.",
+					"files": 4,
+					"path": "/r/organization-roles.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "organizationId",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "viewerRole",
+							"type": "string | null",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "accessControl",
+							"type": "Record<string, string[]>",
+							"required": true,
+							"description": "The vocabulary the server accepts. A role cannot be granted a permission that is not declared in `organization.accessControl`."
+						}
+					]
+				},
+				{
+					"name": "can",
+					"title": "Permission gate",
+					"description": "Hides UI the role cannot use. The API must refuse the same thing.",
+					"files": 3,
+					"path": "/r/can.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "permission",
+							"type": "Record<string, string[]>",
+							"required": true,
+							"description": "e.g. { board: [\"delete\"] }"
+						},
+						{
+							"name": "role",
+							"type": "string | null",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "fallback",
+							"type": "React.ReactNode",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "children",
+							"type": "React.ReactNode",
+							"required": true,
+							"description": ""
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Primitives",
+			"blurb": "Shared pieces the screens are built from. Install these when you write your own screen.",
+			"items": [
+				{
+					"name": "auth-provider",
+					"title": "Auth Provider",
+					"description": "Context supplying the client, redirect target and error handler.",
+					"files": 2,
+					"path": "/r/auth-provider.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": []
+				},
+				{
+					"name": "auth-card",
+					"title": "Auth Card",
+					"description": "Card shell shared by every auth screen.",
+					"files": 1,
+					"path": "/r/auth-card.json",
+					"dependencies": [],
+					"props": [
+						{
+							"name": "title",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "description",
+							"type": "string",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "children",
+							"type": "ReactNode",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "footer",
+							"type": "ReactNode",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "notice",
+							"type": "ReactNode",
+							"required": false,
+							"description": "Shown under the form: errors, notices, status."
+						}
+					]
+				},
+				{
+					"name": "otp-input",
+					"title": "OTP Input",
+					"description": "Segmented one-time-code input built on shadcn InputOTP.",
+					"files": 1,
+					"path": "/r/otp-input.json",
+					"dependencies": [],
+					"props": [
+						{
+							"name": "value",
+							"type": "string",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "onChange",
+							"type": "(value: string) => void",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "length",
+							"type": "number",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "disabled",
+							"type": "boolean",
+							"required": false,
+							"description": ""
+						},
+						{
+							"name": "autoFocus",
+							"type": "boolean",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "provider-buttons",
+					"title": "Provider Buttons",
+					"description": "Social sign-in buttons with a pending state.",
+					"files": 3,
+					"path": "/r/provider-buttons.json",
+					"dependencies": [
+						"@better-auth/passkey",
+						"better-auth"
+					],
+					"props": [
+						{
+							"name": "providers",
+							"type": "string[]",
+							"required": true,
+							"description": ""
+						},
+						{
+							"name": "callbackURL",
+							"type": "string",
+							"required": false,
+							"description": ""
+						}
+					]
+				},
+				{
+					"name": "loading-button",
+					"title": "Loading Button",
+					"description": "A button with a pending state that blocks double submits.",
+					"files": 1,
+					"path": "/r/loading-button.json",
+					"dependencies": [],
+					"props": []
+				},
+				{
+					"name": "theme-toggle",
+					"title": "Theme Toggle",
+					"description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
+					"files": 1,
+					"path": "/r/theme-toggle.json",
+					"dependencies": [
+						"next-themes",
+						"lucide-react"
+					],
+					"props": []
+				}
+			]
+		}
+	],
+	"total": 27
+}

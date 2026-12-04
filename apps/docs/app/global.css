@@ -657,3 +657,216 @@ kbd {
 	font-size: 0.85rem;
 	color: var(--fd-accent);
 }
+/* ---------- component reference ---------- */
+.oa-jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 1.75rem 0 0.5rem;
+}
+
+.oa-jump a {
+	font-size: 0.78rem;
+	padding: 0.28rem 0.6rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	color: var(--muted-foreground);
+	text-decoration: none;
+}
+
+.oa-jump a:hover {
+	color: var(--foreground);
+	border-color: var(--foreground);
+}
+
+.oa-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+	gap: 1rem;
+	margin: 1.25rem 0 2.5rem;
+	align-items: start;
+}
+
+.oa-card {
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card);
+	color: var(--card-foreground);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	scroll-margin-top: 5rem;
+}
+
+.oa-card__head {
+	padding: 0.85rem 1rem 0.6rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.oa-card__name {
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--foreground);
+	text-decoration: none;
+	width: fit-content;
+}
+
+.oa-card__name:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.oa-card__head p {
+	margin: 0;
+	font-size: 0.82rem;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.oa-card__preview {
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	background: var(--background);
+	height: 22rem;
+	overflow: auto;
+	padding: 1rem;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+}
+
+.oa-card__preview--none {
+	align-items: center;
+	justify-content: center;
+	color: var(--muted-foreground);
+	font-size: 0.8rem;
+	height: 10rem;
+}
+
+.oa-card__preview .oa-live__stage--inline {
+	padding: 0;
+	display: block;
+	width: 100%;
+	max-width: 21rem;
+}
+
+.oa-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.55rem 0.85rem;
+	font-size: 0.72rem;
+	color: var(--muted-foreground);
+}
+
+.oa-card__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-family: var(--font-mono);
+}
+
+.oa-card__path {
+	color: var(--foreground);
+	text-decoration: none;
+	border-bottom: 1px solid var(--border);
+}
+
+.oa-copy {
+	border: 1px solid var(--border);
+	background: transparent;
+	color: var(--muted-foreground);
+	border-radius: calc(var(--radius) - 4px);
+	padding: 0.25rem 0.5rem;
+	font-size: 0.7rem;
+	cursor: pointer;
+	transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.oa-copy:hover {
+	color: var(--foreground);
+	border-color: var(--foreground);
+}
+
+.oa-card__props {
+	border-top: 1px solid var(--border);
+	padding: 0.55rem 0.85rem 0.7rem;
+	font-size: 0.78rem;
+}
+
+.oa-card__props summary {
+	cursor: pointer;
+	color: var(--muted-foreground);
+	font-size: 0.74rem;
+}
+
+.oa-card__props summary:hover {
+	color: var(--foreground);
+}
+
+.oa-props {
+	width: 100%;
+	margin-top: 0.6rem;
+	border-collapse: collapse;
+	font-size: 0.72rem;
+}
+
+.oa-props th {
+	text-align: start;
+	font-weight: 500;
+	color: var(--muted-foreground);
+	border-bottom: 1px solid var(--border);
+	padding: 0.25rem 0.4rem 0.25rem 0;
+}
+
+.oa-props td {
+	vertical-align: top;
+	border-bottom: 1px solid var(--border);
+	padding: 0.4rem 0.4rem 0.4rem 0;
+}
+
+.oa-props code {
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	color: var(--foreground);
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+.oa-props__req {
+	color: var(--muted-foreground);
+	margin-left: 0.15rem;
+}
+
+.oa-props__doc {
+	display: block;
+	color: var(--muted-foreground);
+	font-size: 0.68rem;
+	margin-top: 0.15rem;
+}
+
+.oa-props__default {
+	color: var(--muted-foreground);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+}
+
+.oa-props__empty {
+	margin: 0.6rem 0 0;
+	color: var(--muted-foreground);
+	font-size: 0.74rem;
+}
+
+.oa-cards__count {
+	color: var(--muted-foreground);
+	font-size: 0.78rem;
+}
+
+.oa-props th:first-child,
+.oa-props td:first-child { width: 45%; }
+.oa-props td code { white-space: normal; word-break: break-word; }
+.oa-props__default { display: none; }
