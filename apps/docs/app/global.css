@@ -416,3 +416,68 @@ kbd {
 .prose :not(pre) > code::after {
 	content: none;
 }
+
+/* ---------- component gallery ---------- */
+.oa-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 1rem;
+	margin: 1.5rem 0 2.5rem;
+}
+
+.oa-item {
+	border: 1px solid var(--fd-line);
+	border-radius: 0.6rem;
+	background: var(--fd-panel);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.oa-item__shot {
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-bottom: 1px solid var(--fd-line);
+	background: var(--fd-ink);
+}
+
+.oa-item__shot img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+	display: block;
+}
+
+.oa-item__body {
+	padding: 0.7rem 0.8rem 0.85rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.oa-item__name {
+	font-family: var(--font-mono);
+	font-size: 0.76rem;
+	color: var(--fd-accent);
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+.oa-item__body p {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.5;
+	color: var(--fd-muted);
+}
+
+.oa-item__meta {
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	color: color-mix(in srgb, var(--fd-muted) 80%, transparent);
+}
+
+.oa-item--text {
+	justify-content: flex-start;
+}

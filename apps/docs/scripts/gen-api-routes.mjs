@@ -50,7 +50,8 @@ for (const [route, methods] of Object.entries(paths).sort(([a], [b]) => a.locale
 			operation.summary ||
 			(operation.description ? operation.description.split("\n")[0] : "") ||
 			humanize(operation.operationId || route);
-		const entry = `| \`${method.toUpperCase()}\` | \`${prefix}${route}\` | ${String(summary).replace(/\|/g, "\\|")} |`;
+		const safe = String(summary).replace(/\|/g, "\\|").replace(/\{/g, "\\{").replace(/\}/g, "\\}");
+		const entry = `| \`${method.toUpperCase()}\` | \`${prefix}${route}\` | ${safe} |`;
 		if (!groups.has(group)) groups.set(group, []);
 		groups.get(group).push(entry);
 		rows += 1;

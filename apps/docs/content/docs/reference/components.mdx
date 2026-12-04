@@ -1,16 +1,17 @@
 ---
 title: Components
-description: Every registry item, what it does, and how many files it installs.
+description: Every registry item, rendered, with what it does and how many files it installs.
 ---
 
-Registry items are source files. Install one against your own instance:
+Each item is a source file you install into your own app. The screenshots are the real components,
+taken from a running instance, in the dark theme.
 
 ```bash
 npx shadcn@latest add https://auth.example.com/r/sign-in.json
 ```
 
-The path column is the part after your `BASE_URL`. Each item declares its dependencies, so the CLI also
-installs the shadcn primitives it needs. Add the runtime packages with your package manager.
+The path under each item is the part after your `BASE_URL`. Items declare their dependencies, so the CLI
+pulls the shadcn primitives they need; add the runtime packages with your package manager.
 
 <Callout type="info">
 
@@ -23,55 +24,283 @@ ownauth packages are not published to npm. Nothing resolves against a private re
 
 The pages a user sees. Each one calls the API directly and reports errors in plain language.
 
-| Item | What it does | Files | Path |
-|---|---|---|---|
-| `sign-in` | Email/password sign-in with social providers and mapped errors. | 7 | `/r/sign-in.json` |
-| `sign-up` | Account creation that parks in the verification state. | 7 | `/r/sign-up.json` |
-| `forgot-password` | Requests a reset link without revealing whether the address exists. | 5 | `/r/forgot-password.json` |
-| `reset-password` | Sets a new password from the emailed token. | 5 | `/r/reset-password.json` |
-| `verify-email` | Verifies on mount when a token is present. | 5 | `/r/verify-email.json` |
-| `two-factor-challenge` | TOTP entry via shadcn InputOTP with a recovery-code toggle. | 7 | `/r/two-factor-challenge.json` |
+<div className="oa-grid">
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/sign-in.webp" alt="Sign In rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">sign-in</code>
+    <p>Email/password sign-in with social providers and mapped errors.</p>
+    <p className="oa-item__meta">7 files · <code>/r/sign-in.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/sign-up.webp" alt="Sign Up rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">sign-up</code>
+    <p>Account creation that parks in the verification state.</p>
+    <p className="oa-item__meta">7 files · <code>/r/sign-up.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/forgot-password.webp" alt="Forgot Password rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">forgot-password</code>
+    <p>Requests a reset link without revealing whether the address exists.</p>
+    <p className="oa-item__meta">5 files · <code>/r/forgot-password.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/reset-password.webp" alt="Reset Password rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">reset-password</code>
+    <p>Sets a new password from the emailed token.</p>
+    <p className="oa-item__meta">5 files · <code>/r/reset-password.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/verify-email.webp" alt="Verify Email rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">verify-email</code>
+    <p>Verifies on mount when a token is present.</p>
+    <p className="oa-item__meta">5 files · <code>/r/verify-email.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/two-factor-challenge.webp" alt="Two Factor Challenge rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">two-factor-challenge</code>
+    <p>TOTP entry via shadcn InputOTP with a recovery-code toggle.</p>
+    <p className="oa-item__meta">7 files · <code>/r/two-factor-challenge.json</code></p>
+  </div>
+</div>
+</div>
 
 ## Account and security
 
 Profile, password, sessions, connected accounts, two factor and passkeys.
 
-| Item | What it does | Files | Path |
-|---|---|---|---|
-| `account-settings` | Name, avatar URL and a verified email change. | 6 | `/r/account-settings.json` |
-| `change-password` | Update the password and optionally end every other session. | 4 | `/r/change-password.json` |
-| `active-sessions` | Parsed devices, relative timestamps, per-session and bulk revoke. | 5 | `/r/active-sessions.json` |
-| `linked-accounts` | Connected providers with link and unlink, keeping one way in. | 4 | `/r/linked-accounts.json` |
-| `security-settings` | TOTP enrolment with QR and recovery codes, plus passkey management. | 6 | `/r/security-settings.json` |
-| `user-avatar` | Avatar with initials fallback derived from name or email. | 2 | `/r/user-avatar.json` |
-| `user-button` | Account dropdown with profile, security and sign-out actions. | 5 | `/r/user-button.json` |
+<div className="oa-grid">
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/account-settings.webp" alt="Account Settings rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">account-settings</code>
+    <p>Name, avatar URL and a verified email change.</p>
+    <p className="oa-item__meta">6 files · <code>/r/account-settings.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/change-password.webp" alt="Change Password rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">change-password</code>
+    <p>Update the password and optionally end every other session.</p>
+    <p className="oa-item__meta">4 files · <code>/r/change-password.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/active-sessions.webp" alt="Active Sessions rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">active-sessions</code>
+    <p>Parsed devices, relative timestamps, per-session and bulk revoke.</p>
+    <p className="oa-item__meta">5 files · <code>/r/active-sessions.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/linked-accounts.webp" alt="Linked Accounts rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">linked-accounts</code>
+    <p>Connected providers with link and unlink, keeping one way in.</p>
+    <p className="oa-item__meta">4 files · <code>/r/linked-accounts.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/security-settings.webp" alt="Security Settings rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">security-settings</code>
+    <p>TOTP enrolment with QR and recovery codes, plus passkey management.</p>
+    <p className="oa-item__meta">6 files · <code>/r/security-settings.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/user-avatar.webp" alt="User Avatar rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">user-avatar</code>
+    <p>Avatar with initials fallback derived from name or email.</p>
+    <p className="oa-item__meta">2 files · <code>/r/user-avatar.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/user-button.webp" alt="User Button rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">user-button</code>
+    <p>Account dropdown with profile, security and sign-out actions.</p>
+    <p className="oa-item__meta">5 files · <code>/r/user-button.json</code></p>
+  </div>
+</div>
+</div>
 
 ## Organizations
 
 Switching, creating, membership, invitations, roles and per-permission rendering.
 
-| Item | What it does | Files | Path |
-|---|---|---|---|
-| `organization-switcher` | Lists the viewer's organizations and changes the active one on the server. | 3 | `/r/organization-switcher.json` |
-| `organization-list` | Every organization the viewer belongs to, with slug and role. | 3 | `/r/organization-list.json` |
-| `create-organization` | Name, derived slug, and activates the new organization. | 3 | `/r/create-organization.json` |
-| `organization-members` | Members, roles, removal, gated by the viewer's permissions. | 4 | `/r/organization-members.json` |
-| `organization-invitations` | Invite, list pending, revoke. Exists because there is no add-member endpoint. | 4 | `/r/organization-invitations.json` |
-| `organization-general` | Rename, change slug, delete. Owner-only destructive action. | 4 | `/r/organization-general.json` |
-| `organization-roles` | Runtime roles and a permission matrix built from the declared vocabulary. | 4 | `/r/organization-roles.json` |
-| `can` | Hides UI the role cannot use. The API must refuse the same thing. | 3 | `/r/can.json` |
+<div className="oa-grid">
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organizations.webp" alt="Organization switcher rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-switcher</code>
+    <p>Lists the viewer's organizations and changes the active one on the server.</p>
+    <p className="oa-item__meta">3 files · <code>/r/organization-switcher.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organizations.webp" alt="Organization list rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-list</code>
+    <p>Every organization the viewer belongs to, with slug and role.</p>
+    <p className="oa-item__meta">3 files · <code>/r/organization-list.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organizations.webp" alt="Create organization rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">create-organization</code>
+    <p>Name, derived slug, and activates the new organization.</p>
+    <p className="oa-item__meta">3 files · <code>/r/create-organization.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organization.webp" alt="Organization members rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-members</code>
+    <p>Members, roles, removal, gated by the viewer's permissions.</p>
+    <p className="oa-item__meta">4 files · <code>/r/organization-members.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organization.webp" alt="Organization invitations rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-invitations</code>
+    <p>Invite, list pending, revoke. Exists because there is no add-member endpoint.</p>
+    <p className="oa-item__meta">4 files · <code>/r/organization-invitations.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organization.webp" alt="Organization settings rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-general</code>
+    <p>Rename, change slug, delete. Owner-only destructive action.</p>
+    <p className="oa-item__meta">4 files · <code>/r/organization-general.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/organization.webp" alt="Organization roles rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">organization-roles</code>
+    <p>Runtime roles and a permission matrix built from the declared vocabulary.</p>
+    <p className="oa-item__meta">4 files · <code>/r/organization-roles.json</code></p>
+  </div>
+</div>
+<div className="oa-item oa-item--text">
+  <div className="oa-item__body">
+    <code className="oa-item__name">can</code>
+    <p>Hides UI the role cannot use. The API must refuse the same thing.</p>
+    <p className="oa-item__meta">3 files · <code>/r/can.json</code></p>
+  </div>
+</div>
+</div>
 
 ## Primitives
 
 Shared pieces the screens are built from. Install these when you write your own screen.
 
-| Item | What it does | Files | Path |
-|---|---|---|---|
-| `auth-provider` | Context supplying the client, redirect target and error handler. | 2 | `/r/auth-provider.json` |
-| `auth-card` | Card shell shared by every auth screen. | 1 | `/r/auth-card.json` |
-| `otp-input` | Segmented one-time-code input built on shadcn InputOTP. | 1 | `/r/otp-input.json` |
-| `provider-buttons` | Social sign-in buttons with a pending state. | 3 | `/r/provider-buttons.json` |
-| `loading-button` | A button with a pending state that blocks double submits. | 1 | `/r/loading-button.json` |
-| `theme-toggle` | Light/dark/system switcher for a class-based theme, with no hydration flash. | 1 | `/r/theme-toggle.json` |
+<div className="oa-grid">
+<div className="oa-item oa-item--text">
+  <div className="oa-item__body">
+    <code className="oa-item__name">auth-provider</code>
+    <p>Context supplying the client, redirect target and error handler.</p>
+    <p className="oa-item__meta">2 files · <code>/r/auth-provider.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/sign-in.webp" alt="Auth Card rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">auth-card</code>
+    <p>Card shell shared by every auth screen.</p>
+    <p className="oa-item__meta">1 files · <code>/r/auth-card.json</code></p>
+  </div>
+</div>
+<div className="oa-item">
+  <div className="oa-item__shot">
+    <img src="/previews/two-factor-challenge.webp" alt="OTP Input rendered in a dark admin theme" loading="lazy" />
+  </div>
+  <div className="oa-item__body">
+    <code className="oa-item__name">otp-input</code>
+    <p>Segmented one-time-code input built on shadcn InputOTP.</p>
+    <p className="oa-item__meta">1 files · <code>/r/otp-input.json</code></p>
+  </div>
+</div>
+<div className="oa-item oa-item--text">
+  <div className="oa-item__body">
+    <code className="oa-item__name">provider-buttons</code>
+    <p>Social sign-in buttons with a pending state.</p>
+    <p className="oa-item__meta">3 files · <code>/r/provider-buttons.json</code></p>
+  </div>
+</div>
+<div className="oa-item oa-item--text">
+  <div className="oa-item__body">
+    <code className="oa-item__name">loading-button</code>
+    <p>A button with a pending state that blocks double submits.</p>
+    <p className="oa-item__meta">1 files · <code>/r/loading-button.json</code></p>
+  </div>
+</div>
+<div className="oa-item oa-item--text">
+  <div className="oa-item__body">
+    <code className="oa-item__name">theme-toggle</code>
+    <p>Light/dark/system switcher for a class-based theme, with no hydration flash.</p>
+    <p className="oa-item__meta">1 files · <code>/r/theme-toggle.json</code></p>
+  </div>
+</div>
+</div>
 
-27 items, regenerated from the registry mirror on every build.
+27 items, 22 with a preview. Regenerated from the registry mirror on every build.
