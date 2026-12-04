@@ -35,8 +35,8 @@ const ACCESS = {
 const ORG = "org_demo_1";
 
 const PREVIEWS: Record<string, ReactNode> = {
-	"sign-in": <SignIn providers={[]} />,
-	"sign-up": <SignUp providers={[]} requireEmailVerification={false} />,
+	"sign-in": <SignIn providers={["github", "google"]} />,
+	"sign-up": <SignUp providers={["github", "google"]} requireEmailVerification={false} />,
 	"forgot-password": <ForgotPassword />,
 	"reset-password": <ResetPassword token="demo-token" />,
 	"verify-email": <VerifyEmail token="demo-token" />,
