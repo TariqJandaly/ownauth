@@ -15,16 +15,25 @@
     "gen:all": "node scripts/gen-components.mjs && node scripts/gen-api-routes.mjs"
   },
   "dependencies": {
+    "@better-auth/passkey": "^1.7.29",
     "@fontsource-variable/inter": "^5.2.5",
     "@fontsource-variable/jetbrains-mono": "^5.2.5",
     "@tailwindcss/postcss": "^4.1.0",
+    "better-auth": "^1.7.29",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
     "fumadocs-core": "^16.19.9",
     "fumadocs-mdx": "^15.6.5",
     "fumadocs-ui": "^16.19.9",
+    "input-otp": "^1.5.0",
     "lucide-react": "^0.548.0",
     "next": "^16.5.0",
+    "next-themes": "^0.4.6",
+    "qrcode.react": "^4.2.0",
+    "radix-ui": "^1.8.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {

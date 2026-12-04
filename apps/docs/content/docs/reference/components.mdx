@@ -1,10 +1,10 @@
 ---
 title: Components
-description: Every registry item, rendered, with what it does and how many files it installs.
+description: Every registry item, rendered live, with what it does and how many files it installs.
 ---
 
-Each item is a source file you install into your own app. The screenshots are the real components,
-taken from a running instance, in the dark theme.
+Each item below is rendered from the registry source in this page, against a stub client that supplies a
+session and one organization. In your app the same components call your own instance.
 
 ```bash
 npx shadcn@latest add https://auth.example.com/r/sign-in.json
@@ -26,64 +26,34 @@ The pages a user sees. Each one calls the API directly and reports errors in pla
 
 <div className="oa-grid">
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/sign-in.webp" alt="Sign In rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">sign-in</code>
-    <p>Email/password sign-in with social providers and mapped errors.</p>
-    <p className="oa-item__meta">7 files · <code>/r/sign-in.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">sign-in</code><p>Email/password sign-in with social providers and mapped errors.</p></div>
+<div className="oa-item__live" data-component="sign-in"><Live name="sign-in" /></div>
+<p className="oa-item__meta">7 files · <code>/r/sign-in.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/sign-up.webp" alt="Sign Up rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">sign-up</code>
-    <p>Account creation that parks in the verification state.</p>
-    <p className="oa-item__meta">7 files · <code>/r/sign-up.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">sign-up</code><p>Account creation that parks in the verification state.</p></div>
+<div className="oa-item__live" data-component="sign-up"><Live name="sign-up" /></div>
+<p className="oa-item__meta">7 files · <code>/r/sign-up.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/forgot-password.webp" alt="Forgot Password rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">forgot-password</code>
-    <p>Requests a reset link without revealing whether the address exists.</p>
-    <p className="oa-item__meta">5 files · <code>/r/forgot-password.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">forgot-password</code><p>Requests a reset link without revealing whether the address exists.</p></div>
+<div className="oa-item__live" data-component="forgot-password"><Live name="forgot-password" /></div>
+<p className="oa-item__meta">5 files · <code>/r/forgot-password.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/reset-password.webp" alt="Reset Password rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">reset-password</code>
-    <p>Sets a new password from the emailed token.</p>
-    <p className="oa-item__meta">5 files · <code>/r/reset-password.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">reset-password</code><p>Sets a new password from the emailed token.</p></div>
+<div className="oa-item__live" data-component="reset-password"><Live name="reset-password" /></div>
+<p className="oa-item__meta">5 files · <code>/r/reset-password.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/verify-email.webp" alt="Verify Email rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">verify-email</code>
-    <p>Verifies on mount when a token is present.</p>
-    <p className="oa-item__meta">5 files · <code>/r/verify-email.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">verify-email</code><p>Verifies on mount when a token is present.</p></div>
+<div className="oa-item__live" data-component="verify-email"><Live name="verify-email" /></div>
+<p className="oa-item__meta">5 files · <code>/r/verify-email.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/two-factor-challenge.webp" alt="Two Factor Challenge rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">two-factor-challenge</code>
-    <p>TOTP entry via shadcn InputOTP with a recovery-code toggle.</p>
-    <p className="oa-item__meta">7 files · <code>/r/two-factor-challenge.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">two-factor-challenge</code><p>TOTP entry via shadcn InputOTP with a recovery-code toggle.</p></div>
+<div className="oa-item__live" data-component="two-factor-challenge"><Live name="two-factor-challenge" /></div>
+<p className="oa-item__meta">7 files · <code>/r/two-factor-challenge.json</code></p>
 </div>
 </div>
 
@@ -93,74 +63,39 @@ Profile, password, sessions, connected accounts, two factor and passkeys.
 
 <div className="oa-grid">
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/account-settings.webp" alt="Account Settings rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">account-settings</code>
-    <p>Name, avatar URL and a verified email change.</p>
-    <p className="oa-item__meta">6 files · <code>/r/account-settings.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">account-settings</code><p>Name, avatar URL and a verified email change.</p></div>
+<div className="oa-item__live" data-component="account-settings"><Live name="account-settings" /></div>
+<p className="oa-item__meta">6 files · <code>/r/account-settings.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/change-password.webp" alt="Change Password rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">change-password</code>
-    <p>Update the password and optionally end every other session.</p>
-    <p className="oa-item__meta">4 files · <code>/r/change-password.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">change-password</code><p>Update the password and optionally end every other session.</p></div>
+<div className="oa-item__live" data-component="change-password"><Live name="change-password" /></div>
+<p className="oa-item__meta">4 files · <code>/r/change-password.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/active-sessions.webp" alt="Active Sessions rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">active-sessions</code>
-    <p>Parsed devices, relative timestamps, per-session and bulk revoke.</p>
-    <p className="oa-item__meta">5 files · <code>/r/active-sessions.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">active-sessions</code><p>Parsed devices, relative timestamps, per-session and bulk revoke.</p></div>
+<div className="oa-item__live" data-component="active-sessions"><Live name="active-sessions" /></div>
+<p className="oa-item__meta">5 files · <code>/r/active-sessions.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/linked-accounts.webp" alt="Linked Accounts rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">linked-accounts</code>
-    <p>Connected providers with link and unlink, keeping one way in.</p>
-    <p className="oa-item__meta">4 files · <code>/r/linked-accounts.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">linked-accounts</code><p>Connected providers with link and unlink, keeping one way in.</p></div>
+<div className="oa-item__live" data-component="linked-accounts"><Live name="linked-accounts" /></div>
+<p className="oa-item__meta">4 files · <code>/r/linked-accounts.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/security-settings.webp" alt="Security Settings rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">security-settings</code>
-    <p>TOTP enrolment with QR and recovery codes, plus passkey management.</p>
-    <p className="oa-item__meta">6 files · <code>/r/security-settings.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">security-settings</code><p>TOTP enrolment with QR and recovery codes, plus passkey management.</p></div>
+<div className="oa-item__live" data-component="security-settings"><Live name="security-settings" /></div>
+<p className="oa-item__meta">6 files · <code>/r/security-settings.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/user-avatar.webp" alt="User Avatar rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">user-avatar</code>
-    <p>Avatar with initials fallback derived from name or email.</p>
-    <p className="oa-item__meta">2 files · <code>/r/user-avatar.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">user-avatar</code><p>Avatar with initials fallback derived from name or email.</p></div>
+<div className="oa-item__live" data-component="user-avatar"><Live name="user-avatar" /></div>
+<p className="oa-item__meta">2 files · <code>/r/user-avatar.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/user-button.webp" alt="User Button rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">user-button</code>
-    <p>Account dropdown with profile, security and sign-out actions.</p>
-    <p className="oa-item__meta">5 files · <code>/r/user-button.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">user-button</code><p>Account dropdown with profile, security and sign-out actions.</p></div>
+<div className="oa-item__live" data-component="user-button"><Live name="user-button" /></div>
+<p className="oa-item__meta">5 files · <code>/r/user-button.json</code></p>
 </div>
 </div>
 
@@ -170,81 +105,44 @@ Switching, creating, membership, invitations, roles and per-permission rendering
 
 <div className="oa-grid">
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organizations.webp" alt="Organization switcher rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-switcher</code>
-    <p>Lists the viewer's organizations and changes the active one on the server.</p>
-    <p className="oa-item__meta">3 files · <code>/r/organization-switcher.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-switcher</code><p>Lists the viewer's organizations and changes the active one on the server.</p></div>
+<div className="oa-item__live" data-component="organization-switcher"><Live name="organization-switcher" /></div>
+<p className="oa-item__meta">3 files · <code>/r/organization-switcher.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organizations.webp" alt="Organization list rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-list</code>
-    <p>Every organization the viewer belongs to, with slug and role.</p>
-    <p className="oa-item__meta">3 files · <code>/r/organization-list.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-list</code><p>Every organization the viewer belongs to, with slug and role.</p></div>
+<div className="oa-item__live" data-component="organization-list"><Live name="organization-list" /></div>
+<p className="oa-item__meta">3 files · <code>/r/organization-list.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organizations.webp" alt="Create organization rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">create-organization</code>
-    <p>Name, derived slug, and activates the new organization.</p>
-    <p className="oa-item__meta">3 files · <code>/r/create-organization.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">create-organization</code><p>Name, derived slug, and activates the new organization.</p></div>
+<div className="oa-item__live" data-component="create-organization"><Live name="create-organization" /></div>
+<p className="oa-item__meta">3 files · <code>/r/create-organization.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organization.webp" alt="Organization members rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-members</code>
-    <p>Members, roles, removal, gated by the viewer's permissions.</p>
-    <p className="oa-item__meta">4 files · <code>/r/organization-members.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-members</code><p>Members, roles, removal, gated by the viewer's permissions.</p></div>
+<div className="oa-item__live" data-component="organization-members"><Live name="organization-members" /></div>
+<p className="oa-item__meta">4 files · <code>/r/organization-members.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organization.webp" alt="Organization invitations rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-invitations</code>
-    <p>Invite, list pending, revoke. Exists because there is no add-member endpoint.</p>
-    <p className="oa-item__meta">4 files · <code>/r/organization-invitations.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-invitations</code><p>Invite, list pending, revoke. Exists because there is no add-member endpoint.</p></div>
+<div className="oa-item__live" data-component="organization-invitations"><Live name="organization-invitations" /></div>
+<p className="oa-item__meta">4 files · <code>/r/organization-invitations.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organization.webp" alt="Organization settings rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-general</code>
-    <p>Rename, change slug, delete. Owner-only destructive action.</p>
-    <p className="oa-item__meta">4 files · <code>/r/organization-general.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-general</code><p>Rename, change slug, delete. Owner-only destructive action.</p></div>
+<div className="oa-item__live" data-component="organization-general"><Live name="organization-general" /></div>
+<p className="oa-item__meta">4 files · <code>/r/organization-general.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/organization.webp" alt="Organization roles rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">organization-roles</code>
-    <p>Runtime roles and a permission matrix built from the declared vocabulary.</p>
-    <p className="oa-item__meta">4 files · <code>/r/organization-roles.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">organization-roles</code><p>Runtime roles and a permission matrix built from the declared vocabulary.</p></div>
+<div className="oa-item__live" data-component="organization-roles"><Live name="organization-roles" /></div>
+<p className="oa-item__meta">4 files · <code>/r/organization-roles.json</code></p>
 </div>
-<div className="oa-item oa-item--text">
-  <div className="oa-item__body">
-    <code className="oa-item__name">can</code>
-    <p>Hides UI the role cannot use. The API must refuse the same thing.</p>
-    <p className="oa-item__meta">3 files · <code>/r/can.json</code></p>
-  </div>
+<div className="oa-item">
+<div className="oa-item__head"><code className="oa-item__name">can</code><p>Hides UI the role cannot use. The API must refuse the same thing.</p></div>
+<div className="oa-item__live" data-component="can"><Live name="can" /></div>
+<p className="oa-item__meta">3 files · <code>/r/can.json</code></p>
 </div>
 </div>
 
@@ -254,53 +152,30 @@ Shared pieces the screens are built from. Install these when you write your own 
 
 <div className="oa-grid">
 <div className="oa-item oa-item--text">
-  <div className="oa-item__body">
-    <code className="oa-item__name">auth-provider</code>
-    <p>Context supplying the client, redirect target and error handler.</p>
-    <p className="oa-item__meta">2 files · <code>/r/auth-provider.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">auth-provider</code><p>Context supplying the client, redirect target and error handler.</p></div>
+<p className="oa-item__meta">2 files · <code>/r/auth-provider.json</code></p>
+</div>
+<div className="oa-item oa-item--text">
+<div className="oa-item__head"><code className="oa-item__name">auth-card</code><p>Card shell shared by every auth screen.</p></div>
+<p className="oa-item__meta">1 files · <code>/r/auth-card.json</code></p>
+</div>
+<div className="oa-item oa-item--text">
+<div className="oa-item__head"><code className="oa-item__name">otp-input</code><p>Segmented one-time-code input built on shadcn InputOTP.</p></div>
+<p className="oa-item__meta">1 files · <code>/r/otp-input.json</code></p>
 </div>
 <div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/sign-in.webp" alt="Auth Card rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">auth-card</code>
-    <p>Card shell shared by every auth screen.</p>
-    <p className="oa-item__meta">1 files · <code>/r/auth-card.json</code></p>
-  </div>
-</div>
-<div className="oa-item">
-  <div className="oa-item__shot">
-    <img src="/previews/two-factor-challenge.webp" alt="OTP Input rendered in a dark admin theme" loading="lazy" />
-  </div>
-  <div className="oa-item__body">
-    <code className="oa-item__name">otp-input</code>
-    <p>Segmented one-time-code input built on shadcn InputOTP.</p>
-    <p className="oa-item__meta">1 files · <code>/r/otp-input.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">provider-buttons</code><p>Social sign-in buttons with a pending state.</p></div>
+<div className="oa-item__live" data-component="provider-buttons"><Live name="provider-buttons" /></div>
+<p className="oa-item__meta">3 files · <code>/r/provider-buttons.json</code></p>
 </div>
 <div className="oa-item oa-item--text">
-  <div className="oa-item__body">
-    <code className="oa-item__name">provider-buttons</code>
-    <p>Social sign-in buttons with a pending state.</p>
-    <p className="oa-item__meta">3 files · <code>/r/provider-buttons.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">loading-button</code><p>A button with a pending state that blocks double submits.</p></div>
+<p className="oa-item__meta">1 files · <code>/r/loading-button.json</code></p>
 </div>
 <div className="oa-item oa-item--text">
-  <div className="oa-item__body">
-    <code className="oa-item__name">loading-button</code>
-    <p>A button with a pending state that blocks double submits.</p>
-    <p className="oa-item__meta">1 files · <code>/r/loading-button.json</code></p>
-  </div>
-</div>
-<div className="oa-item oa-item--text">
-  <div className="oa-item__body">
-    <code className="oa-item__name">theme-toggle</code>
-    <p>Light/dark/system switcher for a class-based theme, with no hydration flash.</p>
-    <p className="oa-item__meta">1 files · <code>/r/theme-toggle.json</code></p>
-  </div>
+<div className="oa-item__head"><code className="oa-item__name">theme-toggle</code><p>Light/dark/system switcher for a class-based theme, with no hydration flash.</p></div>
+<p className="oa-item__meta">1 files · <code>/r/theme-toggle.json</code></p>
 </div>
 </div>
 
-27 items, 22 with a preview. Regenerated from the registry mirror on every build.
+27 items, 22 rendered live. Regenerated from the registry mirror on every build.
