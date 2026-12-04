@@ -1,0 +1,33 @@
+{
+	"title": "Components",
+	"pages": [
+		"index",
+		"sign-in",
+		"sign-up",
+		"forgot-password",
+		"reset-password",
+		"verify-email",
+		"two-factor-challenge",
+		"account-settings",
+		"change-password",
+		"active-sessions",
+		"linked-accounts",
+		"security-settings",
+		"user-avatar",
+		"user-button",
+		"organization-switcher",
+		"organization-list",
+		"create-organization",
+		"organization-members",
+		"organization-invitations",
+		"organization-general",
+		"organization-roles",
+		"can",
+		"auth-provider",
+		"auth-card",
+		"otp-input",
+		"provider-buttons",
+		"loading-button",
+		"theme-toggle"
+	]
+}

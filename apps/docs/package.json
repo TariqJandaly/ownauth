@@ -9,8 +9,8 @@
     "sync-registry": "node scripts/sync-registry.mjs",
     "postinstall": "fumadocs-mdx",
     "predev": "fumadocs-mdx",
-    "prebuild": "fumadocs-mdx && node scripts/gen-reference-data.mjs && node scripts/gen-api-routes.mjs",
-    "gen:components": "node scripts/gen-reference-data.mjs",
+    "prebuild": "fumadocs-mdx && node scripts/gen-reference-data.mjs && node scripts/gen-component-pages.mjs && node scripts/gen-api-routes.mjs",
+    "gen:components": "node scripts/gen-component-pages.mjs",
     "gen:api": "node scripts/gen-api-routes.mjs",
     "gen:all": "node scripts/gen-reference-data.mjs && node scripts/gen-api-routes.mjs"
   },

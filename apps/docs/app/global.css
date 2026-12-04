@@ -870,3 +870,21 @@ kbd {
 .oa-props td:first-child { width: 45%; }
 .oa-props td code { white-space: normal; word-break: break-word; }
 .oa-props__default { display: none; }
+
+/* shadcn-style preview pane */
+.oa-preview {
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 2.5rem 1.5rem;
+	display: flex;
+	justify-content: center;
+	background: var(--background);
+	margin-block: 1rem;
+}
+
+.oa-preview .oa-live__stage--inline {
+	padding: 0;
+	display: block;
+	width: 100%;
+	max-width: 22rem;
+}

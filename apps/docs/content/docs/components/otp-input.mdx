@@ -1,0 +1,70 @@
+---
+title: Otp Input
+description: Segmented one-time-code input built on shadcn InputOTP.
+---
+
+```tsx
+import {
+	InputOTP,
+	InputOTPGroup,
+	InputOTPSlot,
+} from "@/components/ui/input-otp";
+
+export interface OtpInputProps {
+	value: string;
+	onChange: (value: string) => void;
+	length?: number;
+	disabled?: boolean;
+	autoFocus?: boolean;
+}
+
+export function OtpInput({
+	value,
+	onChange,
+	length = 6,
+	disabled,
+	autoFocus,
+}: OtpInputProps) {
+	return (
+		<InputOTP
+			maxLength={length}
+			value={value}
+			onChange={onChange}
+			disabled={disabled}
+			autoFocus={autoFocus}
+			containerClassName="justify-center"
+		>
+			<InputOTPGroup>
+				{Array.from({ length }).map((_, index) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: slots are positional and never reordered
+					<InputOTPSlot key={`slot-${index}`} index={index} />
+				))}
+			</InputOTPGroup>
+		</InputOTP>
+	);
+}
+```
+
+## Installation
+
+```bash
+npx shadcn@latest add https://auth.example.com/r/otp-input.json
+```
+
+1 files. Add the runtime packages with your package manager:
+
+```bash
+# no runtime dependencies beyond React
+```
+
+## Usage
+
+```tsx
+import { OtpInput } from "@/components/auth/otp-input";
+
+<OtpInput />
+```
+
+## Props
+
+<ComponentProps name="otp-input" />
