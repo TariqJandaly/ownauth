@@ -37,6 +37,8 @@ fs.mkdirSync(outDir, { recursive: true });
 
 // remove pages for items that no longer exist
 for (const file of fs.readdirSync(outDir)) {
+	// keep the index; it is written by hand, not by this script
+	if (file === "index.mdx") continue;
 	if (file.endsWith(".mdx") && !known.has(file.replace(/\.mdx$/, ""))) {
 		fs.unlinkSync(path.join(outDir, file));
 	}
