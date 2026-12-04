@@ -49,7 +49,9 @@ const PREVIEWS: Record<string, ReactNode> = {
 		</div>
 	),
 	"user-button": <UserButton name="Nadia Haddad" email="nadia@acme.studio" />,
-	"account-settings": <AccountSettings />,
+	"account-settings": (
+		<AccountSettings name="Nadia Haddad" email="nadia@acme.studio" />
+	),
 	"change-password": <ChangePassword />,
 	"active-sessions": <ActiveSessions />,
 	"linked-accounts": <LinkedAccounts />,
