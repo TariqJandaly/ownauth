@@ -961,3 +961,22 @@ kbd {
 	line-height: 1.5;
 	color: var(--muted-foreground);
 }
+
+/* the preview pane is the width of the page; the component inside decides its own */
+.oa-preview {
+	display: block;
+	padding: 2rem 1.5rem;
+	justify-content: initial;
+}
+
+.oa-preview .oa-live__stage--inline {
+	display: block;
+	width: 100%;
+	max-width: none;
+	padding: 0;
+}
+
+/* narrow screens (auth cards cap themselves) stay centred, wide ones fill */
+.oa-preview .oa-live__stage--inline > div {
+	margin-inline: auto;
+}
