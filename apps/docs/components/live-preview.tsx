@@ -50,7 +50,7 @@ const PREVIEWS: Record<string, ReactNode> = {
 	),
 	"user-button": <UserButton name="Nadia Haddad" email="nadia@acme.studio" />,
 	"account-settings": (
-		<AccountSettings name="Nadia Haddad" email="nadia@acme.studio" />
+		<AccountSettings initialName="Nadia Haddad" email="nadia@acme.studio" />
 	),
 	"change-password": <ChangePassword />,
 	"active-sessions": <ActiveSessions />,
