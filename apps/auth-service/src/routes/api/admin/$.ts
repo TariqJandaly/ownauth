@@ -16,7 +16,7 @@ import {
 	listSessions,
 	listUsersFiltered,
 } from "@/lib/admin-console";
-import { getUserDetail, listAudit } from "@/lib/admin-data";
+import { exportAudit, getUserDetail, listAudit, toCsv } from "@/lib/admin-data";
 import { consoleOverview } from "@/lib/admin-overview";
 import {
 	adminEnabled,
@@ -83,6 +83,28 @@ export const Route = createFileRoute("/api/admin/$")({
 							endpoints: await listEndpoints(),
 							deliveries: await listDeliveries(100),
 							events: WEBHOOK_EVENTS,
+						});
+					}
+					if (parts[0] === "events" && parts[1] === "export") {
+						const rows = await exportAudit({
+							action: url.searchParams.get("action"),
+							since: url.searchParams.get("since"),
+							limit: Number(url.searchParams.get("limit") ?? "5000"),
+						});
+						await recordAudit({
+							actor,
+							action: "audit.export",
+							targetType: "instance",
+							targetId: "audit",
+							metadata: { rows: rows.length },
+							ok: true,
+						});
+						return new Response(toCsv(rows), {
+							headers: {
+								"content-type": "text/csv; charset=utf-8",
+								"content-disposition": `attachment; filename="ownauth-audit-${new Date().toISOString().slice(0, 10)}.csv"`,
+								"cache-control": "no-store",
+							},
 						});
 					}
 					if (parts[0] === "events")

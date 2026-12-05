@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0
+
+Operating an instance: the numbers, the export, and a backup that proves itself.
+
+- `GET /api/metrics` returns counts for users, sessions, organizations, API keys, webhook deliveries and
+  audit volume. No personal data. Closed unless the caller presents `METRICS_TOKEN` or an administrator
+  session; `?format=prometheus` returns text exposition for a scrape config.
+- `GET /api/admin/events/export` returns the audit log as CSV, with filters and a ceiling of 10,000 rows.
+  The export itself is audited. The console has an Export CSV button on the events page.
+- `scripts/backup.sh` dumps the database, restores the dump into a scratch database, and compares row
+  counts before calling it a backup. Wrong counts mean exit 1, which is what a cron alert needs.
+- Email copy is now overridable per message: `email.templates.{verify,reset,invitation}` with
+  `subject`, `heading`, `intro`. Placeholders `{name}` `{url}` `{org}` `{inviter}` `{role}` `{expires}`;
+  unknown ones stay visible so a typo shows up in the preview rather than vanishing.
+- `GET /api/admin/email-preview?kind=verify|reset|invitation` renders what the recipient will get.
+- Fix: the backup script counted rows in `public` while the instance wrote them elsewhere, and reported a
+  passing restore because both sides of the comparison were wrong together. It now derives the effective
+  schema from `database.mode`, and the loader warns when `dedicated` mode overrides `database.schema`.
+- 7 new tests (86 total): copy overrides and placeholder filling.
+
 ## 0.4.0
 
 Transactional email, and invitations that actually reach the person invited.

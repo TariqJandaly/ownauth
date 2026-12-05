@@ -1,0 +1,62 @@
+---
+title: Backup and restore
+description: Dump the database, prove the dump restores, and what to do when it does not.
+---
+
+Everything ownauth knows lives in one Postgres database. Backing it up is a `pg_dump`; knowing the backup
+is usable is the part people skip.
+
+## The script
+
+```bash
+bash scripts/backup.sh            # writes to backups/
+bash scripts/backup.sh /mnt/nas   # somewhere that is not the same disk
+```
+
+It does three things:
+
+1. dumps `ownauth` with `--clean --if-exists`, gzipped
+2. creates a scratch database inside the same container and restores the dump into it
+3. compares row counts for users, sessions, organizations and audit events
+
+If the counts match it prints `OK` and exits 0. If anything fails it exits non-zero, which is what a cron
+job needs to alert on.
+
+```text
+== dump ==
+  backups/ownauth-20261205T190012Z.sql.gz (86K)
+== restore into a scratch database ==
+  restored: users,sessions,orgs,audit = 4,4,1,37
+
+OK: backups/ownauth-20261205T190012Z.sql.gz restores with matching row counts.
+```
+
+## Restoring for real
+
+```bash
+docker compose stop auth
+gunzip -c backups/ownauth-20261205T190012Z.sql.gz | \
+  docker compose exec -T db psql -U ownauth -d ownauth
+docker compose start auth
+```
+
+Stop the service first. Restoring under a running process means migrations and requests race the dump.
+
+## What a backup does not cover
+
+| Not in the dump | Where it lives |
+|---|---|
+| `config/auth.config.yaml` | a volume, so copy it with the dump |
+| `BETTER_AUTH_SECRET` | your environment; without it the restored JWKS keys cannot be decrypted |
+| the image version | note it, so the restore runs against the same release |
+
+The secret matters more than it looks. Restore the database into an instance with a different secret and
+the service refuses to boot, by design, rather than serving sessions it cannot sign.
+
+## Schedule
+
+Nightly, keep thirty days, and copy at least one generation off the machine. A cron entry:
+
+```text
+0 3 * * * cd /srv/ownauth && bash scripts/backup.sh /mnt/nas/ownauth >> /var/log/ownauth-backup.log 2>&1
+```

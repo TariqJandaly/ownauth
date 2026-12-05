@@ -12,6 +12,19 @@ export interface EmailBrand {
 	accent?: string | null;
 }
 
+export interface EmailCopy {
+	subject?: string;
+	heading?: string;
+	intro?: string;
+}
+
+/** Fills {placeholders}; unknown ones are left alone so a typo is visible. */
+export function fillCopy(template: string, values: Record<string, string | number>): string {
+	return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+		key in values ? String(values[key]) : match,
+	);
+}
+
 export interface EmailContent {
 	subject: string;
 	html: string;
@@ -96,21 +109,32 @@ export function verificationEmail(input: {
 	brand: EmailBrand;
 	url: string;
 	expiresInMinutes?: number;
+	copy?: EmailCopy;
 }): EmailContent {
 	const minutes = input.expiresInMinutes ?? 60;
+	const plain = { name: input.brand.name, url: input.url, expires: `${minutes} minutes` };
+	const safe = { ...plain, name: escapeHtml(input.brand.name), url: escapeHtml(input.url) };
+
+	const subject = fillCopy(input.copy?.subject ?? `Verify your email for ${input.brand.name}`, plain);
+	const heading = fillCopy(input.copy?.heading ?? "Confirm your email address", safe);
+	const intro = fillCopy(
+		input.copy?.intro ?? `Open the link below to finish setting up your ${safe.name} account.`,
+		safe,
+	);
+
 	return {
-		subject: `Verify your email for ${input.brand.name}`,
+		subject,
 		html: layout({
 			brand: input.brand,
-			heading: "Confirm your email address",
-			body: [
-				`Open the link below to finish setting up your ${escapeHtml(input.brand.name)} account.`,
-			],
+			heading,
+			body: [intro],
 			action: { label: "Verify email", url: input.url },
 			footnote: `The link expires in ${minutes} minutes and can be used once.`,
 		}),
 		text: [
-			`Confirm your email address for ${input.brand.name}`,
+			fillCopy(input.copy?.heading ?? "Confirm your email address", plain),
+			"",
+			fillCopy(input.copy?.intro ?? `Open the link below to finish setting up your ${input.brand.name} account.`, plain),
 			"",
 			input.url,
 			"",
@@ -123,27 +147,42 @@ export function resetEmail(input: {
 	brand: EmailBrand;
 	url: string;
 	expiresInMinutes?: number;
+	copy?: EmailCopy;
 }): EmailContent {
 	const minutes = input.expiresInMinutes ?? 60;
+	const plain = { name: input.brand.name, url: input.url, expires: `${minutes} minutes` };
+	const safe = { ...plain, name: escapeHtml(input.brand.name), url: escapeHtml(input.url) };
+
+	const subject = fillCopy(input.copy?.subject ?? `Reset your ${input.brand.name} password`, plain);
+	const heading = fillCopy(input.copy?.heading ?? "Choose a new password", safe);
+	const intro = fillCopy(
+		input.copy?.intro ??
+			`Someone asked to reset the password for your ${safe.name} account.
+				If this was not you, no action is needed. Your password stays as it is.`,
+		safe,
+	);
+
 	return {
-		subject: `Reset your ${input.brand.name} password`,
+		subject,
 		html: layout({
 			brand: input.brand,
-			heading: "Choose a new password",
-			body: [
-				`Someone asked to reset the password for your ${escapeHtml(input.brand.name)} account.`,
-				"If this was not you, no action is needed. Your password stays as it is.",
-			],
+			heading,
+			body: [intro],
 			action: { label: "Set a new password", url: input.url },
 			footnote: `The link expires in ${minutes} minutes and can be used once.`,
 		}),
 		text: [
-			`Reset your ${input.brand.name} password`,
+			heading,
+			"",
+			fillCopy(
+				input.copy?.intro ??
+					`Someone asked to reset the password for your ${input.brand.name} account. If this was not you, no action is needed.`,
+				plain,
+			),
 			"",
 			input.url,
 			"",
 			`The link expires in ${minutes} minutes and can be used once.`,
-			"If this was not you, no action is needed.",
 		].join("\n"),
 	};
 }
@@ -155,26 +194,51 @@ export function invitationEmail(input: {
 	inviter?: string | null;
 	role?: string | null;
 	expiresInDays?: number;
+	copy?: EmailCopy;
 }): EmailContent {
 	const days = input.expiresInDays ?? 7;
-	const org = escapeHtml(input.organization);
-	const who = input.inviter ? `${escapeHtml(input.inviter)} invited you` : "You have been invited";
-	const role = input.role ? ` as ${escapeHtml(input.role)}` : "";
+	const plain = {
+		name: input.brand.name,
+		url: input.url,
+		org: input.organization,
+		inviter: input.inviter ?? "",
+		role: input.role ?? "",
+		expires: `${days} days`,
+	};
+	const safe = {
+		...plain,
+		name: escapeHtml(input.brand.name),
+		url: escapeHtml(input.url),
+		org: escapeHtml(input.organization),
+		inviter: escapeHtml(input.inviter ?? ""),
+		role: escapeHtml(input.role ?? ""),
+	};
+
+	const defaultSubject = `Join ${input.organization} on ${input.brand.name}`;
+	const defaultHeading = `Join ${safe.org}`;
+	const defaultIntro = input.inviter
+		? `${safe.inviter} invited you to join <strong>${safe.org}</strong>${input.role ? ` as ${safe.role}` : ""}.`
+		: `You have been invited to join <strong>${safe.org}</strong>${input.role ? ` as ${safe.role}` : ""}.`;
+
+	const subject = fillCopy(input.copy?.subject ?? defaultSubject, plain);
+	const heading = fillCopy(input.copy?.heading ?? defaultHeading, safe);
+	const intro = fillCopy(input.copy?.intro ?? defaultIntro, safe);
 
 	return {
-		subject: `Join ${input.organization} on ${input.brand.name}`,
+		subject,
 		html: layout({
 			brand: input.brand,
-			heading: `Join ${org}`,
-			body: [
-				`${who} to join <strong>${org}</strong>${role}.`,
-				"Accepting adds you to the organization with the permissions that role carries.",
-			],
+			heading,
+			body: [intro, "Accepting adds you to the organization with the permissions that role carries."],
 			action: { label: "Accept invitation", url: input.url },
 			footnote: `The invitation expires in ${days} days.`,
 		}),
 		text: [
-			`${input.inviter ? `${input.inviter} invited you` : "You have been invited"} to join ${input.organization}${input.role ? ` as ${input.role}` : ""}.`,
+			fillCopy(
+				input.copy?.intro ??
+					`${input.inviter ? `${input.inviter} invited you` : "You have been invited"} to join ${input.organization}${input.role ? ` as ${input.role}` : ""}.`,
+				plain,
+			),
 			"",
 			input.url,
 			"",

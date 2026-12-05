@@ -25,12 +25,14 @@ import { Route as AdminTrustRouteImport } from './routes/admin/trust'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminWebhooksRouteImport } from './routes/admin/webhooks'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiMetricsRouteImport } from './routes/api/metrics'
 import { Route as ApiOpenapiDotjsonRouteImport } from './routes/api/openapi[.]json'
 import { Route as ApiSetupRouteImport } from './routes/api/setup'
 import { Route as AuthPathRouteImport } from './routes/auth/$path'
 import { Route as OrgIndexRouteImport } from './routes/org/index'
 import { Route as OrgSlugRouteImport } from './routes/org/$slug'
 import { Route as ApiAdminSplatRouteImport } from './routes/api/admin/$'
+import { Route as ApiAdminEmailPreviewRouteImport } from './routes/api/admin/email-preview'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -113,6 +115,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMetricsRoute = ApiMetricsRouteImport.update({
+  id: '/api/metrics',
+  path: '/api/metrics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOpenapiDotjsonRoute = ApiOpenapiDotjsonRouteImport.update({
   id: '/api/openapi.json',
   path: '/api/openapi.json',
@@ -143,6 +150,11 @@ const ApiAdminSplatRoute = ApiAdminSplatRouteImport.update({
   path: '/api/admin/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminEmailPreviewRoute = ApiAdminEmailPreviewRouteImport.update({
+  id: '/api/admin/email-preview',
+  path: '/api/admin/email-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -165,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/admin/webhooks': typeof AdminWebhooksRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/metrics': typeof ApiMetricsRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
@@ -172,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/org/': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
+  '/api/admin/email-preview': typeof ApiAdminEmailPreviewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
@@ -189,6 +203,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/admin/webhooks': typeof AdminWebhooksRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/metrics': typeof ApiMetricsRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
@@ -196,6 +211,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/org': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
+  '/api/admin/email-preview': typeof ApiAdminEmailPreviewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -215,6 +231,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/admin/webhooks': typeof AdminWebhooksRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/metrics': typeof ApiMetricsRoute
   '/api/openapi.json': typeof ApiOpenapiDotjsonRoute
   '/api/setup': typeof ApiSetupRoute
   '/auth/$path': typeof AuthPathRoute
@@ -222,6 +239,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/org/': typeof OrgIndexRoute
   '/api/admin/$': typeof ApiAdminSplatRoute
+  '/api/admin/email-preview': typeof ApiAdminEmailPreviewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
@@ -242,6 +260,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/admin/webhooks'
     | '/api/health'
+    | '/api/metrics'
     | '/api/openapi.json'
     | '/api/setup'
     | '/auth/$path'
@@ -249,6 +268,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/org/'
     | '/api/admin/$'
+    | '/api/admin/email-preview'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -266,6 +286,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/admin/webhooks'
     | '/api/health'
+    | '/api/metrics'
     | '/api/openapi.json'
     | '/api/setup'
     | '/auth/$path'
@@ -273,6 +294,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/org'
     | '/api/admin/$'
+    | '/api/admin/email-preview'
     | '/api/auth/$'
   id:
     | '__root__'
@@ -291,6 +313,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/admin/webhooks'
     | '/api/health'
+    | '/api/metrics'
     | '/api/openapi.json'
     | '/api/setup'
     | '/auth/$path'
@@ -298,6 +321,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/org/'
     | '/api/admin/$'
+    | '/api/admin/email-preview'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
@@ -308,12 +332,14 @@ export interface RootRouteChildren {
   SetupRoute: typeof SetupRoute
   ShowcaseRoute: typeof ShowcaseRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiMetricsRoute: typeof ApiMetricsRoute
   ApiOpenapiDotjsonRoute: typeof ApiOpenapiDotjsonRoute
   ApiSetupRoute: typeof ApiSetupRoute
   AuthPathRoute: typeof AuthPathRoute
   OrgSlugRoute: typeof OrgSlugRoute
   OrgIndexRoute: typeof OrgIndexRoute
   ApiAdminSplatRoute: typeof ApiAdminSplatRoute
+  ApiAdminEmailPreviewRoute: typeof ApiAdminEmailPreviewRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -431,6 +457,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/metrics': {
+      id: '/api/metrics'
+      path: '/api/metrics'
+      fullPath: '/api/metrics'
+      preLoaderRoute: typeof ApiMetricsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/openapi.json': {
       id: '/api/openapi.json'
       path: '/api/openapi.json'
@@ -471,6 +504,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/$'
       fullPath: '/api/admin/$'
       preLoaderRoute: typeof ApiAdminSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/email-preview': {
+      id: '/api/admin/email-preview'
+      path: '/api/admin/email-preview'
+      fullPath: '/api/admin/email-preview'
+      preLoaderRoute: typeof ApiAdminEmailPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -518,12 +558,14 @@ const rootRouteChildren: RootRouteChildren = {
   SetupRoute: SetupRoute,
   ShowcaseRoute: ShowcaseRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiMetricsRoute: ApiMetricsRoute,
   ApiOpenapiDotjsonRoute: ApiOpenapiDotjsonRoute,
   ApiSetupRoute: ApiSetupRoute,
   AuthPathRoute: AuthPathRoute,
   OrgSlugRoute: OrgSlugRoute,
   OrgIndexRoute: OrgIndexRoute,
   ApiAdminSplatRoute: ApiAdminSplatRoute,
+  ApiAdminEmailPreviewRoute: ApiAdminEmailPreviewRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

@@ -4,7 +4,7 @@ branding:
   accent: "#171717"
 database:
   mode: dedicated
-  schema: auth
+  schema: public
 auth:
   emailPassword:
     enabled: true

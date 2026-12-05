@@ -1,4 +1,12 @@
 {
 	"title": "Reference",
-	"pages": ["api", "configuration", "email", "webhooks", "console", "api-routes"]
+	"pages": [
+		"api",
+		"configuration",
+		"email",
+		"metrics",
+		"webhooks",
+		"console",
+		"api-routes"
+	]
 }

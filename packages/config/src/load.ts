@@ -104,6 +104,10 @@ export function parseConfig(
 	};
 }
 
+/**
+ * `dedicated` means the instance owns its database, so tables live in `public`
+ * whatever `schema` says. Saying so once is cheaper than a support thread.
+ */
 export function loadConfig(
 	path: string,
 	env: NodeJS.ProcessEnv = process.env,
@@ -116,5 +120,12 @@ export function loadConfig(
 			"Mount your config at the path given to CONFIG_PATH",
 		]);
 	}
-	return parseConfig(raw, path, env);
+	const loaded = parseConfig(raw, path, env);
+	const { mode, schema } = loaded.config.database;
+	if (mode === "dedicated" && schema !== "public") {
+		console.warn(
+			`[config] database.mode is dedicated, which ignores database.schema (${schema}). Tables live in public.`,
+		);
+	}
+	return loaded;
 }

@@ -60,3 +60,32 @@ docker compose logs -f auth | grep "\[mail\]"
 You get the recipient, the subject and the text body. The HTML is only visible through a real provider,
 which is also the only way to check how a mail client renders it. Send one invitation to yourself before
 telling anyone the mail is set up.
+
+## Changing the copy
+
+The layout, links and plain-text fallback are fixed. The words are not:
+
+```yaml
+email:
+  templates:
+    verify:
+      subject: "Confirm your email for {name}"
+      heading: "One click and you are in"
+      intro: "Use the button below within {expires}."
+    reset:
+      subject: "New password for {name}"
+    invitation:
+      subject: "Join {org}"
+      intro: "{inviter} added you to {org} as {role}."
+```
+
+Placeholders: `{name}` `{url}` `{org}` `{inviter}` `{role}` `{expires}`. An unknown placeholder is left
+in the output on purpose, so a typo shows up in the preview rather than silently disappearing.
+
+Anything you put in `intro` is inserted as HTML. That is deliberate: it lets you bold a word or add a
+link. It also means the config file is trusted input, which it already was.
+
+## Previewing without sending
+
+`GET /api/admin/email-preview?kind=verify` (also `reset`, `invitation`) renders the message with the
+current config and sample values. It needs an administrator session and never touches a mail provider.

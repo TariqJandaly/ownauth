@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { formatDate } from "@/components/admin/format";
 import { useAdminData } from "@/components/admin/use-admin-data";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
 	Table,
@@ -34,11 +35,18 @@ function EventsPage() {
 
 	return (
 		<div className="space-y-4 p-6">
-			<header>
-				<h1 className="font-semibold text-lg">Events</h1>
-				<p className="text-muted-foreground text-sm">
-					Every admin mutation, with actor, target, and outcome.
-				</p>
+			<header className="flex items-start justify-between gap-4">
+				<div>
+					<h1 className="font-semibold text-lg">Events</h1>
+					<p className="text-muted-foreground text-sm">
+						Every admin mutation, with actor, target, and outcome.
+					</p>
+				</div>
+				<Button asChild size="sm" variant="outline">
+					<a href="/api/admin/events/export" download>
+						Export CSV
+					</a>
+				</Button>
 			</header>
 
 			{loading && !data ? (

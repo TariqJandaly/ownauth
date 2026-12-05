@@ -51,7 +51,11 @@ export function createAuth(): AuthInstance {
 				user: { email: string };
 				url: string;
 			}) => {
-				const message = resetEmail({ brand: config.branding, url });
+				const message = resetEmail({
+					brand: config.branding,
+					url,
+					copy: config.email.templates?.reset,
+				});
 				await sendMail({ to: user.email, ...message });
 			},
 		},
@@ -63,7 +67,11 @@ export function createAuth(): AuthInstance {
 				user: { email: string };
 				url: string;
 			}) => {
-				const message = verificationEmail({ brand: config.branding, url });
+				const message = verificationEmail({
+					brand: config.branding,
+					url,
+					copy: config.email.templates?.verify,
+				});
 				await sendMail({ to: user.email, ...message });
 			},
 		},

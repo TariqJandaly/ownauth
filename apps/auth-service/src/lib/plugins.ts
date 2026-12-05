@@ -117,6 +117,7 @@ export const pluginFactories = {
 					organization: org?.name ?? "an organization",
 					inviter: inviter?.user?.name ?? null,
 					role,
+					copy: config.email.templates?.invitation,
 				});
 				await sendMail({ to: email, ...message });
 			},

@@ -227,3 +227,76 @@ export async function getOverview(): Promise<AdminOverview> {
 		recent,
 	};
 }
+
+export interface AuditExportRow {
+	id: string;
+	createdAt: string;
+	actorEmail: string | null;
+	actorId: string | null;
+	action: string;
+	targetType: string | null;
+	targetId: string | null;
+	ok: boolean;
+	metadata: unknown;
+}
+
+/** Rows for the CSV export: same table, higher ceiling, optional filters. */
+export async function exportAudit(
+	options: {
+		action?: string | null;
+		since?: string | null;
+		limit?: number;
+	} = {},
+): Promise<AuditExportRow[]> {
+	const schema = authSchema();
+	const limit = Math.min(10000, Math.max(1, options.limit ?? 5000));
+	const { rows } = await getPool().query<AuditExportRow>(
+		`SELECT e.id::text, e.created_at::text AS "createdAt", u.email AS "actorEmail",
+		        e.actor_id AS "actorId", e.action, e.target_type AS "targetType",
+		        e.target_id AS "targetId", e.metadata
+		   FROM ownauth.audit_event e
+		   LEFT JOIN ${schema}."user" u ON u.id = e.actor_id
+		  WHERE ($1::text IS NULL OR e.action = $1)
+		    AND ($2::timestamptz IS NULL OR e.created_at >= $2::timestamptz)
+		  ORDER BY e.created_at DESC, e.id DESC
+		  LIMIT $3`,
+		[options.action ?? null, options.since ?? null, limit],
+	);
+	return rows as AuditExportRow[];
+}
+
+const csvCell = (value: unknown): string => {
+	if (value === null || value === undefined) return "";
+	const text =
+		typeof value === "object" ? JSON.stringify(value) : String(value);
+	return `"${text.replace(/"/g, '""')}"`;
+};
+
+/** RFC 4180 enough: quote everything, double the quotes, one row per line. */
+export function toCsv(rows: AuditExportRow[]): string {
+	const header = [
+		"id",
+		"created_at",
+		"actor_email",
+		"actor_id",
+		"action",
+		"target_type",
+		"target_id",
+		"metadata",
+	];
+	const lines = rows.map((row) =>
+		[
+			row.id,
+			row.createdAt,
+			row.actorEmail,
+			row.actorId,
+			row.action,
+			row.targetType,
+			row.targetId,
+			row.metadata,
+		]
+			.map(csvCell)
+			.join(","),
+	);
+	return `${[header.join(","), ...lines].join("\n")}\n`;
+}

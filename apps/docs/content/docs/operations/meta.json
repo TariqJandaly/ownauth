@@ -1,4 +1,9 @@
 {
 	"title": "Operations",
-	"pages": ["upgrade", "security", "troubleshooting"]
+	"pages": [
+		"upgrade",
+		"backup",
+		"security",
+		"troubleshooting"
+	]
 }

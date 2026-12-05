@@ -1,0 +1,64 @@
+---
+title: Metrics
+description: Counts for the monitoring you already run, with no personal data.
+---
+
+`GET /api/metrics` returns a snapshot: users, sessions, organizations, API keys, webhook deliveries and
+audit volume. Totals only, never an address or an id.
+
+## Authentication
+
+The endpoint is closed by default. Open it one of two ways:
+
+```bash
+# a token for your scraper
+METRICS_TOKEN=$(openssl rand -hex 24)
+
+curl -H "Authorization: Bearer $METRICS_TOKEN" https://auth.example.com/api/metrics
+```
+
+or with an administrator session, which is what the console uses.
+
+Without either you get `401`, not an empty object: the size of an installation is worth hiding.
+
+## JSON
+
+```json
+{
+  "generatedAt": "2026-12-05T19:12:44.512Z",
+  "users": { "total": 4, "verified": 2, "banned": 0, "admins": 1 },
+  "sessions": { "total": 4, "active": 4 },
+  "organizations": { "total": 1, "members": 1, "invitationsPending": 1 },
+  "apiKeys": { "enabled": 0 },
+  "webhooks": { "endpoints": 0, "activeEndpoints": 0, "delivered24h": 0, "failed24h": 0, "pending": 0 },
+  "audit": { "events24h": 37 },
+  "database": { "latencyMs": 3 }
+}
+```
+
+## Prometheus
+
+`?format=prometheus` returns the same numbers as text exposition, ready for a scrape config:
+
+```yaml
+scrape_configs:
+  - job_name: ownauth
+    metrics_path: /api/metrics
+    params:
+      format: ["prometheus"]
+    authorization:
+      credentials: <METRICS_TOKEN>
+    static_configs:
+      - targets: ["auth.example.com"]
+```
+
+Series: `ownauth_users_total`, `ownauth_sessions_active`, `ownauth_webhook_failed_24h`,
+`ownauth_audit_events_24h`, `ownauth_database_latency_ms` and the rest.
+
+## What to alert on
+
+| Signal | Why it matters |
+|---|---|
+| `webhook_failed_24h` above zero | an endpoint of yours is rejecting deliveries |
+| `database_latency_ms` climbing | the instance is short of connections or CPU |
+| `users_total` flat for a week | the integration is not driving signups, which is a product question, not an outage |

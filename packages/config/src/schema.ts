@@ -117,6 +117,15 @@ export const UiSchema = z.strictObject({
 	preview: z.boolean(),
 });
 
+const EmailTemplateOverride = z.strictObject({
+	/** Placeholders: {name} {url} {org} {inviter} {role} {expires} */
+	subject: z.string().optional(),
+	heading: z.string().optional(),
+	intro: z.string().optional(),
+});
+
+export type EmailTemplateOverride = z.infer<typeof EmailTemplateOverride>;
+
 export const EmailSchema = z.strictObject({
 	provider: z.enum(["smtp", "resend", "console"]),
 	host: z.string().optional(),
@@ -124,6 +133,14 @@ export const EmailSchema = z.strictObject({
 	from: z.email().optional(),
 	/** Where an invitation link points. {id} is replaced with the invitation id. */
 	invitationUrl: z.string().optional(),
+	/** Copy overrides. The layout, links and plain-text fallback stay ours. */
+	templates: z
+		.strictObject({
+			verify: EmailTemplateOverride.optional(),
+			reset: EmailTemplateOverride.optional(),
+			invitation: EmailTemplateOverride.optional(),
+		})
+		.optional(),
 });
 
 export const ConfigSchema = z.strictObject({
