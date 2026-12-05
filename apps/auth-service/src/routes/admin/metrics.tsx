@@ -73,8 +73,8 @@ function MetricsPage() {
 	if (!snapshot) {
 		return (
 			<div className="grid grid-cols-2 gap-4 p-6 md:grid-cols-4">
-				{Array.from({ length: 8 }, (_, index) => (
-					<Skeleton key={index} className="h-24 w-full" />
+				{["a", "b", "c", "d", "e", "f", "g", "h"].map((slot) => (
+					<Skeleton key={slot} className="h-24 w-full" />
 				))}
 			</div>
 		);
