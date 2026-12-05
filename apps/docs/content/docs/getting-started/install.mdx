@@ -22,8 +22,11 @@ cp .env.example .env
 OWNAUTH_VERSION=0.6.1 docker compose -f compose.yml -f compose.image.yml up -d
 ```
 
-The image is public: no registry login, no account. `OWNAUTH_VERSION` pins a release; leave the override
-file out and Compose builds from the source you checked out instead.
+`OWNAUTH_VERSION` pins a release; leave the override file out and Compose builds from the source you
+checked out instead.
+
+If the pull is refused, run `docker login ghcr.io` once: a container package can be private even when its
+repository is public, and the package's own settings decide.
 
 ## Path B: build from source
 
