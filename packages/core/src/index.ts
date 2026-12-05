@@ -44,3 +44,4 @@ export {
 	initialsOf,
 } from "./sessions";
 export * from "./webhooks.js";
+export * from "./email-templates.js";

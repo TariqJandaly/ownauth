@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0
+
+Transactional email, and invitations that actually reach the person invited.
+
+- Verification, reset and invitation messages are now branded HTML with a plain-text alternative, built
+  from `branding.name` and `branding.accent`. Every value from a user or an operator is escaped, and an
+  accent that is not a colour falls back to a neutral instead of being injected into the markup.
+- `sendInvitationEmail` is wired into the organization plugin. Before this release an invitation was
+  created and nobody was told.
+- New config field `email.invitationUrl` with a `<built-in function id>` placeholder, because the recipient belongs in your
+  app, not in this instance.
+- `sendMail` gained an HTML body: Resend and SMTP send both parts, the console provider prints the text.
+- 9 new tests covering the templates: known links, escaping of names and organizations, accent fallback,
+  missing inviter, expiry text.
+
 ## 0.3.1
 
 Test coverage for the webhook primitives, which 0.3.0 shipped without.

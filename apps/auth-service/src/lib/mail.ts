@@ -4,6 +4,8 @@ export interface MailMessage {
 	to: string;
 	subject: string;
 	text: string;
+	/** Optional HTML body. Providers that support it send this and keep `text` as the fallback. */
+	html?: string;
 }
 
 /**
@@ -39,6 +41,7 @@ export async function sendMail(message: MailMessage): Promise<void> {
 					to: message.to,
 					subject: message.subject,
 					text: message.text,
+					html: message.html,
 				}),
 			});
 			if (!response.ok) {
@@ -64,6 +67,7 @@ export async function sendMail(message: MailMessage): Promise<void> {
 				to: message.to,
 				subject: message.subject,
 				text: message.text,
+				html: message.html,
 			});
 			return;
 		}

@@ -1,6 +1,7 @@
 import { apiKey } from "@better-auth/api-key";
 import { passkey } from "@better-auth/passkey";
 import type { AuthPlugin, PluginFactories } from "@ownauth/core";
+import { invitationEmail } from "@ownauth/core";
 import {
 	admin,
 	jwt,
@@ -10,6 +11,8 @@ import {
 } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
+import { getConfig } from "./config";
+import { sendMail } from "./mail";
 
 type Opt = Record<string, unknown> | undefined;
 
@@ -90,6 +93,33 @@ export const pluginFactories = {
 		};
 
 		return organization({
+			sendInvitationEmail: async ({
+				id,
+				email,
+				role,
+				organization: org,
+				inviter,
+			}: {
+				id: string;
+				email: string;
+				role: string;
+				organization: { name: string };
+				inviter: { user?: { name?: string | null } } | null;
+			}) => {
+				const { config } = getConfig();
+				const base = process.env.BASE_URL ?? "http://localhost:3000";
+				const template =
+					config.email.invitationUrl ?? `${base}/accept-invitation?id={id}`;
+				const url = template.replace("{id}", encodeURIComponent(id));
+				const message = invitationEmail({
+					brand: config.branding,
+					url,
+					organization: org?.name ?? "an organization",
+					inviter: inviter?.user?.name ?? null,
+					role,
+				});
+				await sendMail({ to: email, ...message });
+			},
 			teams: Boolean(options?.teams),
 			...(allowUserToCreate === undefined
 				? {}

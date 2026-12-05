@@ -122,6 +122,8 @@ export const EmailSchema = z.strictObject({
 	host: z.string().optional(),
 	port: z.number().int().positive().optional(),
 	from: z.email().optional(),
+	/** Where an invitation link points. {id} is replaced with the invitation id. */
+	invitationUrl: z.string().optional(),
 });
 
 export const ConfigSchema = z.strictObject({

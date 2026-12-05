@@ -1,0 +1,62 @@
+---
+title: Email
+description: The three messages ownauth sends, and how to make them arrive.
+---
+
+ownauth sends three transactional messages: verify an address, reset a password, invite someone into an
+organization. All three are HTML with a plain-text alternative, branded from `branding.name` and
+`branding.accent`.
+
+## Providers
+
+```yaml
+email:
+  provider: smtp          # console | resend | smtp
+  host: smtp.postmarkapp.com
+  port: 587
+  from: "Acme <noreply@acme.studio>"
+```
+
+| Provider | What it does |
+|---|---|
+| `console` | prints the message to the container log, sends nothing. The default, and refused when `requireEmailVerification` is on |
+| `resend` | posts to the Resend API with `RESEND_API_KEY` |
+| `smtp` | Nodemailer against `host` and `port`, with `SMTP_USER` and `SMTP_PASSWORD` when the server needs auth |
+
+`from` defaults to `<branding.name> <noreply@localhost>`, which most receivers reject. Set it to a domain
+you control before going live, with SPF and DKIM published.
+
+## Invitation links
+
+An invitation has to send the recipient somewhere, and that somewhere is your app, not this instance.
+
+```yaml
+email:
+  invitationUrl: "https://app.acme.studio/invite?token={id}"
+```
+
+`{id}` is replaced with the invitation id. The default points at
+`${BASE_URL}/accept-invitation?id={id}`, which is right only when your app lives on the same origin.
+
+## What each message contains
+
+| Message | Subject | Link |
+|---|---|---|
+| Verification | `Verify your email for <name>` | the verification URL Better Auth generates |
+| Password reset | `Reset your <name> password` | the reset URL, valid once |
+| Invitation | `Join <org> on <name>` | `email.invitationUrl` with the invitation id |
+
+Every message states its expiry, carries a plain-text fallback with the same link, and says what to do if
+it was not expected.
+
+## Verifying it works
+
+With `provider: console`, trigger the flow and read the container log:
+
+```bash
+docker compose logs -f auth | grep "\[mail\]"
+```
+
+You get the recipient, the subject and the text body. The HTML is only visible through a real provider,
+which is also the only way to check how a mail client renders it. Send one invitation to yourself before
+telling anyone the mail is set up.

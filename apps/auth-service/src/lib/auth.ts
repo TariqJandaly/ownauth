@@ -2,6 +2,8 @@ import {
 	assertOrderingInvariant,
 	buildPlugins,
 	deriveCookieConfig,
+	resetEmail,
+	verificationEmail,
 } from "@ownauth/core";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
@@ -49,11 +51,8 @@ export function createAuth(): AuthInstance {
 				user: { email: string };
 				url: string;
 			}) => {
-				await sendMail({
-					to: user.email,
-					subject: `Reset your ${config.branding.name} password`,
-					text: `Open this link to choose a new password:\n${url}`,
-				});
+				const message = resetEmail({ brand: config.branding, url });
+				await sendMail({ to: user.email, ...message });
 			},
 		},
 		emailVerification: {
@@ -64,11 +63,8 @@ export function createAuth(): AuthInstance {
 				user: { email: string };
 				url: string;
 			}) => {
-				await sendMail({
-					to: user.email,
-					subject: `Verify your ${config.branding.name} email`,
-					text: `Open this link to verify your email address:\n${url}`,
-				});
+				const message = verificationEmail({ brand: config.branding, url });
+				await sendMail({ to: user.email, ...message });
 			},
 		},
 		socialProviders: config.auth.social,
