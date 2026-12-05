@@ -32,7 +32,6 @@ import {
 } from "@/lib/settings";
 import { trustReport } from "@/lib/trust";
 import {
-	WEBHOOK_EVENTS,
 	createEndpoint,
 	deleteEndpoint,
 	listDeliveries,
@@ -40,6 +39,7 @@ import {
 	replayDelivery,
 	sendTestEvent,
 	setEndpointActive,
+	WEBHOOK_EVENTS,
 } from "@/lib/webhooks";
 
 function json(body: unknown, status = 200): Response {
@@ -200,7 +200,10 @@ export const Route = createFileRoute("/api/admin/$")({
 							return json(endpoint, 201);
 						} catch (error) {
 							return json(
-								{ error: error instanceof Error ? error.message : "invalid endpoint" },
+								{
+									error:
+										error instanceof Error ? error.message : "invalid endpoint",
+								},
 								400,
 							);
 						}
@@ -208,10 +211,16 @@ export const Route = createFileRoute("/api/admin/$")({
 
 					if (scope === "webhooks" && id && action === "test") {
 						const sent = await sendTestEvent(id);
-						return sent ? json({ ok: true }) : json({ error: "endpoint not found" }, 404);
+						return sent
+							? json({ ok: true })
+							: json({ error: "endpoint not found" }, 404);
 					}
 
-					if (scope === "webhooks" && id && (action === "enable" || action === "disable")) {
+					if (
+						scope === "webhooks" &&
+						id &&
+						(action === "enable" || action === "disable")
+					) {
 						const changed = await setEndpointActive(id, action === "enable");
 						if (!changed) return json({ error: "endpoint not found" }, 404);
 						await recordAudit({
@@ -239,7 +248,9 @@ export const Route = createFileRoute("/api/admin/$")({
 
 					if (scope === "deliveries" && id && action === "replay") {
 						const replayed = await replayDelivery(id);
-						return replayed ? json({ ok: true }) : json({ error: "delivery not found" }, 404);
+						return replayed
+							? json({ ok: true })
+							: json({ error: "delivery not found" }, 404);
 					}
 
 					if (scope === "settings" && !id) {

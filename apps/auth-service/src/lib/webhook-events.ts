@@ -15,7 +15,11 @@ type Returned = Record<string, unknown> | undefined;
 const str = (value: unknown): string | undefined =>
 	typeof value === "string" && value.length ? value : undefined;
 
-export function mapAuthEvent(path: string, body: Body, returned: Returned): MappedEvent | null {
+export function mapAuthEvent(
+	path: string,
+	body: Body,
+	returned: Returned,
+): MappedEvent | null {
 	const route = path.replace(/^\/api\/auth/, "");
 
 	switch (route) {
@@ -29,7 +33,10 @@ export function mapAuthEvent(path: string, body: Body, returned: Returned): Mapp
 		case "/change-password":
 			return { event: "user.password_changed", data: {} };
 		case "/revoke-session":
-			return { event: "session.revoked", data: { sessionId: str(body?.sessionId) } };
+			return {
+				event: "session.revoked",
+				data: { sessionId: str(body?.sessionId) },
+			};
 		case "/revoke-other-sessions":
 			return { event: "session.revoked_all", data: {} };
 		case "/admin/ban-user":

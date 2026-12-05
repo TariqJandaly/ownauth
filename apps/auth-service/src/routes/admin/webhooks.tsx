@@ -60,7 +60,8 @@ function statusVariant(status: Delivery["status"]) {
 }
 
 function WebhooksPage() {
-	const { data, loading, error, reload } = useAdminData<WebhookState>("/webhooks");
+	const { data, loading, error, reload } =
+		useAdminData<WebhookState>("/webhooks");
 	const [url, setUrl] = useState("");
 	const [description, setDescription] = useState("");
 	const [selected, setSelected] = useState<string[]>([]);
@@ -72,7 +73,9 @@ function WebhooksPage() {
 
 	function toggle(event: string) {
 		setSelected((current) =>
-			current.includes(event) ? current.filter((item) => item !== event) : [...current, event],
+			current.includes(event)
+				? current.filter((item) => item !== event)
+				: [...current, event],
 		);
 	}
 
@@ -89,10 +92,14 @@ function WebhooksPage() {
 			setUrl("");
 			setDescription("");
 			setSelected([]);
-			setMessage("Endpoint created. Copy the secret now, it is not shown again in the list.");
+			setMessage(
+				"Endpoint created. Copy the secret now, it is not shown again in the list.",
+			);
 			reload();
 		} catch (cause) {
-			setMessage(cause instanceof Error ? cause.message : "could not create endpoint");
+			setMessage(
+				cause instanceof Error ? cause.message : "could not create endpoint",
+			);
 		} finally {
 			setBusy(false);
 		}
@@ -123,8 +130,9 @@ function WebhooksPage() {
 			<header className="flex flex-col gap-1">
 				<h1 className="font-semibold text-xl tracking-tight">Webhooks</h1>
 				<p className="text-muted-foreground text-sm">
-					Signed POSTs to your application when an account, session or organization changes. Retries with
-					backoff, six attempts in total, then the delivery is marked failed.
+					Signed POSTs to your application when an account, session or
+					organization changes. Retries with backoff, six attempts in total,
+					then the delivery is marked failed.
 				</p>
 			</header>
 
@@ -169,33 +177,54 @@ function WebhooksPage() {
 							{data.endpoints.map((endpoint) => (
 								<TableRow key={endpoint.id}>
 									<TableCell className="max-w-[22rem]">
-										<div className="font-mono text-xs break-all">{endpoint.url}</div>
+										<div className="font-mono text-xs break-all">
+											{endpoint.url}
+										</div>
 										<div className="text-muted-foreground text-xs">
-											{endpoint.description ?? "no description"} · added {formatDate(endpoint.created_at)}
+											{endpoint.description ?? "no description"} · added{" "}
+											{formatDate(endpoint.created_at)}
 										</div>
 									</TableCell>
 									<TableCell className="text-xs">
-										{endpoint.events.length ? endpoint.events.join(", ") : "all events"}
+										{endpoint.events.length
+											? endpoint.events.join(", ")
+											: "all events"}
 									</TableCell>
 									<TableCell className="text-xs">
 										{endpoint.last_status === null ? (
-											<span className="text-muted-foreground">never called</span>
+											<span className="text-muted-foreground">
+												never called
+											</span>
 										) : (
-											<Badge variant={endpoint.last_status < 300 ? "default" : "destructive"}>
+											<Badge
+												variant={
+													endpoint.last_status < 300 ? "default" : "destructive"
+												}
+											>
 												{endpoint.last_status}
 											</Badge>
 										)}
 									</TableCell>
 									<TableCell className="text-right">
 										<div className="flex justify-end gap-1">
-											<Button size="sm" variant="outline" disabled={busy} onClick={() => act(endpoint.id, "test")}>
+											<Button
+												size="sm"
+												variant="outline"
+												disabled={busy}
+												onClick={() => act(endpoint.id, "test")}
+											>
 												Send test
 											</Button>
 											<Button
 												size="sm"
 												variant="outline"
 												disabled={busy}
-												onClick={() => act(endpoint.id, endpoint.active ? "disable" : "enable")}
+												onClick={() =>
+													act(
+														endpoint.id,
+														endpoint.active ? "disable" : "enable",
+													)
+												}
 											>
 												{endpoint.active ? "Disable" : "Enable"}
 											</Button>
@@ -289,21 +318,29 @@ function WebhooksPage() {
 						<TableBody>
 							{data.deliveries.map((delivery) => (
 								<TableRow key={delivery.id}>
-									<TableCell className="font-mono text-xs">{delivery.event}</TableCell>
+									<TableCell className="font-mono text-xs">
+										{delivery.event}
+									</TableCell>
 									<TableCell className="max-w-[16rem] truncate font-mono text-xs">
 										{delivery.url}
 									</TableCell>
 									<TableCell>
 										<Badge variant={statusVariant(delivery.status)}>
 											{delivery.status}
-											{delivery.response_status ? ` ${delivery.response_status}` : ""}
+											{delivery.response_status
+												? ` ${delivery.response_status}`
+												: ""}
 										</Badge>
 										{delivery.error ? (
-											<div className="text-muted-foreground text-xs">{delivery.error}</div>
+											<div className="text-muted-foreground text-xs">
+												{delivery.error}
+											</div>
 										) : null}
 									</TableCell>
 									<TableCell className="text-xs">{delivery.attempts}</TableCell>
-									<TableCell className="text-xs">{formatDate(delivery.created_at)}</TableCell>
+									<TableCell className="text-xs">
+										{formatDate(delivery.created_at)}
+									</TableCell>
 									<TableCell className="text-right">
 										<Button
 											size="sm"
@@ -319,7 +356,9 @@ function WebhooksPage() {
 						</TableBody>
 					</Table>
 				) : (
-					<p className="p-4 text-muted-foreground text-sm">Nothing delivered yet.</p>
+					<p className="p-4 text-muted-foreground text-sm">
+						Nothing delivered yet.
+					</p>
 				)}
 			</section>
 		</div>

@@ -7,11 +7,11 @@ import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { getConfig, trustedOrigins } from "./config";
 import { getPool } from "./db";
-import { mapAuthEvent } from "./webhook-events";
-import { emit } from "./webhooks";
 import { sendMail } from "./mail";
 import { cookiesPlugin, pluginFactories } from "./plugins";
 import { state } from "./state";
+import { mapAuthEvent } from "./webhook-events";
+import { emit } from "./webhooks";
 
 type AuthOptions = Parameters<typeof betterAuth>[0];
 export type AuthInstance = ReturnType<typeof betterAuth>;
@@ -77,8 +77,11 @@ export function createAuth(): AuthInstance {
 		hooks: {
 			after: createAuthMiddleware(async (ctx) => {
 				// webhooks observe successful calls; a failed request is the caller's problem
-				const response = ctx.context.returned as Record<string, unknown> | undefined;
-				if (response && typeof response === "object" && "error" in response) return;
+				const response = ctx.context.returned as
+					| Record<string, unknown>
+					| undefined;
+				if (response && typeof response === "object" && "error" in response)
+					return;
 				const mapped = mapAuthEvent(
 					ctx.path ?? "",
 					ctx.body as Record<string, unknown> | undefined,

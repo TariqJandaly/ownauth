@@ -92,7 +92,10 @@ export async function deleteEndpoint(id: string): Promise<boolean> {
 	return (rowCount ?? 0) > 0;
 }
 
-export async function setEndpointActive(id: string, active: boolean): Promise<boolean> {
+export async function setEndpointActive(
+	id: string,
+	active: boolean,
+): Promise<boolean> {
 	const { rowCount } = await getPool().query(
 		"UPDATE ownauth.webhook_endpoint SET active = $2 WHERE id = $1",
 		[id, active],
@@ -117,7 +120,10 @@ export async function listDeliveries(limit = 100): Promise<WebhookDelivery[]> {
  * Records one delivery row per subscribed, active endpoint and wakes the worker.
  * Never throws: a webhook problem must not fail the auth request that caused it.
  */
-export async function emit(event: WebhookEvent, data: Record<string, unknown>): Promise<void> {
+export async function emit(
+	event: WebhookEvent,
+	data: Record<string, unknown>,
+): Promise<void> {
 	try {
 		const payload = {
 			id: `evt_${randomUUID().replace(/-/g, "").slice(0, 20)}`,
@@ -142,12 +148,21 @@ export async function emit(event: WebhookEvent, data: Record<string, unknown>): 
 		}
 		scheduleFlush(250);
 	} catch (error) {
-		console.error("webhook emit failed:", error instanceof Error ? error.message : error);
+		console.error(
+			"webhook emit failed:",
+			error instanceof Error ? error.message : error,
+		);
 	}
 }
 
-export function signPayload(secret: string, timestamp: number, body: string): string {
-	return createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
+export function signPayload(
+	secret: string,
+	timestamp: number,
+	body: string,
+): string {
+	return createHmac("sha256", secret)
+		.update(`${timestamp}.${body}`)
+		.digest("hex");
 }
 
 async function attempt(delivery: {
@@ -187,7 +202,9 @@ async function attempt(delivery: {
 			headers: {
 				"content-type": "application/json",
 				"user-agent": "ownauth-webhooks/1",
-				"x-ownauth-event": String((delivery.payload as { type?: string }).type ?? ""),
+				"x-ownauth-event": String(
+					(delivery.payload as { type?: string }).type ?? "",
+				),
 				"x-ownauth-delivery": String(delivery.id),
 				"x-ownauth-timestamp": String(timestamp),
 				"x-ownauth-signature": `t=${timestamp},v1=${signature}`,
@@ -202,7 +219,8 @@ async function attempt(delivery: {
 		error = cause instanceof Error ? cause.message : String(cause);
 	}
 
-	const ok = responseStatus !== null && responseStatus >= 200 && responseStatus < 300;
+	const ok =
+		responseStatus !== null && responseStatus >= 200 && responseStatus < 300;
 	const delay = BACKOFF[attempts - 1];
 	const exhausted = !ok && (!delay || attempts >= MAX_ATTEMPTS);
 
@@ -266,7 +284,10 @@ export async function flush(): Promise<void> {
 			await attempt(row);
 		}
 	} catch (error) {
-		console.error("webhook flush failed:", error instanceof Error ? error.message : error);
+		console.error(
+			"webhook flush failed:",
+			error instanceof Error ? error.message : error,
+		);
 	} finally {
 		flushing = false;
 	}
