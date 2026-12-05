@@ -3,6 +3,13 @@ title: Auth Card
 description: Card shell shared by every auth screen.
 ---
 
+<Tabs items={["Preview", "Code"]}>
+<Tab value="Preview">
+<div className="oa-preview">
+<Live name="auth-card" />
+</div>
+</Tab>
+<Tab value="Code">
 ```tsx
 import type { ReactNode } from "react";
 import {
@@ -47,6 +54,8 @@ export function AuthCard({
 	);
 }
 ```
+</Tab>
+</Tabs>
 
 ## Installation
 

@@ -3,6 +3,13 @@ title: Auth Provider
 description: Context supplying the client, redirect target and error handler.
 ---
 
+<Tabs items={["Preview", "Code"]}>
+<Tab value="Preview">
+<div className="oa-preview">
+<Live name="auth-provider" />
+</div>
+</Tab>
+<Tab value="Code">
 ```tsx
 import { createContext, type ReactNode, useContext } from "react";
 import type { AuthClient } from "@/lib/auth-client";
@@ -46,6 +53,8 @@ export function useAuth(): AuthContextValue {
 	return value;
 }
 ```
+</Tab>
+</Tabs>
 
 ## Installation
 

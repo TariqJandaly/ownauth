@@ -3,6 +3,13 @@ title: Otp Input
 description: Segmented one-time-code input built on shadcn InputOTP.
 ---
 
+<Tabs items={["Preview", "Code"]}>
+<Tab value="Preview">
+<div className="oa-preview">
+<Live name="otp-input" />
+</div>
+</Tab>
+<Tab value="Code">
 ```tsx
 import {
 	InputOTP,
@@ -44,6 +51,8 @@ export function OtpInput({
 	);
 }
 ```
+</Tab>
+</Tabs>
 
 ## Installation
 

@@ -25,6 +25,13 @@ import { UserAvatar } from "@/components/auth/user-avatar";
 import { UserButton } from "@/components/auth/user-button";
 import { VerifyEmail } from "@/components/auth/verify-email";
 import { mockClient } from "@/lib/mock-client";
+import {
+	AuthCardPreview,
+	AuthProviderPreview,
+	LoadingButtonPreview,
+	OtpInputPreview,
+	ThemeTogglePreview,
+} from "@/components/previews-extra";
 
 const ACCESS = {
 	board: ["create", "read", "update", "delete"],
@@ -63,6 +70,11 @@ const PREVIEWS: Record<string, ReactNode> = {
 	"organization-invitations": <OrganizationInvitations organizationId={ORG} viewerRole="owner" />,
 	"organization-general": <OrganizationGeneral organizationId={ORG} viewerRole="owner" />,
 	"organization-roles": <OrganizationRoles organizationId={ORG} viewerRole="owner" accessControl={ACCESS} />,
+	"auth-card": <AuthCardPreview />,
+	"auth-provider": <AuthProviderPreview />,
+	"otp-input": <OtpInputPreview />,
+	"loading-button": <LoadingButtonPreview />,
+	"theme-toggle": <ThemeTogglePreview />,
 	can: (
 		<Can permission={{ board: ["create"] }} role="member">
 			<span className="oa-can__note">Visible: this role may create boards.</span>

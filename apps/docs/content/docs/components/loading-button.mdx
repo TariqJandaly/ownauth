@@ -3,6 +3,13 @@ title: Loading Button
 description: A button with a pending state that blocks double submits.
 ---
 
+<Tabs items={["Preview", "Code"]}>
+<Tab value="Preview">
+<div className="oa-preview">
+<Live name="loading-button" />
+</div>
+</Tab>
+<Tab value="Code">
 ```tsx
 import { type ButtonHTMLAttributes, forwardRef } from "react";
 
@@ -50,6 +57,8 @@ export const LoadingButton = forwardRef<HTMLButtonElement, LoadingButtonProps>(
 	},
 );
 ```
+</Tab>
+</Tabs>
 
 ## Installation
 

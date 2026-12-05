@@ -18,13 +18,6 @@ const GROUPS = [
 	["Primitives", ["auth-provider", "auth-card", "otp-input", "provider-buttons", "loading-button", "theme-toggle"]],
 ];
 
-const LIVE = new Set([
-	"sign-in", "sign-up", "forgot-password", "reset-password", "verify-email", "two-factor-challenge",
-	"provider-buttons", "user-avatar", "user-button", "account-settings", "change-password",
-	"active-sessions", "linked-accounts", "security-settings", "organization-switcher",
-	"organization-list", "create-organization", "organization-members", "organization-invitations",
-	"organization-general", "organization-roles", "can",
-]);
 
 const items = fs
 	.readdirSync(mirror)
@@ -64,7 +57,7 @@ for (const item of items) {
 	if (!fs.existsSync(sourcePath)) continue;
 	const source = fs.readFileSync(sourcePath, "utf8").replace(/^"use client";\n\n/, "");
 
-	const preview = LIVE.has(item.name)
+	const preview = true
 		? `<Tabs items={["Preview", "Code"]}>\n<Tab value="Preview">\n<div className="oa-preview">\n<Live name="${item.name}" />\n</div>\n</Tab>\n<Tab value="Code">\n${fence(source)}\n</Tab>\n</Tabs>`
 		: `${fence(source)}`;
 

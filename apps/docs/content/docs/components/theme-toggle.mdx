@@ -3,6 +3,13 @@ title: Theme Toggle
 description: Light/dark/system switcher for a class-based theme, with no hydration flash.
 ---
 
+<Tabs items={["Preview", "Code"]}>
+<Tab value="Preview">
+<div className="oa-preview">
+<Live name="theme-toggle" />
+</div>
+</Tab>
+<Tab value="Code">
 ```tsx
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -59,6 +66,8 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 	);
 }
 ```
+</Tab>
+</Tabs>
 
 ## Installation
 
