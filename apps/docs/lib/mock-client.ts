@@ -33,6 +33,8 @@ const session = {
 const sessionRow = (id: string, agent: string, ip: string, hoursAgo: number) => ({
 	...session,
 	id,
+	// a distinct token, so only the first row is the current device
+	token: `${id}-token`,
 	userAgent: agent,
 	ipAddress: ip,
 	createdAt: new Date(Date.now() - hoursAgo * 3600_000),
