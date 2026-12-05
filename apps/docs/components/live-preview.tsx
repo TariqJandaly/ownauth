@@ -28,9 +28,7 @@ import { mockClient } from "@/lib/mock-client";
 import {
 	AuthCardPreview,
 	AuthProviderPreview,
-	LoadingButtonPreview,
 	OtpInputPreview,
-	ThemeTogglePreview,
 } from "@/components/previews-extra";
 
 const ACCESS = {
@@ -73,8 +71,6 @@ const PREVIEWS: Record<string, ReactNode> = {
 	"auth-card": <AuthCardPreview />,
 	"auth-provider": <AuthProviderPreview />,
 	"otp-input": <OtpInputPreview />,
-	"loading-button": <LoadingButtonPreview />,
-	"theme-toggle": <ThemeTogglePreview />,
 	can: (
 		<Can permission={{ board: ["create"] }} role="member">
 			<span className="oa-can__note">Visible: this role may create boards.</span>

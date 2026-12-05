@@ -26,8 +26,6 @@
 		"auth-provider",
 		"auth-card",
 		"otp-input",
-		"provider-buttons",
-		"loading-button",
-		"theme-toggle"
+		"provider-buttons"
 	]
 }

@@ -444,7 +444,7 @@
 				{
 					"name": "organization-members",
 					"title": "Organization members",
-					"description": "Members, roles, removal, gated by the viewer's permissions.",
+					"description": "Members, roles, removal — gated by the viewer's permissions.",
 					"files": 4,
 					"path": "/r/organization-members.json",
 					"dependencies": [
@@ -730,30 +730,9 @@
 							"description": ""
 						}
 					]
-				},
-				{
-					"name": "loading-button",
-					"title": "Loading Button",
-					"description": "A button with a pending state that blocks double submits.",
-					"files": 1,
-					"path": "/r/loading-button.json",
-					"dependencies": [],
-					"props": []
-				},
-				{
-					"name": "theme-toggle",
-					"title": "Theme Toggle",
-					"description": "Light/dark/system switcher for a class-based theme, with no hydration flash.",
-					"files": 1,
-					"path": "/r/theme-toggle.json",
-					"dependencies": [
-						"next-themes",
-						"lucide-react"
-					],
-					"props": []
 				}
 			]
 		}
 	],
-	"total": 27
+	"total": 25
 }
