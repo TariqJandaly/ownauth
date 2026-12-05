@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+Breaking, but only for two items nobody should have been using as auth components.
+
+- **Removed `theme-toggle` and `loading-button` from the registry.** Neither renders authentication
+  state. `theme-toggle` is generic shadcn surface; `loading-button` was the M0 proof that the
+  publish-install loop worked. If you installed either, the file still works: keep it, or copy it from
+  `/admin` (theme toggle) and the repository (loading button). The registry now has 25 items.
+- The console keeps its own theme toggle; it is no longer something you install.
+- Docs match: one page per component, a live preview and a code tab on every page, and an API route
+  index generated from the published OpenAPI document.
+
 ## 0.1.1
 
 Proves the upgrade path, and makes the release installable without a toolchain.
