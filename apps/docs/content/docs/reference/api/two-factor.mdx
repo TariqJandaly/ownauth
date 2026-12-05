@@ -1,0 +1,463 @@
+---
+title: Two factor and passkeys
+description: 15 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### POST `/api/auth/passkey/delete-passkey`
+
+Delete a specific passkey
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `id` | yes | string | The ID of the passkey to delete. Eg: "some-passkey-id" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Passkey deleted successfully | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/passkey/delete-passkey" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"id":"string"}'
+```
+### GET `/api/auth/passkey/generate-authenticate-options`
+
+Generate authentication options for a passkey
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | challenge: string, rp: object, user: object, timeout: number, allowCredentials: object[], userVerification: string, authenticatorSelection: object, extensions: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/passkey/generate-authenticate-options" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/passkey/generate-register-options`
+
+Generate registration options for a new passkey
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `authenticatorAttachment` | query | no | "platform" \| "cross-platform" | Type of authenticator to use for registration.
+                          "platform" for device-specific authenticators,
+                          "cross-platform" for authenticators that can be used across devices. |
+| `name` | query | no | string | Optional custom name for the passkey.
+                          This can help identify the passkey when managing multiple credentials. |
+| `context` | query | no | string | Optional context for passkey-first registration flows. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | challenge: string, rp: object, user: object, pubKeyCredParams: object[], timeout: number, excludeCredentials: object[], authenticatorSelection: object, attestation: string, extensions: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/passkey/generate-register-options" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/passkey/list-user-passkeys`
+
+List all passkeys for the authenticated user
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Passkeys retrieved successfully | object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/passkey/list-user-passkeys" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/passkey/update-passkey`
+
+Update a specific passkey's name
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `id` | yes | string | The ID of the passkey which will be updated. Eg: "passkey-id" |
+| `name` | yes | string | The new name which the passkey will be updated to. Eg: "my-new-passkey-name" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Passkey updated successfully | passkey: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/passkey/update-passkey" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"id":"string","name":"string"}'
+```
+### POST `/api/auth/passkey/verify-authentication`
+
+Verify authentication of a passkey
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `response` | yes | object |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | session: object, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/passkey/verify-authentication" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"response":"string"}'
+```
+### POST `/api/auth/passkey/verify-registration`
+
+Verify registration of a new passkey
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `response` | yes | unknown |  |
+| `name` | no | string | Name of the passkey |
+| `createSession` | no | boolean | Create a session after registering the passkey |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | object |
+| `400` | Bad request |  |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/passkey/verify-registration" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"response":"string"}'
+```
+### POST `/api/auth/two-factor/disable`
+
+Use this endpoint to disable two factor authentication.
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `password` | yes | string | User password |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successful response | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/disable" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"password":"string"}'
+```
+### POST `/api/auth/two-factor/enable`
+
+Enable two factor authentication. Pass method 'totp' (default) to set up an authenticator app (returns TOTP URI and backup codes), or 'otp' to enable email/SMS-based codes immediately.
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `password` | yes | string | User password |
+| `method` | no | "otp" \| "totp" |  |
+| `issuer` | no | string | Custom issuer for the TOTP URI |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successful response | method: "otp" \| "totp", totpURI: string, backupCodes: string[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/enable" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"password":"string"}'
+```
+### POST `/api/auth/two-factor/generate-backup-codes`
+
+Generate new backup codes for two-factor authentication
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `password` | yes | string | The users password. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Backup codes generated successfully | status: true, backupCodes: string[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/generate-backup-codes" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"password":"string"}'
+```
+### POST `/api/auth/two-factor/get-totp-uri`
+
+Use this endpoint to get the TOTP URI
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `password` | yes | string | User password |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successful response | totpURI: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/get-totp-uri" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"password":"string"}'
+```
+### POST `/api/auth/two-factor/send-otp`
+
+Send two factor OTP to the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `trustDevice` | no | boolean |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successful response | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/send-otp" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/two-factor/verify-backup-code`
+
+Verify a backup code for two-factor authentication
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `code` | yes | string | A backup code to verify. Eg: "123456" |
+| `disableSession` | no | boolean | If true, the session cookie will not be set. |
+| `trustDevice` | no | boolean | If true, the device will be trusted for 30 days. It'll be refreshed on every sign in request within this time. Eg: true |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Backup code verified successfully | user: object, session: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/verify-backup-code" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"code":"string"}'
+```
+### POST `/api/auth/two-factor/verify-otp`
+
+Verify two factor OTP
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `code` | yes | string | The otp code to verify. Eg: "012345" |
+| `trustDevice` | no | boolean |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Two-factor OTP verified successfully | token: string, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/verify-otp" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"code":"string"}'
+```
+### POST `/api/auth/two-factor/verify-totp`
+
+Verify two factor TOTP
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `code` | yes | string | The otp code to verify. Eg: "012345" |
+| `trustDevice` | no | boolean | If true, the device will be trusted for 30 days. It'll be refreshed on every sign in request within this time. Eg: true |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successful response | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/two-factor/verify-totp" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"code":"string"}'
+```

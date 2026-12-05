@@ -1,0 +1,13 @@
+{
+	"title": "API",
+	"pages": [
+		"index",
+		"authentication",
+		"two-factor",
+		"organizations",
+		"admin",
+		"api-keys",
+		"jwks",
+		"other"
+	]
+}

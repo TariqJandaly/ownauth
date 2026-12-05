@@ -1,0 +1,779 @@
+---
+title: Organizations
+description: 27 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### POST `/api/auth/organization/accept-invitation`
+
+Accept an invitation to an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `invitationId` | yes | string | The ID of the invitation to accept |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | invitation: object, member: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/accept-invitation" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"invitationId":"string"}'
+```
+### POST `/api/auth/organization/cancel-invitation`
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `invitationId` | yes | string | The ID of the invitation to cancel |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/cancel-invitation" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"invitationId":"string"}'
+```
+### POST `/api/auth/organization/check-slug`
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `slug` | yes | string | The organization slug to check. Eg: "my-org" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/check-slug" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"slug":"string"}'
+```
+### POST `/api/auth/organization/create`
+
+Create an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `name` | yes | string | The name of the organization |
+| `slug` | yes | string | The slug of the organization |
+| `userId` | no | string | The user id of the organization creator. If not provided, the current user will be used. Should only be used by admins or when called by the server. server-only. Eg: "user-id" |
+| `logo` | no | string,null | The logo of the organization |
+| `metadata` | no | object | The metadata of the organization |
+| `keepCurrentActiveOrganization` | no | boolean | Whether to keep the current active organization active after creating a new one. Eg: true |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, name: string, slug: string, logo: string, createdAt: string, metadata: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/create" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"name":"string","slug":"string"}'
+```
+### POST `/api/auth/organization/create-role`
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `organizationId` | no | string |  |
+| `role` | yes | string | The name of the role to create |
+| `permission` | yes | object | The permission to assign to the role |
+| `additionalFields` | no |  |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/create-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"role":"string","permission":"string"}'
+```
+### POST `/api/auth/organization/delete`
+
+Delete an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `organizationId` | yes | string | The organization id to delete |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/delete" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"organizationId":"string"}'
+```
+### POST `/api/auth/organization/delete-role`
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/delete-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-active-member`
+
+Get the member details of the active organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, userId: string, organizationId: string, role: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-active-member" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-active-member-role`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `userId` | query | no | string | The user ID to get the role for. If not provided, will default to the current user's |
+| `organizationId` | query | no | string | The organization ID to list members for. If not provided, will default to the user's active organization. Eg: "organization-id" |
+| `organizationSlug` | query | no | string | The organization slug to list members for. If not provided, will default to the user's active organization. Eg: "organization-slug" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-active-member-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-full-organization`
+
+Get the full organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `organizationId` | query | no | string | The organization id to get |
+| `organizationSlug` | query | no | string | The organization slug to get |
+| `membersLimit` | query | no | number \| string | The limit of members to get. By default, it uses the membershipLimit option. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, name: string, slug: string, logo: string, createdAt: string, metadata: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-full-organization" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-invitation`
+
+Get an invitation by ID
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `id` | query | no | string | The ID of the invitation to get |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, email: string, role: string, organizationId: string, inviterId: string, status: string, expiresAt: string, organizationName: string, organizationSlug: string, inviterEmail: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-invitation" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-organization`
+
+Get the organization metadata
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `organizationId` | query | no | string | The organization id to get |
+| `organizationSlug` | query | no | string | The organization slug to get |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, name: string, slug: string, logo: string, createdAt: string, metadata: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-organization" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/get-role`
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/get-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/organization/has-permission`
+
+Check if the user has permission
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `permission` | no | object | The permission to check |
+| `permissions` | yes | object | The permission to check |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | error: string, success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/has-permission" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"permissions":"string"}'
+```
+### POST `/api/auth/organization/invite-member`
+
+Create an invitation to an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `email` | yes | string | The email address of the user to invite |
+| `role` | yes | string \| string[] | The role(s) to assign to the user. It can be `admin`, `member`, owner. Eg: "member" |
+| `organizationId` | no | string | The organization ID to invite the user to |
+| `resend` | no | boolean | Resend the invitation email, if the user is already invited. Eg: true |
+| `teamId` | no | string \| string[] |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, email: string, role: string, organizationId: string, inviterId: string, status: string, expiresAt: string, createdAt: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/invite-member" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"email":"string","role":"string"}'
+```
+### POST `/api/auth/organization/leave`
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `organizationId` | yes | string | The organization Id for the member to leave. Eg: "organization-id" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/leave" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"organizationId":"string"}'
+```
+### GET `/api/auth/organization/list`
+
+List all organizations
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/list" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/list-invitations`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `organizationId` | query | no | string | The ID of the organization to list invitations for |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/list-invitations" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/list-members`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `limit` | query | no | string \| number |  |
+| `offset` | query | no | string \| number |  |
+| `sortBy` | query | no | string | The field to sort by |
+| `sortDirection` | query | no | "asc" \| "desc" | The direction to sort by |
+| `filterField` | query | no | string | The field to filter by |
+| `filterValue` | query | no | string \| number \| boolean \| string[] \| number[] |  |
+| `filterOperator` | query | no | "eq" \| "ne" \| "lt" \| "lte" \| "gt" \| "gte" \| "in" \| "not_in" \| "contains" \| "starts_with" \| "ends_with" | The operator to use for the filter |
+| `organizationId` | query | no | string | The organization ID to list members for. If not provided, will default to the user's active organization. Eg: "organization-id" |
+| `organizationSlug` | query | no | string | The organization slug to list members for. If not provided, will default to the user's active organization. Eg: "organization-slug" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/list-members" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/list-roles`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `organizationId` | query | no | string |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/list-roles" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/organization/list-user-invitations`
+
+List all invitations a user has received
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `email` | query | no | string | The email of the user to list invitations for. This only works for server side API calls. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/organization/list-user-invitations" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/organization/reject-invitation`
+
+Reject an invitation to an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `invitationId` | yes | string | The ID of the invitation to reject |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | invitation: object, member: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/reject-invitation" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"invitationId":"string"}'
+```
+### POST `/api/auth/organization/remove-member`
+
+Remove a member from an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `memberIdOrEmail` | yes | string | The ID or email of the member to remove |
+| `organizationId` | no | string | The ID of the organization to remove the member from. If not provided, the active organization will be used. Eg: "org-id" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | member: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/remove-member" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"memberIdOrEmail":"string"}'
+```
+### POST `/api/auth/organization/set-active`
+
+Set the active organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `organizationId` | no | string,null | The organization id to set as active. It can be null to unset the active organization. Eg: "org-id" |
+| `organizationSlug` | no | string | The organization slug to set as active. It can be null to unset the active organization if organizationId is not provided. Eg: "org-slug" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, name: string, slug: string, logo: string, createdAt: string, metadata: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/set-active" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/organization/update`
+
+Update an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `data` | yes | name: string, slug: string, logo: string,null, metadata: object |  |
+| `organizationId` | no | string | The organization ID. Eg: "org-id" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | id: string, name: string, slug: string, logo: string, createdAt: string, metadata: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/update" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"data":"string"}'
+```
+### POST `/api/auth/organization/update-member-role`
+
+Update the role of a member in an organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `role` | yes | string \| string[] | The new role to be applied. This can be a string or array of strings representing the roles. Eg: ["admin", "sale"] |
+| `memberId` | yes | string | The member id to apply the role update to. Eg: "member-id" |
+| `organizationId` | no | string | An optional organization ID which the member is a part of to apply the role update. If not provided, you must provide session headers to get the active organization. Eg: "organization-id" |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | member: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/update-member-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"role":"string","memberId":"string"}'
+```
+### POST `/api/auth/organization/update-role`
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/organization/update-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```

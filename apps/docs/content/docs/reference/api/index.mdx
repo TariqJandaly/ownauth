@@ -1,0 +1,42 @@
+---
+title: HTTP API
+description: Every route this instance serves, generated from its OpenAPI document.
+---
+
+The machine-readable document is at `/api/openapi.json`. It describes the plugins this instance actually
+has enabled, so it differs from a default deployment when you turn features off.
+
+Each page below is generated from that document: parameters, body, responses and a runnable example for
+every operation.
+
+| Group | What it covers |
+|---|---|
+| [Authentication](/docs/reference/api/authentication) | sign up, sign in, sessions, email and password changes, account deletion |
+| [Two factor and passkeys](/docs/reference/api/two-factor) | TOTP enrolment, backup codes, WebAuthn credentials |
+| [Organizations](/docs/reference/api/organizations) | create, invite, accept, members, roles, permissions |
+| [Admin](/docs/reference/api/admin) | list users, ban, impersonate, revoke sessions, set roles |
+| [API keys](/docs/reference/api/api-keys) | issue, list and revoke stored keys |
+| [Tokens and JWKS](/docs/reference/api/jwks) | mint a JWT, and the public keys other services verify it with |
+
+## Two ways in
+
+**From the browser.** The components use the session cookie, same origin. The server checks `Origin`
+against `TRUSTED_ORIGINS` and refuses anything else with `403 INVALID_ORIGIN`.
+
+**From your backend.** Call `POST /api/auth/token` with a session, then send
+`Authorization: Bearer <token>` to other services. Those services fetch `/api/auth/jwks` once, cache it,
+and verify locally: no round trip per request.
+
+## Errors
+
+Every failure returns JSON with a stable `code`. The ones worth handling explicitly:
+
+| Code | Meaning |
+|---|---|
+| `INVALID_EMAIL_OR_PASSWORD` | wrong credentials, deliberately not distinguished from an unknown account |
+| `INVALID_ORIGIN` | the `Origin` header is not in `TRUSTED_ORIGINS` |
+| `YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION` | the caller's role lacks `member:invite` |
+| `EMAIL_NOT_VERIFIED` | verification is required and the account is unverified |
+| `SESSION_EXPIRED` | the session expired, or was revoked by an administrator |
+
+The screens map these through `describeAuthError`, so the user sees a sentence rather than a code.

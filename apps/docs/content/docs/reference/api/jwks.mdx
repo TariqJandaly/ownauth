@@ -1,0 +1,107 @@
+---
+title: Tokens and JWKS
+description: 4 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### POST `/api/auth/get-access-token`
+
+Get a valid access token, doing a refresh if needed
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | A Valid access token | tokenType: string, idToken: string, accessToken: string, accessTokenExpiresAt: string |
+| `400` | Invalid refresh token or provider configuration |  |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/get-access-token" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/jwks`
+
+Get the JSON Web Key Set
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | JSON Web Key Set retrieved successfully | keys: object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/jwks" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/refresh-token`
+
+Refresh the access token using a refresh token
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Access token refreshed successfully | tokenType: string, idToken: string, accessToken: string, refreshToken: string, accessTokenExpiresAt: string, refreshTokenExpiresAt: string |
+| `400` | Invalid refresh token or provider configuration |  |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/refresh-token" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/token`
+
+Get a JWT token
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | token: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/token" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```

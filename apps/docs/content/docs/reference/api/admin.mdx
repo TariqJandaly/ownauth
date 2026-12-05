@@ -1,0 +1,471 @@
+---
+title: Admin
+description: 15 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### POST `/api/auth/admin/ban-user`
+
+Ban a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+| `banReason` | no | string | The reason for the ban |
+| `banExpiresIn` | no | number | The number of seconds until the ban expires |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User banned | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/ban-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### POST `/api/auth/admin/create-user`
+
+Create a new user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `email` | yes | string | The email of the user |
+| `password` | no | string |  |
+| `name` | yes | string | The name of the user |
+| `role` | no | string \| string[] |  |
+| `data` | no | object |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User created | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/create-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"email":"string","name":"string"}'
+```
+### GET `/api/auth/admin/get-user`
+
+Get an existing user
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `id` | query | no | string | The id of the User |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/admin/get-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/admin/has-permission`
+
+Check if the user has permission
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `permissions` | yes | object | The permission to check |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | error: string, success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/has-permission" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"permissions":"string"}'
+```
+### POST `/api/auth/admin/impersonate-user`
+
+Impersonate a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Impersonation session created | session: object, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/impersonate-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### POST `/api/auth/admin/list-user-sessions`
+
+List user sessions
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | List of user sessions | sessions: object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/list-user-sessions" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### GET `/api/auth/admin/list-users`
+
+List users
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `searchValue` | query | no | string |  |
+| `searchField` | query | no | "email" \| "name" | The field to search in, defaults to email. Can be `email` or `name`. Eg: "name" |
+| `searchOperator` | query | no | "contains" \| "starts_with" \| "ends_with" | The operator to use for the search. Can be `contains`, `starts_with` or `ends_with`. Eg: "contains" |
+| `limit` | query | no | string \| number |  |
+| `offset` | query | no | string \| number |  |
+| `sortBy` | query | no | string | The field to sort by |
+| `sortDirection` | query | no | "asc" \| "desc" | The direction to sort by |
+| `filterField` | query | no | string | The field to filter by |
+| `filterValue` | query | no | string \| number \| boolean \| string[] \| number[] |  |
+| `filterOperator` | query | no | "eq" \| "ne" \| "lt" \| "lte" \| "gt" \| "gte" \| "in" \| "not_in" \| "contains" \| "starts_with" \| "ends_with" | The operator to use for the filter |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | List of users | users: object[], total: number, limit: number, offset: number |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/admin/list-users" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/admin/remove-user`
+
+Delete a user and all their sessions and accounts. Cannot be undone.
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User removed | success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/remove-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### POST `/api/auth/admin/revoke-user-session`
+
+Revoke a user session
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `sessionToken` | yes | string | The session token |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Session revoked | success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/revoke-user-session" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"sessionToken":"string"}'
+```
+### POST `/api/auth/admin/revoke-user-sessions`
+
+Revoke all user sessions
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Sessions revoked | success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/revoke-user-sessions" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### POST `/api/auth/admin/set-role`
+
+Set the role of a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+| `role` | yes | string \| string[] | The role to set, this can be a string or an array of strings. Eg: `admin` or `[admin, user]` |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User role updated | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/set-role" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string","role":"string"}'
+```
+### POST `/api/auth/admin/set-user-password`
+
+Set a user's password
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `newPassword` | yes | string | The new password |
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Password set | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/set-user-password" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"newPassword":"string","userId":"string"}'
+```
+### POST `/api/auth/admin/stop-impersonating`
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/stop-impersonating" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/admin/unban-user`
+
+Unban a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User unbanned | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/unban-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string"}'
+```
+### POST `/api/auth/admin/update-user`
+
+Update a user's details
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `userId` | yes | string | The user id |
+| `data` | yes | object | The user data to update |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User updated | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/admin/update-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"userId":"string","data":"string"}'
+```

@@ -1,0 +1,912 @@
+---
+title: Authentication
+description: 29 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### GET `/api/auth/account-info`
+
+Get the account info provided by the provider
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | user: object, account: object, data: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/account-info" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/callback/{id}`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `code` | query | no | string |  |
+| `error` | query | no | string |  |
+| `device_id` | query | no | string |  |
+| `error_description` | query | no | string |  |
+| `state` | query | no | string |  |
+| `user` | query | no | string |  |
+| `iss` | query | no | string |  |
+| `id` | path | yes | string |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/callback/{id}" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/callback/{id}`
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `code` | query | no | string |  |
+| `error` | query | no | string |  |
+| `device_id` | query | no | string |  |
+| `error_description` | query | no | string |  |
+| `state` | query | no | string |  |
+| `user` | query | no | string |  |
+| `iss` | query | no | string |  |
+| `id` | path | yes | string |  |
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `code` | no | string |  |
+| `error` | no | string |  |
+| `device_id` | no | string |  |
+| `error_description` | no | string |  |
+| `state` | no | string |  |
+| `user` | no | string |  |
+| `iss` | no | string |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/callback/{id}" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/change-email`
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `newEmail` | yes | string | The new email address to set must be a valid email address |
+| `callbackURL` | no | string | The URL to redirect to after email verification |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Email change request processed successfully | user: object, status: boolean, message: "Email updated" \| "Verification email sent" |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/change-email" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"newEmail":"string"}'
+```
+### POST `/api/auth/change-password`
+
+Change the password of the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `newPassword` | yes | string | The new password to set |
+| `currentPassword` | yes | string | The current password is required |
+| `revokeOtherSessions` | no | boolean | Must be a boolean value |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Password successfully changed | token: string, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/change-password" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"newPassword":"string","currentPassword":"string"}'
+```
+### POST `/api/auth/delete-user`
+
+Delete the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `callbackURL` | no | string | The callback URL to redirect to after the user is deleted |
+| `password` | no | string | The user's password. Required if session is not fresh |
+| `token` | no | string | The deletion verification token |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User deletion processed successfully | success: boolean, message: "User deleted" \| "Verification email sent" |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/delete-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/delete-user/callback`
+
+Callback to complete user deletion with verification token
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `token` | query | no | string | The token to verify the deletion request |
+| `callbackURL` | query | no | string | The URL to redirect to after deletion |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | User successfully deleted | success: boolean, message: "User deleted" |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/delete-user/callback" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/error`
+
+Displays an error page
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success |  |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/error" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/get-session`
+
+Get the current session
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `disableCookieCache` | query | no | boolean | Disable cookie cache and fetch session from database |
+| `disableRefresh` | query | no | boolean | Disable session refresh. Useful for checking session status, without updating the session |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | session: object, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/get-session" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/get-session`
+
+Get the current session
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `disableCookieCache` | query | no | boolean | Disable cookie cache and fetch session from database |
+| `disableRefresh` | query | no | boolean | Disable session refresh. Useful for checking session status, without updating the session |
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | session: object, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/get-session" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/link-social`
+
+Link a social account to the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `callbackURL` | no | string | The URL to redirect to after the user has signed in |
+| `provider` | yes | "apple" \| "atlassian" \| "cloudflare" \| "cognito" \| "discord" \| "facebook" \| "figma" \| "github" \| "microsoft" \| "google" \| "huggingface" \| "slack" \| "spotify" \| "twitch" \| "twitter" \| "dropbox" \| "kick" \| "linear" \| "linkedin" \| "gitlab" \| "tiktok" \| "reddit" \| "roblox" \| "salesforce" \| "vk" \| "zoom" \| "notion" \| "kakao" \| "naver" \| "line" \| "paybin" \| "paypal" \| "polar" \| "railway" \| "vercel" \| "wechat" \| string |  |
+| `idToken` | no | token: string, nonce: string, accessToken: string, refreshToken: string |  |
+| `requestSignUp` | no | boolean |  |
+| `scopes` | no | string[] | Additional scopes to request from the provider |
+| `errorCallbackURL` | no | string | The URL to redirect to if there is an error during the link process |
+| `disableRedirect` | no | boolean | Disable automatic redirection to the provider. Useful for handling the redirection yourself |
+| `loginHint` | no | string | The login hint to use for the authorization code request |
+| `additionalParams` | no | object | Extra query parameters to append to the provider authorization URL (e.g. Cognito identity_provider, Google hd). |
+| `additionalData` | no | object |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | url: string, redirect: boolean, status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/link-social" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"provider":"string"}'
+```
+### GET `/api/auth/list-accounts`
+
+List all accounts linked to the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/list-accounts" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/list-sessions`
+
+List all active sessions for the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | object[] |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/list-sessions" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/request-password-reset`
+
+Send a password reset email to the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `email` | yes | string | The email address of the user to send a password reset email to |
+| `redirectTo` | no | string | The URL to redirect the user to reset their password. If the token isn't valid or expired, it'll be redirected with a query parameter `?error=INVALID_TOKEN`. If the token is valid, it'll be redirected with a query parameter `?token=VALID_TOKEN |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean, message: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/request-password-reset" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"email":"string"}'
+```
+### POST `/api/auth/reset-password`
+
+Reset the password for a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `token` | query | no | string |  |
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `newPassword` | yes | string | The new password to set |
+| `token` | no | string | The token to reset the password |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/reset-password" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"newPassword":"string"}'
+```
+### GET `/api/auth/reset-password/{token}`
+
+Redirects the user to the callback URL with the token
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `token` | path | yes | string | The token to reset the password |
+| `callbackURL` | query | yes | string | The URL to redirect the user to reset their password |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | token: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/reset-password/{token}" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/revoke-other-sessions`
+
+Revoke all other sessions for the user except the current one
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/revoke-other-sessions" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/revoke-session`
+
+Revoke a single session
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `token` | yes | string | The token to revoke |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/revoke-session" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"token":"string"}'
+```
+### POST `/api/auth/revoke-sessions`
+
+Revoke all sessions for the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/revoke-sessions" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/send-verification-email`
+
+Send a verification email to the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `email` | yes | string | The email to send the verification email to |
+| `callbackURL` | no | string | The URL to use for email verification callback |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/send-verification-email" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"email":"string"}'
+```
+### POST `/api/auth/sign-in/email`
+
+Sign in with email and password
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `email` | yes | string | Email of the user |
+| `password` | yes | string | Password of the user |
+| `callbackURL` | no | string | Callback URL to use as a redirect for email verification |
+| `rememberMe` | no | boolean | If this is false, the session will not be remembered. Default is `true`. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success - Returns either session details or redirect URL | redirect: false, token: string, url: string, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/sign-in/email" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"email":"string","password":"string"}'
+```
+### POST `/api/auth/sign-in/social`
+
+Sign in with a social provider
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `callbackURL` | no | string | Callback URL to redirect to after the user has signed in |
+| `newUserCallbackURL` | no | string |  |
+| `errorCallbackURL` | no | string | Callback URL to redirect to if an error happens |
+| `provider` | yes | "apple" \| "atlassian" \| "cloudflare" \| "cognito" \| "discord" \| "facebook" \| "figma" \| "github" \| "microsoft" \| "google" \| "huggingface" \| "slack" \| "spotify" \| "twitch" \| "twitter" \| "dropbox" \| "kick" \| "linear" \| "linkedin" \| "gitlab" \| "tiktok" \| "reddit" \| "roblox" \| "salesforce" \| "vk" \| "zoom" \| "notion" \| "kakao" \| "naver" \| "line" \| "paybin" \| "paypal" \| "polar" \| "railway" \| "vercel" \| "wechat" \| string |  |
+| `disableRedirect` | no | boolean | Disable automatic redirection to the provider. Useful for handling the redirection yourself |
+| `idToken` | no | token: string, nonce: string, accessToken: string, refreshToken: string, expiresAt: number, user: object |  |
+| `scopes` | no | string[] | Array of scopes to request from the provider. This will override the default scopes passed. |
+| `requestSignUp` | no | boolean | Explicitly request sign-up. Useful when disableImplicitSignUp is true for this provider |
+| `loginHint` | no | string | The login hint to use for the authorization code request |
+| `additionalParams` | no | object | Extra query parameters to append to the provider authorization URL (e.g. Cognito identity_provider, Google hd). |
+| `additionalData` | no | object |  |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success - Returns session details (idToken branch) or an authorize URL (redirect branch) | token: string, user: object, url: string, redirect: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/sign-in/social" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"provider":"string"}'
+```
+### POST `/api/auth/sign-out`
+
+Sign out the current user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `callbackURL` | no | string | The URL to redirect to after provider logout |
+| `disableRedirect` | no | boolean | Return the provider logout URL without redirecting |
+| `state` | no | string | State to pass to the provider logout endpoint |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | success: boolean, url: string, redirect: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/sign-out" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/sign-up/email`
+
+Sign up a user using email and password
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `name` | yes | string | The name of the user |
+| `email` | yes | string | The email of the user |
+| `password` | yes | string | The password of the user |
+| `image` | no | string | The profile image URL of the user |
+| `callbackURL` | no | string | The URL to use for email verification callback |
+| `rememberMe` | no | boolean | If this is false, the session will not be remembered. Default is `true`. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Successfully created user | token: string, user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `422` | Unprocessable Entity. User already exists or failed to create user. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/sign-up/email" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"name":"string","email":"string","password":"string"}'
+```
+### POST `/api/auth/unlink-account`
+
+Unlink an account
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `accountId` | yes | string | The Better Auth account ID to unlink |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/unlink-account" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"accountId":"string"}'
+```
+### POST `/api/auth/update-session`
+
+Update the current session
+
+Session cookie required. A bearer token is also accepted.
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | session: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/update-session" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/update-user`
+
+Update the current user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `name` | no | string | The name of the user |
+| `image` | no | string | The image of the user |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | user: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/update-user" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/verify-email`
+
+Verify the email of the user
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `token` | query | yes | string | The token to verify the email |
+| `callbackURL` | query | no | string | The URL to redirect to after email verification |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | user: object, status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/verify-email" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/verify-password`
+
+Verify the current user's password
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `password` | yes | string | The password to verify |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | Success | status: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/verify-password" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"password":"string"}'
+```

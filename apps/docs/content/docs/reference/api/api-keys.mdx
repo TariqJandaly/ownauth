@@ -1,0 +1,194 @@
+---
+title: API keys
+description: 5 operations, generated from the OpenAPI document this instance publishes.
+---
+
+Every route below is served by this instance under `/api/auth`. The document is at `/api/openapi.json`.
+
+<Callout type="info">
+
+Requests are same-origin by default: the browser sends the session cookie and the server checks `Origin`
+against `TRUSTED_ORIGINS`. Server-to-server calls use a bearer token from `POST /api/auth/token` and must
+send an explicit `Origin` header.
+
+</Callout>
+
+### POST `/api/auth/api-key/create`
+
+Create a new API key for a user
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `configId` | no | string | The configuration ID to use for the API key. If not provided, the default configuration will be used. |
+| `name` | no | string | Name of the Api Key |
+| `expiresIn` | no | number,null | Expiration time of the Api Key in seconds |
+| `prefix` | no | string | Prefix of the Api Key |
+| `remaining` | no | number,null | Remaining number of requests. Server side only |
+| `metadata` | no | unknown |  |
+| `refillAmount` | no | number | Amount to refill the remaining count of the Api Key. server-only. Eg: 100 |
+| `refillInterval` | no | number | Interval to refill the Api Key in milliseconds. server-only. Eg: 1000 |
+| `rateLimitTimeWindow` | no | number | The duration in milliseconds where each request is counted. Once the `maxRequests` is reached, the request will be rejected until the `timeWindow` has passed, at which point the `timeWindow` will be reset. server-only. Eg: 1000 |
+| `rateLimitMax` | no | number | Maximum amount of requests allowed within a window. Once the `maxRequests` is reached, the request will be rejected until the `timeWindow` has passed, at which point the `timeWindow` will be reset. server-only. Eg: 100 |
+| `rateLimitEnabled` | no | boolean | Whether the key has rate limiting enabled. server-only. Eg: true |
+| `permissions` | no | object | Permissions of the Api Key. |
+| `userId` | no | string | User Id of the user that the Api Key belongs to. server-only. Eg: "user-id" |
+| `organizationId` | no | string | Organization Id of the organization that the Api Key belongs to. Eg: 'org-id' |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | API key created successfully | id: string, createdAt: string, updatedAt: string, name: string, prefix: string, start: string, key: string, enabled: boolean, expiresAt: string, referenceId: string, lastRefillAt: string, lastRequest: string, metadata: object, rateLimitMax: number, rateLimitTimeWindow: number, remaining: number, refillAmount: number, refillInterval: number, rateLimitEnabled: boolean, requestCount: number, permissions: object |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/api-key/create" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/api-key/delete`
+
+Delete an existing API key
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `keyId` | yes | string | The id of the API key to delete |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | API key deleted successfully | success: boolean |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/api-key/delete" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"keyId":"string"}'
+```
+### GET `/api/auth/api-key/get`
+
+Retrieve an existing API key by ID
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `configId` | query | no | string | The configuration ID to use for the API key lookup. If not provided, the default configuration will be used. |
+| `id` | query | no | string | The id of the Api Key |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | API key retrieved successfully | id: string, name: string, start: string, prefix: string, userId: string, refillInterval: number, refillAmount: number, lastRefillAt: string, enabled: boolean, rateLimitEnabled: boolean, rateLimitTimeWindow: number, rateLimitMax: number, requestCount: number, remaining: number, lastRequest: string, expiresAt: string, createdAt: string, updatedAt: string, metadata: object, permissions: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/api-key/get" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### GET `/api/auth/api-key/list`
+
+List all API keys for the authenticated user or for a specific organization
+
+Session cookie required. A bearer token is also accepted.
+
+**Parameters**
+
+| Name | In | Required | Type | Notes |
+|---|---|---|---|---|
+| `configId` | query | no | string | Filter by configuration ID. If not provided, returns keys from all configurations. |
+| `organizationId` | query | no | string | Organization ID to list keys for. If provided, returns organization-owned keys. If not provided, returns user-owned keys. |
+| `limit` | query | no | number | The number of API keys to return |
+| `offset` | query | no | number | The offset to start from |
+| `sortBy` | query | no | string | The field to sort by (e.g., createdAt, name, expiresAt) |
+| `sortDirection` | query | no | "asc" \| "desc" | The direction to sort by |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | API keys retrieved successfully | apiKeys: object[], total: number, limit: number, offset: number |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X GET "https://auth.example.com/api/auth/api-key/list" \
+	-H "content-type: application/json" \
+	-b cookies.txt
+```
+### POST `/api/auth/api-key/update`
+
+Update an existing API key by ID
+
+Session cookie required. A bearer token is also accepted.
+
+**Body**
+
+| Field | Required | Type | Notes |
+|---|---|---|---|
+| `configId` | no | string | The configuration ID to use for the API key lookup. If not provided, the default configuration will be used. |
+| `keyId` | yes | string | The id of the Api Key |
+| `userId` | no | string | The id of the user which the api key belongs to. server-only. Eg: "some-user-id" |
+| `name` | no | string | The name of the key |
+| `enabled` | no | boolean | Whether the Api Key is enabled or not |
+| `remaining` | no | number | The number of remaining requests |
+| `refillAmount` | no | number | The refill amount |
+| `refillInterval` | no | number | The refill interval |
+| `metadata` | no | unknown |  |
+| `expiresIn` | no | number,null | Expiration time of the Api Key in seconds |
+| `rateLimitEnabled` | no | boolean | Whether the key has rate limiting enabled. |
+| `rateLimitTimeWindow` | no | number | The duration in milliseconds where each request is counted. server-only. Eg: 1000 |
+| `rateLimitMax` | no | number | Maximum amount of requests allowed within a window. Once the `maxRequests` is reached, the request will be rejected until the `timeWindow` has passed, at which point the `timeWindow` will be reset. server-only. Eg: 100 |
+| `permissions` | no | object,null | Update the permissions on the API Key. server-only. |
+
+**Responses**
+
+| Status | Meaning | Returns |
+|---|---|---|
+| `200` | API key updated successfully | id: string, name: string, start: string, prefix: string, userId: string, refillInterval: number, refillAmount: number, lastRefillAt: string, enabled: boolean, rateLimitEnabled: boolean, rateLimitTimeWindow: number, rateLimitMax: number, requestCount: number, remaining: number, lastRequest: string, expiresAt: string, createdAt: string, updatedAt: string, metadata: object, permissions: string |
+| `400` | Bad Request. Usually due to missing parameters, or invalid parameters. | message: string |
+| `401` | Unauthorized. Due to missing or invalid authentication. | message: string |
+| `403` | Forbidden. You do not have permission to access this resource or to perform this action. | message: string |
+| `404` | Not Found. The requested resource was not found. | message: string |
+| `429` | Too Many Requests. You have exceeded the rate limit. Try again later. | message: string |
+| `500` | Internal Server Error. This is a problem with the server that you cannot fix. | message: string |
+
+```bash
+curl -X POST "https://auth.example.com/api/auth/api-key/update" \
+	-H "content-type: application/json" \
+	-b cookies.txt \
+	-d '{"keyId":"string"}'
+```
