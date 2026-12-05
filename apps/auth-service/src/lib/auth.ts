@@ -4,8 +4,11 @@ import {
 	deriveCookieConfig,
 } from "@ownauth/core";
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
 import { getConfig, trustedOrigins } from "./config";
 import { getPool } from "./db";
+import { mapAuthEvent } from "./webhook-events";
+import { emit } from "./webhooks";
 import { sendMail } from "./mail";
 import { cookiesPlugin, pluginFactories } from "./plugins";
 import { state } from "./state";
@@ -71,6 +74,19 @@ export function createAuth(): AuthInstance {
 		socialProviders: config.auth.social,
 		advanced: { crossSubDomainCookies: cookies.crossSubDomainCookies },
 		plugins: built.plugins,
+		hooks: {
+			after: createAuthMiddleware(async (ctx) => {
+				// webhooks observe successful calls; a failed request is the caller's problem
+				const response = ctx.context.returned as Record<string, unknown> | undefined;
+				if (response && typeof response === "object" && "error" in response) return;
+				const mapped = mapAuthEvent(
+					ctx.path ?? "",
+					ctx.body as Record<string, unknown> | undefined,
+					response,
+				);
+				if (mapped) await emit(mapped.event, mapped.data);
+			}),
+		},
 	} as unknown as AuthOptions;
 
 	return betterAuth(options);

@@ -57,6 +57,39 @@ async function applyOpsSchema(client: PoolClient): Promise<void> {
  */
 const OPS_MIGRATIONS: Array<{ id: string; sql: string }> = [
 	{
+		id: "0003_webhooks",
+		sql: `
+      CREATE TABLE IF NOT EXISTS ${OPS_SCHEMA}.webhook_endpoint (
+        id text PRIMARY KEY,
+        url text NOT NULL,
+        secret text NOT NULL,
+        events text[] NOT NULL DEFAULT '{}',
+        description text,
+        active boolean NOT NULL DEFAULT true,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        last_status integer,
+        last_attempt_at timestamptz
+      );
+      CREATE TABLE IF NOT EXISTS ${OPS_SCHEMA}.webhook_delivery (
+        id bigserial PRIMARY KEY,
+        endpoint_id text NOT NULL REFERENCES ${OPS_SCHEMA}.webhook_endpoint(id) ON DELETE CASCADE,
+        event text NOT NULL,
+        payload jsonb NOT NULL,
+        status text NOT NULL DEFAULT 'pending',
+        attempts integer NOT NULL DEFAULT 0,
+        response_status integer,
+        error text,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        next_attempt_at timestamptz NOT NULL DEFAULT now(),
+        delivered_at timestamptz
+      );
+      CREATE INDEX IF NOT EXISTS webhook_delivery_due_idx
+        ON ${OPS_SCHEMA}.webhook_delivery (status, next_attempt_at);
+      CREATE INDEX IF NOT EXISTS webhook_delivery_created_idx
+        ON ${OPS_SCHEMA}.webhook_delivery (created_at DESC);
+    `,
+	},
+	{
 		id: "0002_audit_event_created_at_idx",
 		sql: `CREATE INDEX IF NOT EXISTS audit_event_created_at_idx ON ${OPS_SCHEMA}.audit_event (created_at DESC)`,
 	},

@@ -31,6 +31,16 @@ import {
 	saveSettings,
 } from "@/lib/settings";
 import { trustReport } from "@/lib/trust";
+import {
+	WEBHOOK_EVENTS,
+	createEndpoint,
+	deleteEndpoint,
+	listDeliveries,
+	listEndpoints,
+	replayDelivery,
+	sendTestEvent,
+	setEndpointActive,
+} from "@/lib/webhooks";
 
 function json(body: unknown, status = 200): Response {
 	return Response.json(body, {
@@ -68,6 +78,13 @@ export const Route = createFileRoute("/api/admin/$")({
 
 				try {
 					if (parts.length === 0) return json(await consoleOverview());
+					if (parts[0] === "webhooks" && parts.length === 1) {
+						return json({
+							endpoints: await listEndpoints(),
+							deliveries: await listDeliveries(100),
+							events: WEBHOOK_EVENTS,
+						});
+					}
 					if (parts[0] === "events")
 						return json(await listAudit({ limit: 200 }));
 					if (parts[0] === "trust") return json(await trustReport());
@@ -158,6 +175,71 @@ export const Route = createFileRoute("/api/admin/$")({
 							affected += 1;
 						}
 						return json({ ok: true, affected });
+					}
+
+					if (scope === "webhooks" && !id) {
+						const body = await readJson<{
+							url?: string;
+							events?: string[];
+							description?: string;
+						}>(request);
+						try {
+							const endpoint = await createEndpoint({
+								url: body.url ?? "",
+								events: body.events ?? [],
+								description: body.description,
+							});
+							await recordAudit({
+								actor,
+								action: "webhook.create",
+								targetType: "webhook",
+								targetId: endpoint.id,
+								metadata: { url: endpoint.url, events: endpoint.events },
+								ok: true,
+							});
+							return json(endpoint, 201);
+						} catch (error) {
+							return json(
+								{ error: error instanceof Error ? error.message : "invalid endpoint" },
+								400,
+							);
+						}
+					}
+
+					if (scope === "webhooks" && id && action === "test") {
+						const sent = await sendTestEvent(id);
+						return sent ? json({ ok: true }) : json({ error: "endpoint not found" }, 404);
+					}
+
+					if (scope === "webhooks" && id && (action === "enable" || action === "disable")) {
+						const changed = await setEndpointActive(id, action === "enable");
+						if (!changed) return json({ error: "endpoint not found" }, 404);
+						await recordAudit({
+							actor,
+							action: `webhook.${action}`,
+							targetType: "webhook",
+							targetId: id,
+							ok: true,
+						});
+						return json({ ok: true });
+					}
+
+					if (scope === "webhooks" && id && action === "delete") {
+						const removed = await deleteEndpoint(id);
+						if (!removed) return json({ error: "endpoint not found" }, 404);
+						await recordAudit({
+							actor,
+							action: "webhook.delete",
+							targetType: "webhook",
+							targetId: id,
+							ok: true,
+						});
+						return json({ ok: true });
+					}
+
+					if (scope === "deliveries" && id && action === "replay") {
+						const replayed = await replayDelivery(id);
+						return replayed ? json({ ok: true }) : json({ error: "delivery not found" }, 404);
 					}
 
 					if (scope === "settings" && !id) {

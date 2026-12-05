@@ -1,0 +1,95 @@
+---
+title: Webhooks
+description: Signed callbacks when an account, session or organization changes.
+---
+
+ownauth pushes an event to your application whenever something happens to an account, a session or an
+organization. Your backend reacts without polling the database.
+
+Endpoints are managed from the console at **/admin/webhooks**, not in the config file, because they change
+without a restart and often per environment.
+
+## Events
+
+| Event | Fires when |
+|---|---|
+| `user.created` | someone signs up |
+| `user.deleted` | an account is removed by an administrator |
+| `user.banned` | an account is banned |
+| `user.unbanned` | a ban is lifted |
+| `user.password_changed` | a password is changed |
+| `session.revoked` | one session is revoked |
+| `session.revoked_all` | every other session is revoked |
+| `organization.created` | an organization is created |
+| `organization.invitation_created` | an invitation is sent |
+| `organization.member_added` | an invitation is accepted |
+| `organization.member_removed` | a member is removed |
+| `organization.member_role_changed` | a member's role changes |
+
+An endpoint with no events selected receives all of them.
+
+## The request
+
+```http
+POST https://app.example.com/api/webhooks/ownauth
+content-type: application/json
+x-ownauth-event: user.created
+x-ownauth-delivery: 42
+x-ownauth-timestamp: 1796436506
+x-ownauth-signature: t=1796436506,v1=ee489843852a...
+
+{"id":"evt_9f2c...","type":"user.created","createdAt":"2026-12-05T02:08:47.412Z","data":{"userId":"usr_...","email":"nadia@acme.studio"}}
+```
+
+Answer 2xx within ten seconds. Anything else is a failure and enters the retry schedule.
+
+## Verifying the signature
+
+The signature is HMAC-SHA256 over `timestamp.body`, keyed with the endpoint secret shown once when you
+create it, in the header `ownauth-signature: t=<unix>,v1=<hex>`.
+
+```ts
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verify(rawBody: string, header: string, secret: string): boolean {
+	const parts = Object.fromEntries(header.split(",").map((part) => part.split("=")));
+	const expected = createHmac("sha256", secret)
+		.update(`${parts.t}.${rawBody}`)
+		.digest("hex");
+
+	const a = Buffer.from(expected);
+	const b = Buffer.from(parts.v1 ?? "");
+	if (a.length !== b.length) return false;
+	return timingSafeEqual(a, b) && Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;
+}
+```
+
+Two rules that matter: verify against the **raw body** before parsing it, and reject timestamps older than
+five minutes so a captured request cannot be replayed.
+
+## Retries
+
+| Attempt | Delay before it |
+|---|---|
+| 1 | immediately |
+| 2 | 1 minute |
+| 3 | 5 minutes |
+| 4 | 30 minutes |
+| 5 | 2 hours |
+| 6 | 6 hours |
+
+After the sixth failure the delivery is marked `failed` and stays in the log. Replay it from the console
+once your endpoint is fixed. Deliveries are idempotent targets: use `id` from the payload, not a counter,
+to deduplicate.
+
+## What the console shows
+
+Each endpoint row reports the last response status. The delivery table lists the event, the endpoint, the
+status, the number of attempts and the response code, with a **Replay** button per row and **Send test** per
+endpoint. Every create, enable, disable and delete is written to the audit log.
+
+## What a webhook is not
+
+It is not a guarantee of exactly-once delivery, and it is not a substitute for reading the database. If
+your application must be certain about the current state, call the API. Webhooks tell you that something
+changed, which is usually enough to know what to re-read.

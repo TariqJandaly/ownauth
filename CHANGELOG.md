@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+Webhooks. The service can now tell your application that something happened.
+
+- 12 events across accounts, sessions and organizations, delivered as signed POSTs with HMAC-SHA256.
+- Endpoints are managed from the console at `/admin/webhooks`: create, enable, disable, delete, send a
+  test event, and replay a failed delivery.
+- Retries with backoff over six attempts (1m, 5m, 30m, 2h, 6h), then the delivery is marked failed and
+  stays in the log.
+- Every endpoint change is written to the audit log.
+- New ops migration `0003_webhooks` adds `ownauth.webhook_endpoint` and `ownauth.webhook_delivery`.
+- Docs: a reference page with the event table, the payload, signature verification for Node and the retry
+  schedule.
+
 ## 0.2.0
 
 Breaking, but only for two items nobody should have been using as auth components.

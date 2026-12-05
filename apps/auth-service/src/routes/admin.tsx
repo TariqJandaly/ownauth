@@ -43,6 +43,7 @@ const NAV: Array<{
 			{ to: "/admin/settings", label: "Settings" },
 			{ to: "/admin/configuration", label: "Configuration" },
 			{ to: "/admin/api-keys", label: "API keys" },
+			{ to: "/admin/webhooks", label: "Webhooks" },
 			{ to: "/admin/trust", label: "Security" },
 		],
 	},

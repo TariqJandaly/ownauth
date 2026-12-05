@@ -1,5 +1,6 @@
 import { getAuth } from "./auth";
 import { type MigrationReport, migrate } from "./migrations";
+import { startWebhookWorker } from "./webhooks";
 import { state } from "./state";
 
 type Ready = Promise<{ report: MigrationReport }>;
@@ -17,6 +18,7 @@ export function ensureReady(): Ready {
 
 	const started = (async () => {
 		const report = await migrate();
+	startWebhookWorker();
 		getAuth();
 		return { report };
 	})().catch((error) => {
