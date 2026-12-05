@@ -25,8 +25,8 @@ OWNAUTH_VERSION=0.6.1 docker compose -f compose.yml -f compose.image.yml up -d
 `OWNAUTH_VERSION` pins a release; leave the override file out and Compose builds from the source you
 checked out instead.
 
-If the pull is refused, run `docker login ghcr.io` once: a container package can be private even when its
-repository is public, and the package's own settings decide.
+No registry login and no account: the image is public. This exact sequence was run from a clean machine
+with an empty Docker config and produced a healthy instance.
 
 ## Path B: build from source
 

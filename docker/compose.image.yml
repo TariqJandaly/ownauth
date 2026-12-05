@@ -2,13 +2,13 @@
 #
 #   docker compose -f compose.yml -f compose.image.yml up -d
 #
-# While the repository is private the package inherits that visibility, so
-# `docker login ghcr.io` first. Set OWNAUTH_VERSION to pin a release.
+# The image is public, so no registry login is needed. Set OWNAUTH_VERSION to
+# pin a release.
 services:
   auth:
-    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.1.1}
+    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.1}
     build: !reset null
 
   auth-schema:
-    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.1.1}
+    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.1}
     build: !reset null
