@@ -1,22 +1,10 @@
-import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
+import { nextDelivery, signPayload } from "@ownauth/core";
 import { getPool } from "@/lib/db";
 
-export const WEBHOOK_EVENTS = [
-	"user.created",
-	"user.deleted",
-	"user.banned",
-	"user.unbanned",
-	"user.password_changed",
-	"session.revoked",
-	"session.revoked_all",
-	"organization.created",
-	"organization.invitation_created",
-	"organization.member_added",
-	"organization.member_removed",
-	"organization.member_role_changed",
-] as const;
+export { WEBHOOK_EVENTS } from "@ownauth/core";
 
-export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number] | (string & {});
+export type WebhookEvent = string;
 
 export interface WebhookEndpoint {
 	id: string;
@@ -44,9 +32,6 @@ export interface WebhookDelivery {
 	delivered_at: string | null;
 }
 
-/** Retry schedule, in seconds. Anything after the last entry is a permanent failure. */
-const BACKOFF = [60, 300, 1800, 7200, 21600];
-const MAX_ATTEMPTS = BACKOFF.length + 1;
 const TIMEOUT_MS = 10_000;
 
 const SELECT_ENDPOINT = `SELECT id, url, secret, events, description, active, created_at, last_status, last_attempt_at
@@ -155,16 +140,6 @@ export async function emit(
 	}
 }
 
-export function signPayload(
-	secret: string,
-	timestamp: number,
-	body: string,
-): string {
-	return createHmac("sha256", secret)
-		.update(`${timestamp}.${body}`)
-		.digest("hex");
-}
-
 async function attempt(delivery: {
 	id: string;
 	endpoint_id: string;
@@ -221,8 +196,7 @@ async function attempt(delivery: {
 
 	const ok =
 		responseStatus !== null && responseStatus >= 200 && responseStatus < 300;
-	const delay = BACKOFF[attempts - 1];
-	const exhausted = !ok && (!delay || attempts >= MAX_ATTEMPTS);
+	const outcome = nextDelivery({ attempts, ok });
 
 	await pool.query(
 		`UPDATE ownauth.webhook_delivery
@@ -238,8 +212,8 @@ async function attempt(delivery: {
 			attempts,
 			responseStatus,
 			error ?? (ok ? null : `HTTP ${responseStatus}`),
-			ok ? "delivered" : exhausted ? "failed" : "pending",
-			new Date(Date.now() + (ok || exhausted ? 0 : (delay ?? 0) * 1000)),
+			outcome.status,
+			outcome.nextAttemptAt ?? new Date(),
 			ok ? new Date() : null,
 		],
 	);

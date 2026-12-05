@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+Test coverage for the webhook primitives, which 0.3.0 shipped without.
+
+- `signPayload`, `signatureHeader`, `verifySignature`, `RETRY_SCHEDULE` and `nextDelivery` moved to
+  `packages/core`, where the test runner lives.
+- 15 tests: a fixed signature vector computed outside this codebase, tampered body, wrong secret,
+  timestamp freshness, malformed headers, the full retry schedule, and the give-up case.
+- The service now imports those primitives instead of its own copies, so the tested code is the code
+  that sends.
+
 ## 0.3.0
 
 Webhooks. The service can now tell your application that something happened.
