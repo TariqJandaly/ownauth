@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.0
+
+The console catches up with the docs it ships.
+
+- New `/admin/metrics` page under Observe: users, sessions, organizations, pending invitations, webhook
+  endpoints and 24h deliveries, audit volume and database latency, plus the scrape snippet. It reads the
+  same snapshot as `/api/metrics`, so the console and a Prometheus scraper cannot disagree.
+- Settings gains an **Email copy** card: subject, heading and intro for the verification, reset and
+  invitation messages, with the placeholder list inline and a Preview link per message.
+  Empty fields are not written to the file, so clearing a field restores the default copy.
+- The settings read/write layer carries `email.templates` through the same YAML round-trip as everything
+  else, validated by the boot parser before the file is replaced.
+- `reference/console.mdx` rewritten against the real navigation: Metrics, Webhooks and the audit CSV
+  export were missing from the page table, and the email section is now documented.
+- Verified end to end: saving `heading: One click, {name}` and `intro: Use the button within {expires}.`
+  writes the YAML, survives a restart, and renders in the preview as "One click, ownauth" and
+  "Use the button within 60 minutes."; clearing the fields removes the block.
+
 ## 0.5.0
 
 Operating an instance: the numbers, the export, and a backup that proves itself.

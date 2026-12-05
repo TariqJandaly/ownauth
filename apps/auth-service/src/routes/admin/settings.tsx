@@ -22,6 +22,10 @@ interface Settings {
 		from: string | null;
 		host: string | null;
 		port: number | null;
+		templates: Record<
+			"verify" | "reset" | "invitation",
+			{ subject: string | null; heading: string | null; intro: string | null }
+		>;
 	};
 	organization: {
 		allowUserToCreateOrganization: boolean;
@@ -298,6 +302,84 @@ function SettingsPage() {
 							</div>
 						</>
 					) : null}
+				</CardContent>
+			</Card>
+
+			<Card>
+				<CardHeader className="pb-2">
+					<CardTitle className="text-sm">Email copy</CardTitle>
+				</CardHeader>
+				<CardContent className="space-y-4">
+					<p className="text-muted-foreground text-xs">
+						The layout, link and plain-text fallback are fixed. Leave a field
+						empty to use the default. Placeholders:{" "}
+						<code className="text-[11px]">
+							{"{name} {url} {org} {inviter} {role} {expires}"}
+						</code>
+						.
+					</p>
+					{(
+						[
+							["verify", "Verification"],
+							["reset", "Password reset"],
+							["invitation", "Invitation"],
+						] as const
+					).map(([kind, label]) => (
+						<div
+							key={kind}
+							className="space-y-2 border-border border-t pt-3 first:border-t-0 first:pt-0"
+						>
+							<div className="flex items-center justify-between gap-2">
+								<p className="font-medium text-sm">{label}</p>
+								<a
+									href={`/api/admin/email-preview?kind=${kind}`}
+									target="_blank"
+									rel="noreferrer"
+									className="text-muted-foreground text-xs underline underline-offset-4 hover:text-foreground"
+								>
+									Preview
+								</a>
+							</div>
+							<div className="grid gap-2 sm:grid-cols-3">
+								{(["subject", "heading", "intro"] as const).map((field) => (
+									<div key={field} className="flex flex-col gap-1">
+										<Label
+											htmlFor={`t-${kind}-${field}`}
+											className="text-xs capitalize"
+										>
+											{field}
+										</Label>
+										<Input
+											id={`t-${kind}-${field}`}
+											value={settings.email.templates[kind][field] ?? ""}
+											placeholder={
+												field === "intro" ? "default sentence" : "default"
+											}
+											onChange={(event) => {
+												const current = settings.email.templates[kind];
+												patch({
+													email: {
+														...settings.email,
+														templates: {
+															...settings.email.templates,
+															[kind]: {
+																...current,
+																[field]: event.target.value || null,
+															},
+														},
+													},
+												});
+											}}
+										/>
+									</div>
+								))}
+							</div>
+						</div>
+					))}
+					<p className="text-muted-foreground text-xs">
+						Preview renders the running process. Save, restart, then open it to
+						see the new copy.
+					</p>
 				</CardContent>
 			</Card>
 

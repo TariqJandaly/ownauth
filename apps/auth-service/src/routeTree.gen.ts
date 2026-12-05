@@ -18,6 +18,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminApiKeysRouteImport } from './routes/admin/api-keys'
 import { Route as AdminConfigurationRouteImport } from './routes/admin/configuration'
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
+import { Route as AdminMetricsRouteImport } from './routes/admin/metrics'
 import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
 import { Route as AdminSessionsRouteImport } from './routes/admin/sessions'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -78,6 +79,11 @@ const AdminConfigurationRoute = AdminConfigurationRouteImport.update({
 const AdminEventsRoute = AdminEventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMetricsRoute = AdminMetricsRouteImport.update({
+  id: '/metrics',
+  path: '/metrics',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/metrics': typeof AdminMetricsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/metrics': typeof AdminMetricsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/admin/api-keys': typeof AdminApiKeysRoute
   '/admin/configuration': typeof AdminConfigurationRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/metrics': typeof AdminMetricsRoute
   '/admin/organizations': typeof AdminOrganizationsRoute
   '/admin/sessions': typeof AdminSessionsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/admin/api-keys'
     | '/admin/configuration'
     | '/admin/events'
+    | '/admin/metrics'
     | '/admin/organizations'
     | '/admin/sessions'
     | '/admin/settings'
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/admin/api-keys'
     | '/admin/configuration'
     | '/admin/events'
+    | '/admin/metrics'
     | '/admin/organizations'
     | '/admin/sessions'
     | '/admin/settings'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/admin/api-keys'
     | '/admin/configuration'
     | '/admin/events'
+    | '/admin/metrics'
     | '/admin/organizations'
     | '/admin/sessions'
     | '/admin/settings'
@@ -406,6 +418,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/admin/events'
       preLoaderRoute: typeof AdminEventsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/metrics': {
+      id: '/admin/metrics'
+      path: '/metrics'
+      fullPath: '/admin/metrics'
+      preLoaderRoute: typeof AdminMetricsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/organizations': {
@@ -527,6 +546,7 @@ interface AdminRouteChildren {
   AdminApiKeysRoute: typeof AdminApiKeysRoute
   AdminConfigurationRoute: typeof AdminConfigurationRoute
   AdminEventsRoute: typeof AdminEventsRoute
+  AdminMetricsRoute: typeof AdminMetricsRoute
   AdminOrganizationsRoute: typeof AdminOrganizationsRoute
   AdminSessionsRoute: typeof AdminSessionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
@@ -540,6 +560,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminApiKeysRoute: AdminApiKeysRoute,
   AdminConfigurationRoute: AdminConfigurationRoute,
   AdminEventsRoute: AdminEventsRoute,
+  AdminMetricsRoute: AdminMetricsRoute,
   AdminOrganizationsRoute: AdminOrganizationsRoute,
   AdminSessionsRoute: AdminSessionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,

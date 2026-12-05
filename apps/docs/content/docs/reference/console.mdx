@@ -8,21 +8,35 @@ advertise itself.
 
 ```
 Manage     Overview · Users · Organizations · Sessions
-Observe    Events
-Configure  Settings · Configuration · API keys · Security
+Observe    Metrics · Events
+Configure  Settings · Configuration · API keys · Webhooks · Security
 ```
 
 | Page | What it does |
 |---|---|
 | Overview | counts, a 14-day signup series, live health, recent and failed admin actions |
-| Users | filters (verified, unverified, banned, admin), sorting, bulk ban, detail drawer |
-| Organizations | every workspace with owner and member count; drill-in shows members, roles, invitations |
+| Users | filters (verified, unverified, banned, admin), sorting, bulk ban, detail drawer with ban, role and impersonation |
+| Organizations | every workspace with owner and member count; drill-in shows members, roles and pending invitations |
 | Sessions | every session on the instance, impersonations flagged, revoke per user |
-| Events | every admin mutation with actor, target and outcome |
-| Settings | **edits** the config file, branding, sessions, email, organization limits |
+| Metrics | the same counts as `/api/metrics`, webhook failures and database latency, plus a scrape snippet |
+| Events | every admin mutation with actor, target and outcome; **Export CSV** downloads the filtered table |
+| Settings | **edits** the config file: branding, sessions, email transport and copy, organization limits |
 | Configuration | what the running process resolved, and where the deployment is not production-ready |
 | API keys | create and revoke keys the `apiKey` plugin issues |
+| Webhooks | endpoints, signing secret, enable/disable, test delivery, and the delivery log |
 | Security | `BASE_URL`, trusted origins, cookie domain, database schema, `search_path` |
+
+## Email
+
+Settings covers the transport (provider, `from`, host, port) and the copy: `subject`, `heading` and
+`intro` for the verification, reset and invitation messages, with the placeholder list next to the
+fields.
+
+Each message has a **Preview** link. It renders through
+`/api/admin/email-preview?kind=verify|reset|invitation` using the configuration the process booted
+with, so a change shows up after restart, not immediately.
+
+Empty fields fall back to the default copy rather than writing an empty string into the file.
 
 ## What it deliberately does not do
 
@@ -36,15 +50,19 @@ audit trail stays honest.
 **It refuses to modify your own account.** Ban, delete and role changes are blocked against the acting
 administrator, because locking yourself out is never the intent.
 
+**It does not run backups.** `scripts/backup.sh` is a cron job; the console has no opinion about where
+your dumps live.
+
 ## Safety properties
 
 - Every `/api/admin/*` call re-reads the session and re-checks the role. The route guard is a
   convenience; the API is the control.
 - Every mutation writes to `ownauth.audit_event`, **including failures**, with actor, target and
-  outcome.
+  outcome. The CSV export is itself audited as `audit.export`.
 - Impersonation is recorded on the session (`impersonatedBy`) and in the audit trail, and flagged in
   the Sessions page.
 - Settings changes are validated by the boot parser before writing, and audited as `settings.update`.
+- Metrics require an administrator session or `METRICS_TOKEN`; there is no anonymous counts endpoint.
 
 ## Configuration vs Settings
 

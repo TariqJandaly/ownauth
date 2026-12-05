@@ -40,6 +40,10 @@ export interface EditableSettings {
 		from: string | null;
 		host: string | null;
 		port: number | null;
+		templates: Record<
+			"verify" | "reset" | "invitation",
+			{ subject: string | null; heading: string | null; intro: string | null }
+		>;
 	};
 	organization: {
 		allowUserToCreateOrganization: boolean;
@@ -97,6 +101,11 @@ export async function readSettings(): Promise<{
 				from: config.email.from ?? null,
 				host: config.email.host ?? null,
 				port: config.email.port ?? null,
+				templates: {
+					verify: copyOf(config.email.templates?.verify),
+					reset: copyOf(config.email.templates?.reset),
+					invitation: copyOf(config.email.templates?.invitation),
+				},
 			},
 			organization: {
 				allowUserToCreateOrganization:
@@ -106,6 +115,41 @@ export async function readSettings(): Promise<{
 		},
 		writable,
 	};
+}
+
+type TemplateCopy = {
+	subject: string | null;
+	heading: string | null;
+	intro: string | null;
+};
+
+function copyOf(value?: {
+	subject?: string;
+	heading?: string;
+	intro?: string;
+}): TemplateCopy {
+	return {
+		subject: value?.subject ?? null,
+		heading: value?.heading ?? null,
+		intro: value?.intro ?? null,
+	};
+}
+
+/** Empty strings mean "use the default copy", so they are not written to the file. */
+function cleanTemplates(
+	input: Record<string, TemplateCopy>,
+): Record<string, Record<string, string>> {
+	const out: Record<string, Record<string, string>> = {};
+	for (const [kind, copy] of Object.entries(input)) {
+		const fields: Record<string, string> = {};
+		for (const field of ["subject", "heading", "intro"] as const) {
+			const value = copy?.[field];
+			if (typeof value === "string" && value.trim() !== "")
+				fields[field] = value;
+		}
+		if (Object.keys(fields).length > 0) out[kind] = fields;
+	}
+	return out;
 }
 
 function asObject(value: unknown): Record<string, unknown> {
@@ -132,7 +176,17 @@ function applyPatch(
 		doc.auth = auth;
 	}
 	if (patch.email) {
-		doc.email = { ...asObject(doc.email), ...patch.email };
+		const { templates, ...rest } = patch.email;
+		const email: Record<string, unknown> = { ...asObject(doc.email), ...rest };
+		if (templates) {
+			const cleaned = cleanTemplates(templates);
+			if (Object.keys(cleaned).length > 0) {
+				email.templates = cleaned;
+			} else {
+				delete email.templates;
+			}
+		}
+		doc.email = email;
 	}
 	if (patch.organization) {
 		const plugins = asObject(doc.plugins);

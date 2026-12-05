@@ -35,7 +35,10 @@ const NAV: Array<{
 	},
 	{
 		group: "Observe",
-		items: [{ to: "/admin/events", label: "Events" }],
+		items: [
+			{ to: "/admin/metrics", label: "Metrics" },
+			{ to: "/admin/events", label: "Events" },
+		],
 	},
 	{
 		group: "Configure",
