@@ -16,16 +16,14 @@ image only saves you the build.
 ## Path A: the released image
 
 ```bash
-docker login ghcr.io        # the package follows the repository's visibility while it is private
-
 git clone https://github.com/TariqJandaly/ownauth.git
 cd ownauth/docker
 cp .env.example .env
-docker compose -f compose.yml -f compose.image.yml up -d
+OWNAUTH_VERSION=0.6.1 docker compose -f compose.yml -f compose.image.yml up -d
 ```
 
-`OWNAUTH_VERSION` pins a release, for example `OWNAUTH_VERSION=0.1.1`. With the override file left out,
-Compose builds the image from the source you have checked out.
+The image is public: no registry login, no account. `OWNAUTH_VERSION` pins a release; leave the override
+file out and Compose builds from the source you checked out instead.
 
 ## Path B: build from source
 

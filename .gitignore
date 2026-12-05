@@ -28,3 +28,4 @@ apps/docs/.next/
 apps/docs/.source/
 apps/docs/node_modules/
 apps/docs/next-env.d.ts
+*.tsbuildinfo

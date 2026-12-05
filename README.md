@@ -435,3 +435,13 @@ replacement), not from a local `lib/utils.ts`. Do not add a second `cn` helper.
 ## Licence
 
 MIT
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Status
+
+Early, and honest about it: the API surface is covered by tests and the upgrade path is proven, but this
+has not yet been run by anyone outside the author's own infrastructure. Treat it as software you should
+read before you trust with production identities.
