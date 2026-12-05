@@ -1,0 +1,25 @@
+name: package-visibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  packages: write
+  contents: read
+
+jobs:
+  flip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make the container package public
+        run: |
+          echo "GET:"
+          curl -s -o /dev/null -w "  %{http_code}\n"             -H "Authorization: Bearer $GITHUB_TOKEN"             -H "Accept: application/vnd.github+json"             https://api.github.com/user/packages/container/ownauth || true
+          echo "PATCH:"
+          curl -s -X PATCH -w "\n  HTTP %{http_code}\n" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -d '{"visibility":"public"}' \
+            https://api.github.com/user/packages/container/ownauth
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
