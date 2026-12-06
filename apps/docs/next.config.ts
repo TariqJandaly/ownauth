@@ -2,20 +2,19 @@ import { readFileSync } from "node:fs";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 
-// One source of truth: the version at the repository root. A build that only
-// has this directory mounted falls back to "dev" instead of failing.
-function rootVersion(): string {
+// Version of the product, kept in step with the repository by
+// scripts/sync-docs-version.mjs (CI fails when it drifts).
+function docsVersion(): string {
 	try {
-		const pkg = JSON.parse(
-			readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
-		) as { version?: string };
-		return pkg.version ?? "dev";
+		return (JSON.parse(readFileSync(new URL("./lib/version.json", import.meta.url), "utf8")) as {
+			version?: string;
+		}).version ?? "dev";
 	} catch {
 		return "dev";
 	}
 }
 
-const version = rootVersion();
+const version = docsVersion();
 
 const config: NextConfig = {
 	reactStrictMode: true,
