@@ -6,9 +6,9 @@
 # pin a release.
 services:
   auth:
-    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.1}
+    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.2}
     build: !reset null
 
   auth-schema:
-    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.1}
+    image: ghcr.io/tariqjandaly/ownauth:${OWNAUTH_VERSION:-0.6.2}
     build: !reset null
