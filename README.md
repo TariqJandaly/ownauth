@@ -12,7 +12,7 @@ admin console.
 docker compose up -d   # → http://localhost:3000
 ```
 
-**Status: 0.6.1, public, and honest about it.** Authentication, accounts, organizations, the admin
+**Status: 0.6.2, public, and honest about it.** Authentication, accounts, organizations, the admin
 console, webhooks, transactional email, metrics and a docs site are built. 27 registry items, 86 tests, and
 an install path that was run from a clean machine with an empty Docker config and no account.
 
