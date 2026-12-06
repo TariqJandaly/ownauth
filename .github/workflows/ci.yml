@@ -27,6 +27,8 @@ jobs:
         run: pnpm test
       - name: Lint
         run: pnpm lint
+      - name: Docs version in sync
+        run: node scripts/sync-docs-version.mjs --check
       - name: Build
         run: pnpm build
 
