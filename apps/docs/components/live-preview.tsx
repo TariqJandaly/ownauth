@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { AccountSettings } from "@/components/auth/account-settings";
 import { ActiveSessions } from "@/components/auth/active-sessions";
 import { AuthProvider } from "@/components/auth/auth-provider";
@@ -78,11 +78,26 @@ const PREVIEWS: Record<string, ReactNode> = {
 	),
 };
 
+/** A preview links to routes that only exist on a real instance, so clicks stay inside the page. */
+function capturePreviewLinks(event: MouseEvent<HTMLDivElement>) {
+	const anchor = (event.target as HTMLElement).closest("a");
+	if (!anchor) return;
+	const href = anchor.getAttribute("href") ?? "";
+	if (href.startsWith("/") && !href.startsWith("//")) {
+		event.preventDefault();
+		event.stopPropagation();
+	}
+}
+
 export function Live({ name }: { name: string }) {
 	const preview = PREVIEWS[name];
 	if (!preview) return null;
 	return (
-		<div className="oa-live__stage oa-live__stage--inline" data-live={name}>
+		<div
+			className="oa-live__stage oa-live__stage--inline"
+			data-live={name}
+			onClickCapture={capturePreviewLinks}
+		>
 			<AuthProvider client={mockClient as never} redirectTo="/">
 				{preview}
 			</AuthProvider>
