@@ -19,11 +19,12 @@ image only saves you the build.
 git clone https://github.com/TariqJandaly/ownauth.git
 cd ownauth/docker
 cp .env.example .env
-OWNAUTH_VERSION=0.6.2 docker compose -f compose.yml -f compose.image.yml up -d
+docker compose -f compose.yml -f compose.image.yml up -d
 ```
 
-`OWNAUTH_VERSION` pins a release; leave the override file out and Compose builds from the source you
-checked out instead.
+The override file tracks the current release. Pin a specific one with
+`OWNAUTH_VERSION=0.6.2 docker compose ...`; leave the override file out entirely and Compose builds from
+the source you checked out instead.
 
 No registry login and no account: the image is public. This exact sequence was run from a clean machine
 with an empty Docker config and produced a healthy instance.

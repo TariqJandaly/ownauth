@@ -1,4 +1,7 @@
 import Link from "next/link";
+import rootPackage from "../../../../package.json";
+
+const VERSION = rootPackage.version;
 
 const SPEC = [
 	["API", "/api/auth/*", "accounts, sessions, 2FA, passkeys, organizations, JWKS"],
@@ -35,7 +38,7 @@ export default function Home() {
 		<div className="oa-wrap">
 			<section className="oa-hero">
 				<div className="oa-hero__text">
-					<p className="oa-kicker">self-hosted auth, v0.1</p>
+					<p className="oa-kicker">self-hosted auth, v{VERSION}</p>
 					<h1>
 						Authentication
 						<br />
