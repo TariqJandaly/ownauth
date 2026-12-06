@@ -90,6 +90,20 @@ sign-up; `impersonationSessionDuration` caps impersonated sessions.
 | `smtp` | requires `host`, `port`, `from`; credentials via `SMTP_USER` / `SMTP_PASSWORD` |
 | `resend` | requires `from` and `RESEND_API_KEY` in the environment |
 
+Two more fields matter once mail is more than a development convenience:
+
+```yaml
+email:
+  invitationUrl: "https://app.acme.studio/invite?token={id}"   # where the recipient lands; {id} is the invitation
+  templates:
+    verify: { subject: "Confirm your email for {name}", heading: "", intro: "" }
+    reset: { subject: "", heading: "", intro: "" }
+    invitation: { subject: "Join {org}", heading: "", intro: "" }
+```
+
+Placeholders: `{name}` `{url}` `{org}` `{inviter}` `{role}` `{expires}`. Empty strings fall back to the
+default copy. See [Email](/docs/reference/email) for the full message behaviour and preview.
+
 ## `ui`
 
 `preview: true` exposes `/auth/*` and `/profile` for development and demos. A real deployment turns it
@@ -118,5 +132,9 @@ Without it the page says so and behaves as a viewer instead of pretending to sav
 | `TRUSTED_ORIGINS` | yes | comma-separated browser origins allowed to call the API |
 | `CONFIG_PATH` | no | defaults to `/app/config/auth.config.yaml` |
 | `BOOTSTRAP_ADMIN_EMAIL` / `_PASSWORD` | no | create an administrator at boot |
-| `APP_VERSION` | no | shown in health and the console |
+| `APP_VERSION` | no | shown in health and the console; baked into released images |
 | `PORT` | no | defaults to 3000 |
+| `METRICS_TOKEN` | no | bearer token for `/api/metrics` when no administrator session is used |
+| `RESEND_API_KEY` | when `email.provider: resend` | Resend API key |
+| `SMTP_USER` / `SMTP_PASSWORD` | when the SMTP server requires auth | SMTP credentials |
+| `DATABASE_POOL_MAX` | no | connection pool size, default 10 |
