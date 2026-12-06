@@ -816,7 +816,7 @@
       "name": "organization-members",
       "type": "registry:ui",
       "title": "Organization members",
-      "description": "Members, roles, removal \u2014 gated by the viewer's permissions.",
+      "description": "Members, roles, removal, gated by the viewer's permissions.",
       "dependencies": [
         "@better-auth/passkey",
         "better-auth"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "organization-members",
   "title": "Organization members",
-  "description": "Members, roles, removal — gated by the viewer's permissions.",
+  "description": "Members, roles, removal, gated by the viewer's permissions.",
   "dependencies": [
     "@better-auth/passkey",
     "better-auth"
