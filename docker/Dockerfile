@@ -19,8 +19,11 @@ RUN pnpm --filter @ownauth/auth-service build
 
 # --- runtime: .output only (4.7 MB, bundles its own modules) -----------------
 FROM node:22-alpine AS runtime
+# The release tag, so /api/health reports what is actually running.
+ARG APP_VERSION=dev
 ENV NODE_ENV=production \
-    PORT=3000
+    PORT=3000 \
+    APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY --from=build /repo/apps/auth-service/.output ./
 USER node

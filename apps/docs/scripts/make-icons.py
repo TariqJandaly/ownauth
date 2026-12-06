@@ -77,7 +77,7 @@ def main() -> None:
 
     d.text((96, 268), "ownauth", font=font(96, bold=True), fill=(250, 250, 250))
     d.text((100, 388), "Self-hosted auth you own,", font=font(44), fill=(160, 160, 168))
-    d.text((100, 444), "with the ergonomics of Clerk.", font=font(44), fill=(160, 160, 168))
+    d.text((100, 444), "with the ergonomics of a hosted product.", font=font(44), fill=(160, 160, 168))
     d.rectangle((100, 540, 100 + 72, 544), fill=PINK)
     d.text((196, 524), "ownauth.tariqjandaly.com", font=font(28), fill=PINK)
 

@@ -32,24 +32,28 @@ check has a 30 second grace period for exactly that.
 
 ## Verified, not assumed
 
-`scripts/upgrade-test.sh` installs 0.1.0, creates an administrator, three accounts and an organization
-with a member, then starts 0.1.1 against the same database and checks what came back.
+`scripts/upgrade-test.sh` starts a release against a fresh database, creates three accounts, a session and
+an organization through the API, then replaces the image with the next release against the same database.
 
-The run on 2026-12-03, 0.1.0 to 0.1.1:
+```bash
+bash scripts/upgrade-test.sh 0.6.0 0.6.1
+```
+
+It uses a throwaway `--env-file`, so your `docker/.env` and the running stack are untouched. Exit code is
+the verdict, which makes it usable in CI.
+
+The run on 2026-12-06, 0.6.0 to 0.6.1:
 
 | Check | Result |
 |---|---|
 | accounts | 3 before, 3 after |
 | sessions | 4 before, 4 after |
 | organizations | 1 before, 1 after |
-| memberships | 1 before, 1 after |
 | JWKS key id | unchanged, so tokens issued before the upgrade still verify |
-| session cookie | still resolves to the same account, no re-sign-in |
-| ops migration | `0002_audit_event_created_at_idx` recorded and applied |
 | sign-in | works with a password created on the old version |
+| ops migration | `0002_audit_event_created_at_idx` recorded and applied |
 
-The same run reported one 429 during seeding. That is the sign-up rate limiter doing its job while the
-script created three accounts in a row, not a data problem.
+Six checks, zero failures. The script prints `6 passed, 0 failed` and exits 0; a single mismatch exits 1.
 
 ## Back up first, twice
 

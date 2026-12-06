@@ -12,9 +12,11 @@ admin console.
 docker compose up -d   # → http://localhost:3000
 ```
 
-**Status: M2, accounts work end to end.** Sign in, sign up, verification, password reset, 2FA, profile,
-avatar, email change, password change, session management, linked providers and passkeys. Thirteen
-components published to the registry. Organizations (M3) and the admin dashboard (M4) are next.
+**Status: 0.6.1, public, and honest about it.** Authentication, accounts, organizations, the admin
+console, webhooks, transactional email, metrics and a docs site are built. 27 registry items, 86 tests, and
+an install path that was run from a clean machine with an empty Docker config and no account.
+
+It has not yet run anyone else's production traffic. Read it before you trust it with identities.
 
 | Surface | Where | For whom |
 |---|---|---|
@@ -60,9 +62,15 @@ in a Postgres you own, and nothing phoning home.
 | Dark mode: light / dark / system, persisted, no flash on load | ✅ |
 | shadcn registry install loop | ✅ |
 | Docker image, compose stack with healthchecks | ✅ |
-| Organizations UI | M3 |
-| Admin dashboard | M4 |
-| OpenAPI for non-Node backends | M5 |
+| Organizations: switcher, members, invitations, runtime roles | ✅ |
+| Admin console: users, sessions, organizations, audit, settings | ✅ |
+| Audit trail with CSV export, every admin mutation incl. failures | ✅ |
+| OpenAPI 3.1 at `/api/openapi.json`, 96 operations | ✅ |
+| Webhooks: signed deliveries, retries, replay, delivery log | ✅ |
+| Email: console, Resend, SMTP; branded HTML; editable copy and preview | ✅ |
+| Metrics: `/api/metrics` as JSON or Prometheus, token or admin session | ✅ |
+| Backups: `scripts/backup.sh` restores the dump and compares row counts | ✅ |
+| Docs site and registry mirror at ownauth.tariqjandaly.com | ✅ |
 
 ## Quick start
 
@@ -186,8 +194,8 @@ bash scripts/cleanroom.sh
 Clones the repository into /tmp, builds the image, starts it against an empty
 database with a random password, and asserts the whole first run: setup screen,
 administrator creation, console reachable, setup closed afterwards, registry and
-OpenAPI served, organization creation working. It is the release gate, every
-bug in the 0.1.0 release notes was found by it.
+OpenAPI served, organization creation working. It is the release gate, and it has caught a regression in
+every release so far.
 
 ## Examples
 
@@ -211,8 +219,8 @@ role listed in `plugins.admin.adminRoles` gets a 404, not a redirect.
 
 ```
 Manage     Overview · Users · Organizations · Sessions
-Observe    Events
-Configure  Settings · Configuration · API keys · Security
+Observe    Metrics · Events
+Configure  Settings · Configuration · API keys · Webhooks · Security
 ```
 
 | Page | What it does |
@@ -221,10 +229,12 @@ Configure  Settings · Configuration · API keys · Security
 | `/admin/users` | filters (verified, unverified, banned, admin), sorting, bulk ban, detail drawer |
 | `/admin/organizations` | every workspace with owner, member count and a drill-in of members, roles, invitations |
 | `/admin/sessions` | every session on the instance, impersonations flagged, revoke per user |
-| `/admin/events` | every admin mutation with actor, target, and outcome |
-| `/admin/settings` | **edits** the config file: branding, session lifetimes, email, organization limits, validated by the boot parser, with the previous file kept as `.bak` |
+| `/admin/metrics` | counts, webhook failures, database latency, and the Prometheus scrape snippet |
+| `/admin/events` | every admin mutation with actor, target, and outcome, plus **Export CSV** |
+| `/admin/settings` | **edits** the config file: branding, session lifetimes, email transport and copy, organization limits, validated by the boot parser, with the previous file kept as `.bak` |
 | `/admin/configuration` | the resolved config, and the three ways this deployment is not production-ready |
 | `/admin/api-keys` | create and revoke the keys the apiKey plugin issues |
+| `/admin/webhooks` | endpoints, signing secret, enable/disable, test delivery, delivery log |
 | `/admin/trust` | what this instance resolved: `BASE_URL`, origins, cookie domain, schema, `search_path` |
 
 Actions: ban (with reason and optional expiry), unban, revoke sessions, set
@@ -248,7 +258,11 @@ GET  /api/admin                     overview
 GET  /api/admin/users?q=&page=      listing
 GET  /api/admin/users/:id           detail (sessions, accounts, orgs, audit)
 GET  /api/admin/events              audit trail
+GET  /api/admin/events/export       the same rows as CSV
 GET  /api/admin/trust               resolved origins, cookies, schema
+GET  /api/admin/settings            the editable config subset
+POST /api/admin/settings            validated patch, written to the YAML
+GET  /api/metrics                   counts, JSON or ?format=prometheus
 POST /api/admin/users/:id/ban       { reason, days }
 POST /api/admin/users/:id/unban
 POST /api/admin/users/:id/revoke-sessions
@@ -399,9 +413,12 @@ Enforced in code, not convention, each is a bug that is expensive to find later.
 apps/auth-service/     TanStack Start: auth API, /auth screens, /showcase, registry.json
 packages/config/       Zod schema, defaults merge, env interpolation, error formatting
 packages/core/         plugin assembly, cookie derivation, error descriptions, flow machine
+apps/docs/             Fumadocs site: install, guides, components, API reference
+examples/              Next.js, Express, schema-mode and JWKS proofs
+scripts/               build, clean-room install, verified backup
 docker/                Dockerfile, compose stack, .env.example
 config/                the file users edit
-docs/                  component contract
+docs/                  plans and the component contract
 ```
 
 ## Development
@@ -409,7 +426,7 @@ docs/                  component contract
 ```bash
 pnpm install
 pnpm dev              # auth service on :3000
-pnpm test             # 42 unit tests
+pnpm test             # 86 unit tests
 pnpm typecheck
 pnpm registry:build   # rebuild public/r/*.json
 ```
@@ -425,23 +442,17 @@ replacement), not from a local `lib/utils.ts`. Do not add a second `cn` helper.
 | Milestone | Scope |
 |---|---|
 | M0 ✅ | Foundation, config, migrations, container |
-| M1 ✅ | Auth block: 10 registry components, errors, flow machine, SMTP |
-| M2 ✅ | Account block: profile, security, sessions, 2FA enrolment, passkeys |
-| M3 | Organizations: switcher, members, invitations, roles |
-| M4 | Admin dashboard |
-| M5 | OpenAPI, any-language integration examples |
-| M6 | Docs site, live demo, v0.1 release |
-
-## Licence
-
-MIT
+| M1 ✅ | Auth block: registry components, errors, flow machine, mail |
+| M2 ✅ | Account block: profile, security, sessions, 2FA, passkeys |
+| M3 ✅ | Organizations: switcher, members, invitations, runtime roles |
+| M4 ✅ | Admin console: users, sessions, audit, impersonation |
+| M5 ✅ | OpenAPI, Express and Next.js examples, Python JWKS verifier |
+| M6 ✅ | Organizations shipped as registry components |
+| M7 ✅ | Console rebuilt: overview, filters, settings, security report |
+| M8 ✅ | Docs site, registry mirror, per-component pages, generated API reference |
+| 0.6 ✅ | Webhooks, email templates, metrics, audit export, verified backups |
+| next | wait for an operator who is not me; fix what they hit |
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Status
-
-Early, and honest about it: the API surface is covered by tests and the upgrade path is proven, but this
-has not yet been run by anyone outside the author's own infrastructure. Treat it as software you should
-read before you trust with production identities.
