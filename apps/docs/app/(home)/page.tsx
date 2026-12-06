@@ -1,7 +1,6 @@
 import Link from "next/link";
-import rootPackage from "../../../../package.json";
 
-const VERSION = rootPackage.version;
+const VERSION = process.env.NEXT_PUBLIC_OWNAUTH_VERSION ?? "dev";
 
 const SPEC = [
 	["API", "/api/auth/*", "accounts, sessions, 2FA, passkeys, organizations, JWKS"],
